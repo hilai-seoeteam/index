@@ -251,17 +251,14 @@
               </button>
             </div>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              漢來美食｜服務稽核與評論五大系統關聯圖
+              漢來美食服務稽核線上系統平台關聯圖
             </h2>
-            <p class="text-sm text-slate-600 mt-1">
-              對照系統、表單、跨系統關聯與排程工作四個維度，點擊任一節點即可查看連動欄位與雲端檔案連結。
-            </p>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
             <div class="bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-200 text-center">
               <div class="text-xs text-slate-500">系統入口</div>
-              <div class="text-lg font-bold text-slate-900">5 系統 ＋ 首頁</div>
+              <div class="text-lg font-bold text-slate-900">6 系統 ＋ 首頁</div>
             </div>
             <div class="bg-emerald-50 rounded-xl px-3.5 py-2.5 border border-emerald-200 text-center">
               <div class="text-xs text-emerald-700">核心樞紐</div>
@@ -285,7 +282,7 @@
             全部關聯
           </button>
           <button type="button" data-filter="system" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>系統（5 大平台 ＋ 首頁 / 小工具）
+            <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>系統（6 大平台 ＋ 首頁 / 小工具）
           </button>
           <button type="button" data-filter="form" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-sm bg-slate-500 inline-block"></span>表單（試算表 / 資料夾）
@@ -308,7 +305,7 @@
           </div>
 
           <div class="w-full overflow-x-auto" style="-webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;">
-            <svg viewBox="0 0 780 640" class="w-full h-auto min-w-[600px] select-none" role="img" aria-label="漢來美食服務體驗與營運協同團隊系統架構圖">
+            <svg viewBox="0 0 780 734" class="w-full h-auto min-w-[600px] select-none" role="img" aria-label="漢來美食服務體驗與營運協同團隊系統架構圖">
               <defs>
                 <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -329,6 +326,7 @@
                 <clipPath id="clip-sys-phone"><rect x="422" y="308" width="204" height="66" rx="14"/></clipPath>
                 <clipPath id="clip-sys-portal"><rect x="272" y="516" width="252" height="100" rx="16"/></clipPath>
                 <clipPath id="clip-sys-tools"><rect x="554" y="520" width="204" height="92" rx="14"/></clipPath>
+                <clipPath id="clip-sys-training"><rect x="268" y="646" width="260" height="70" rx="14"/></clipPath>
               </defs>
 
               <rect x="8" y="8" width="764" height="624" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
@@ -509,7 +507,7 @@
                 <rect class="node-border" x="272" y="516" width="252" height="100" rx="16" fill="none" stroke="#0d9488" stroke-width="2.2"/>
                 <text x="398" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">團隊入口 · GitHub Pages + GAS API</text>
                 <text x="398" y="558" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">SEOE 團隊系統入口首頁</text>
-                <text x="398" y="579" text-anchor="middle" font-size="11" fill="#475569">串接 5 大系統 · 行事曆 · 團隊小工具</text>
+                <text x="398" y="579" text-anchor="middle" font-size="11" fill="#475569">串接 6 大系統 · 行事曆 · 團隊小工具</text>
                 <text x="398" y="598" text-anchor="middle" font-size="10.5" fill="#0f766e">驗證「總部稽核人員」密碼解鎖本圖</text>
               </g>
 
@@ -523,6 +521,19 @@
                 <text x="656" y="560" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">臺北捷運票價與距離查詢</text>
                 <text x="656" y="581" text-anchor="middle" font-size="10.5" fill="#475569">118 站 / 13,924 組路線</text>
                 <text x="656" y="598" text-anchor="middle" font-size="10.5" fill="#475569">支援「最常用五路線」排行</text>
+              </g>
+
+              <!-- Row 6: 訓練課程歸檔系統平台 (教育訓練) -->
+              <line class="edge-anim role-system" x1="398" y1="616" x2="398" y2="643" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+              <g class="svg-node role-system" data-id="sys_training" tabindex="0">
+                <rect class="node-shape" x="268" y="646" width="260" height="70" rx="14" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-training)">
+                  <rect x="268" y="646" width="260" height="21" fill="#ecfdf5"/>
+                </g>
+                <rect class="node-border" x="268" y="646" width="260" height="70" rx="14" fill="none" stroke="#059669" stroke-width="1.8"/>
+                <text x="398" y="660" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">教育訓練 · GAS Web App</text>
+                <text x="398" y="685" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">訓練課程歸檔系統平台</text>
+                <text x="398" y="703" text-anchor="middle" font-size="10.5" fill="#475569">團隊教育訓練課程歸檔查詢</text>
               </g>
             </svg>
           </div>
@@ -978,7 +989,7 @@
         title: '漢來美食｜服務體驗與營運協同團隊 系統入口',
         summary: '整合五大稽核與評論系統、近 7 天團隊行事曆及團隊小工具之單一入口首頁。採用 GitHub Pages 託管靜態前端（文青莫蘭迪視覺），並透過 GAS JSON API 後端即時讀取日曆與驗證密碼。',
         links: [
-          '右側／上方卡片依序串接：電話檢視、線上檢視表、Google評論看板、缺失改善儀表板、成績統計平台。',
+          '右側／上方「服務稽核」串接五大稽核系統，「教育訓練」串接訓練課程歸檔系統平台。',
           '透過 GAS 後端 API 讀取「服務稽核_分店與信箱設定表 > 總部稽核人員」密碼解鎖本互動架構圖。',
           '左側／下方即時顯示團隊近 7 天 Google 行事曆與團隊小工具快速入口。'
         ],
@@ -1011,6 +1022,19 @@
         job: '純前端互動運算，開啟即可即時查詢。',
         urls: [
           { label: '開啟臺北捷運查詢工具', href: 'https://script.google.com/macros/s/AKfycbzy6sE4I22eUMO_dCKJd0wTaSrgr8o8ZHfy14wP4rHXZ0qY4-yqjcfllOmyU0kGgaRN/exec' }
+        ]
+      },
+      sys_training: {
+        badge: '教育訓練 · GAS Web App',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        title: '訓練課程歸檔系統平台',
+        summary: '團隊教育訓練專屬系統，提供訓練課程資料歸檔與線上查閱，掛載於團隊系統入口首頁「教育訓練」區塊。',
+        links: [
+          '由「SEOE 團隊系統入口首頁 ＞ 教育訓練」卡片直接開啟使用。'
+        ],
+        job: 'GAS Web App 線上即時服務。',
+        urls: [
+          { label: '開啟訓練課程歸檔系統平台', href: 'https://script.google.com/macros/s/AKfycby21W0t7WPHe5pePSdpK4VOgBDaGGbGzjy07maO-apkI7Q6En1LcnlqwWw2G9jE0y5XYw/exec' }
         ]
       }
     };
@@ -1157,7 +1181,7 @@
     function applyFilter(filter) {
       const labels = {
         all: '顯示全部',
-        system: '聚焦：系統（5 大平台）',
+        system: '聚焦：系統（6 大平台）',
         form: '聚焦：表單與資料源',
         link: '聚焦：跨系統關聯',
         job: '聚焦：排程與作業'
