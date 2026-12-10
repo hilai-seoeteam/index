@@ -60,6 +60,9 @@
       stroke-width: 2.6;
       filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.2));
     }
+    .svg-node.is-selected .node-border {
+      stroke-width: 2.6;
+    }
     .dimmed {
       opacity: 0.2 !important;
     }
@@ -292,6 +295,13 @@
                 <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </marker>
+                <clipPath id="clip-sys-score"><rect x="272" y="24" width="236" height="72" rx="14"/></clipPath>
+                <clipPath id="clip-sys-defect"><rect x="22" y="184" width="192" height="70" rx="14"/></clipPath>
+                <clipPath id="clip-sys-review"><rect x="566" y="184" width="192" height="70" rx="14"/></clipPath>
+                <clipPath id="clip-sys-online"><rect x="162" y="308" width="206" height="66" rx="14"/></clipPath>
+                <clipPath id="clip-sys-phone"><rect x="422" y="308" width="204" height="66" rx="14"/></clipPath>
+                <clipPath id="clip-sys-portal"><rect x="272" y="516" width="252" height="100" rx="16"/></clipPath>
+                <clipPath id="clip-sys-tools"><rect x="554" y="520" width="204" height="92" rx="14"/></clipPath>
               </defs>
 
               <rect x="8" y="8" width="764" height="624" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
@@ -346,9 +356,11 @@
 
               <!-- SYSTEM 5: Top (服務稽核成績統計平台) -->
               <g class="svg-node role-system" data-id="sys_score" tabindex="0">
-                <rect class="node-shape" x="272" y="24" width="236" height="72" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
-                <rect x="272" y="24" width="236" height="22" rx="14" fill="#eff6ff"/>
-                <rect x="272" y="38" width="236" height="8" fill="#eff6ff"/>
+                <rect class="node-shape" x="272" y="24" width="236" height="72" rx="14" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-score)">
+                  <rect x="272" y="24" width="236" height="22" fill="#eff6ff"/>
+                </g>
+                <rect class="node-border" x="272" y="24" width="236" height="72" rx="14" fill="none" stroke="#2563eb" stroke-width="1.8"/>
                 <text x="390" y="39" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">系統 ⑤ · GAS Web App</text>
                 <text x="390" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">服務稽核成績統計平台</text>
                 <text x="390" y="82" text-anchor="middle" font-size="11" fill="#475569">當期/年度雙區 · 2026+ 全指標與 YoY</text>
@@ -363,9 +375,11 @@
 
               <!-- SYSTEM 4: Left (服務稽核缺失改善儀表板) -->
               <g class="svg-node role-system" data-id="sys_defect" tabindex="0">
-                <rect class="node-shape" x="22" y="184" width="192" height="70" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
-                <rect x="22" y="184" width="192" height="21" rx="14" fill="#eff6ff"/>
-                <rect x="22" y="197" width="192" height="8" fill="#eff6ff"/>
+                <rect class="node-shape" x="22" y="184" width="192" height="70" rx="14" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-defect)">
+                  <rect x="22" y="184" width="192" height="21" fill="#eff6ff"/>
+                </g>
+                <rect class="node-border" x="22" y="184" width="192" height="70" rx="14" fill="none" stroke="#2563eb" stroke-width="1.8"/>
                 <text x="118" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">系統 ④ · GAS Web App</text>
                 <text x="118" y="222" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">服務稽核缺失改善儀表板</text>
                 <text x="118" y="241" text-anchor="middle" font-size="11" fill="#475569">2026+ 7 分頁追蹤 · 密碼 0525</text>
@@ -380,9 +394,11 @@
 
               <!-- SYSTEM 3: Right (評論星等與負評分析看板) -->
               <g class="svg-node role-system" data-id="sys_review" tabindex="0">
-                <rect class="node-shape" x="566" y="184" width="192" height="70" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
-                <rect x="566" y="184" width="192" height="21" rx="14" fill="#eff6ff"/>
-                <rect x="566" y="197" width="192" height="8" fill="#eff6ff"/>
+                <rect class="node-shape" x="566" y="184" width="192" height="70" rx="14" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-review)">
+                  <rect x="566" y="184" width="192" height="21" fill="#eff6ff"/>
+                </g>
+                <rect class="node-border" x="566" y="184" width="192" height="70" rx="14" fill="none" stroke="#2563eb" stroke-width="1.8"/>
                 <text x="662" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">系統 ③ · GAS Web App</text>
                 <text x="662" y="222" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">評論星等與負評分析看板</text>
                 <text x="662" y="241" text-anchor="middle" font-size="11" fill="#475569">品牌色走勢 · 服務稽核驗證</text>
@@ -396,9 +412,11 @@
 
               <!-- SYSTEM 2: Bottom Left-Center (餐廳服務稽核線上檢視表) -->
               <g class="svg-node role-system" data-id="sys_online" tabindex="0">
-                <rect class="node-shape" x="162" y="308" width="206" height="66" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
-                <rect x="162" y="308" width="206" height="20" rx="14" fill="#eff6ff"/>
-                <rect x="166" y="320" width="206" height="8" fill="#eff6ff"/>
+                <rect class="node-shape" x="162" y="308" width="206" height="66" rx="14" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-online)">
+                  <rect x="162" y="308" width="206" height="20" fill="#eff6ff"/>
+                </g>
+                <rect class="node-border" x="162" y="308" width="206" height="66" rx="14" fill="none" stroke="#2563eb" stroke-width="1.8"/>
                 <text x="265" y="322" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">系統 ② · GitHub Pages + GAS</text>
                 <text x="265" y="345" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">餐廳服務稽核線上檢視表</text>
                 <text x="265" y="363" text-anchor="middle" font-size="11" fill="#475569">讀雙月電話表 · PDF 隱去撥打人</text>
@@ -406,9 +424,11 @@
 
               <!-- SYSTEM 1: Bottom Right-Center (餐廳服務稽核電話檢視) -->
               <g class="svg-node role-system" data-id="sys_phone" tabindex="0">
-                <rect class="node-shape" x="422" y="308" width="204" height="66" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-                <rect x="422" y="308" width="204" height="20" rx="14" fill="#f5f3ff"/>
-                <rect x="422" y="320" width="204" height="8" fill="#f5f3ff"/>
+                <rect class="node-shape" x="422" y="308" width="204" height="66" rx="14" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-phone)">
+                  <rect x="422" y="308" width="204" height="20" fill="#f5f3ff"/>
+                </g>
+                <rect class="node-border" x="422" y="308" width="204" height="66" rx="14" fill="none" stroke="#7c3aed" stroke-width="2"/>
                 <text x="524" y="322" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6d28d9">系統 ① · GAS Web App</text>
                 <text x="524" y="345" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">餐廳服務稽核電話檢視</text>
                 <text x="524" y="363" text-anchor="middle" font-size="11" fill="#475569">雙月建檔 · P/Q/R 撥打紀錄</text>
@@ -455,9 +475,11 @@
               </g>
 
               <g class="svg-node role-system" data-id="sys_portal" tabindex="0">
-                <rect class="node-shape" x="272" y="516" width="252" height="100" rx="16" fill="#ffffff" stroke="#0d9488" stroke-width="2.2"/>
-                <rect x="272" y="516" width="252" height="23" rx="16" fill="#f0fdfa"/>
-                <rect x="272" y="530" width="252" height="9" fill="#f0fdfa"/>
+                <rect class="node-shape" x="272" y="516" width="252" height="100" rx="16" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-portal)">
+                  <rect x="272" y="516" width="252" height="23" fill="#f0fdfa"/>
+                </g>
+                <rect class="node-border" x="272" y="516" width="252" height="100" rx="16" fill="none" stroke="#0d9488" stroke-width="2.2"/>
                 <text x="398" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">團隊入口 · GitHub Pages + GAS API</text>
                 <text x="398" y="558" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">SEOE 團隊系統入口首頁</text>
                 <text x="398" y="579" text-anchor="middle" font-size="11" fill="#475569">串接 5 大系統 · 行事曆 · 團隊小工具</text>
@@ -465,9 +487,11 @@
               </g>
 
               <g class="svg-node role-system" data-id="sys_tools" tabindex="0">
-                <rect class="node-shape" x="554" y="520" width="204" height="92" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
-                <rect x="554" y="520" width="204" height="21" rx="14" fill="#f0f9ff"/>
-                <rect x="554" y="533" width="204" height="8" fill="#f0f9ff"/>
+                <rect class="node-shape" x="554" y="520" width="204" height="92" rx="14" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-tools)">
+                  <rect x="554" y="520" width="204" height="21" fill="#f0f9ff"/>
+                </g>
+                <rect class="node-border" x="554" y="520" width="204" height="92" rx="14" fill="none" stroke="#0284c7" stroke-width="1.8"/>
                 <text x="656" y="534" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0369a1">團隊小工具 · GAS Web App</text>
                 <text x="656" y="560" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">臺北捷運票價與距離查詢</text>
                 <text x="656" y="581" text-anchor="middle" font-size="10.5" fill="#475569">118 站 / 13,924 組路線</text>
@@ -1225,6 +1249,129 @@
 
     const AUDIT_ICON_SRC = 'data:image/png;base64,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';
 
+    function getTaipeiTodayInfo() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Taipei',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(now);
+      const map = {};
+      parts.forEach(p => { map[p.type] = p.value; });
+      const year = Number(map.year);
+      const month = Number(map.month);
+      const day = Number(map.day);
+      return {
+        year,
+        month,
+        day,
+        mmdd: `${map.month}/${map.day}`,
+        ymd: `${map.year}-${map.month}-${map.day}`,
+        utcDayMs: Date.UTC(year, month - 1, day)
+      };
+    }
+
+    function classifyCalendarEvent(ev, todayInfo) {
+      if (typeof ev.isTodayOrOngoing === 'boolean') {
+        return {
+          isTodayOrOngoing: ev.isTodayOrOngoing,
+          isToday: Boolean(ev.isToday),
+          isOngoing: Boolean(ev.isOngoing)
+        };
+      }
+      const label = String(ev.dateLabel || '').trim();
+      const m = label.match(/^(\d{1,2})\/(\d{1,2})$/);
+      if (!m) return { isTodayOrOngoing: false, isToday: false, isOngoing: false };
+      const evMonth = Number(m[1]);
+      const evDay = Number(m[2]);
+      if (evMonth === todayInfo.month && evDay === todayInfo.day) {
+        return { isTodayOrOngoing: true, isToday: true, isOngoing: false };
+      }
+      // 跨年視窗處理：找出最接近今日的年份
+      const candidates = [todayInfo.year - 1, todayInfo.year, todayInfo.year + 1].map(y => Date.UTC(y, evMonth - 1, evDay));
+      let bestMs = candidates[1];
+      let minDiff = Math.abs(candidates[1] - todayInfo.utcDayMs);
+      candidates.forEach(ms => {
+        const diff = Math.abs(ms - todayInfo.utcDayMs);
+        if (diff < minDiff) {
+          minDiff = diff;
+          bestMs = ms;
+        }
+      });
+      // GAS getEvents(todayStart, todayStart + 7d) 若回傳起始日早於今日的行程，代表該行程跨越至今日仍在進行中
+      if (bestMs < todayInfo.utcDayMs) {
+        return { isTodayOrOngoing: true, isToday: false, isOngoing: true };
+      }
+      return { isTodayOrOngoing: false, isToday: false, isOngoing: false };
+    }
+
+    function buildCalendarEventRow(ev, statusInfo) {
+      const isAudit = (ev.title || '').includes('服務稽核');
+      const row = document.createElement('div');
+      if (isAudit) {
+        row.className = 'flex items-center gap-3 p-3 rounded-2xl bg-[#F6F0E4]/90 border border-[#E2D6BF]';
+      } else if (statusInfo && statusInfo.isTodayOrOngoing) {
+        row.className = 'flex items-center gap-3 p-3 rounded-2xl bg-[#FCFBF8] border border-[#DFD8C8]';
+      } else {
+        row.className = 'flex items-center gap-3 p-3 rounded-2xl bg-[#F7F5F0]/80 border border-[#EAE4D8]';
+      }
+
+      const dateBox = document.createElement('div');
+      dateBox.className = isAudit
+        ? 'shrink-0 w-14 py-1.5 rounded-xl bg-[#EFE6D4] border border-[#DFD1B6] text-center'
+        : 'shrink-0 w-14 py-1.5 rounded-xl bg-[#EDF2EC] border border-[#D7E2D6] text-center';
+      const dTop = document.createElement('div');
+      dTop.className = isAudit ? 'text-xs font-bold text-[#7A6343] leading-tight' : 'text-xs font-bold text-[#4A614D] leading-tight';
+      dTop.textContent = ev.dateLabel;
+      const dSub = document.createElement('div');
+      dSub.className = isAudit ? 'text-[10px] text-[#8C7453] mt-0.5' : 'text-[10px] text-[#5E7361] mt-0.5';
+      dSub.textContent = ev.weekday;
+      dateBox.appendChild(dTop);
+      dateBox.appendChild(dSub);
+
+      const info = document.createElement('div');
+      info.className = 'min-w-0 flex-1';
+
+      const titleRow = document.createElement('div');
+      titleRow.className = 'flex items-center gap-1.5 min-w-0';
+
+      if (isAudit) {
+        const iconImg = document.createElement('img');
+        iconImg.src = AUDIT_ICON_SRC;
+        iconImg.alt = '服務稽核提醒';
+        iconImg.className = 'w-6 h-6 shrink-0 object-contain select-none';
+        titleRow.appendChild(iconImg);
+      }
+
+      const title = document.createElement('div');
+      title.className = 'text-xs sm:text-sm font-semibold text-[#33302C] truncate';
+      title.textContent = ev.title;
+      titleRow.appendChild(title);
+
+      if (statusInfo && statusInfo.isTodayOrOngoing) {
+        const tag = document.createElement('span');
+        tag.className = statusInfo.isOngoing
+          ? 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#E9ECE6] text-[#4E6151] border border-[#D2DAD0]'
+          : 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#EFE6D4] text-[#7A6343] border border-[#DFD1B6]';
+        tag.textContent = statusInfo.isOngoing ? '進行中' : '今日';
+        titleRow.appendChild(tag);
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'text-[11px] text-[#7A746B] mt-0.5 truncate';
+      const timeText = (statusInfo && statusInfo.isOngoing && ev.endDateLabel)
+        ? `${ev.dateLabel}–${ev.endDateLabel} · ${ev.timeLabel}`
+        : ev.timeLabel;
+      meta.textContent = ev.location ? `${timeText} · ${ev.location}` : timeText;
+
+      info.appendChild(titleRow);
+      info.appendChild(meta);
+      row.appendChild(dateBox);
+      row.appendChild(info);
+      return row;
+    }
+
     function renderCalendarEvents(events, noteText) {
       const container = document.getElementById('cal-events-container');
       const noteEl = document.getElementById('cal-status-note');
@@ -1237,58 +1384,90 @@
         empty.textContent = '近期 7 天內暫無排定行程';
         container.appendChild(empty);
       } else {
-        const listWrap = document.createElement('div');
-        listWrap.className = 'grid grid-cols-1 gap-2.5';
+        const todayInfo = getTaipeiTodayInfo();
+        const activeItems = [];
+        const upcomingItems = [];
+
         events.forEach(ev => {
-          const isAudit = (ev.title || '').includes('服務稽核');
-          const row = document.createElement('div');
-          row.className = isAudit
-            ? 'flex items-center gap-3 p-3 rounded-2xl bg-[#F6F0E4]/80 border border-[#E2D6BF]'
-            : 'flex items-center gap-3 p-3 rounded-2xl bg-[#F7F5F0]/80 border border-[#EAE4D8]';
-
-          const dateBox = document.createElement('div');
-          dateBox.className = isAudit
-            ? 'shrink-0 w-14 py-1.5 rounded-xl bg-[#EFE6D4] border border-[#DFD1B6] text-center'
-            : 'shrink-0 w-14 py-1.5 rounded-xl bg-[#EDF2EC] border border-[#D7E2D6] text-center';
-          const dTop = document.createElement('div');
-          dTop.className = isAudit ? 'text-xs font-bold text-[#7A6343] leading-tight' : 'text-xs font-bold text-[#4A614D] leading-tight';
-          dTop.textContent = ev.dateLabel;
-          const dSub = document.createElement('div');
-          dSub.className = isAudit ? 'text-[10px] text-[#8C7453] mt-0.5' : 'text-[10px] text-[#5E7361] mt-0.5';
-          dSub.textContent = ev.weekday;
-          dateBox.appendChild(dTop);
-          dateBox.appendChild(dSub);
-
-          const info = document.createElement('div');
-          info.className = 'min-w-0 flex-1';
-
-          const titleRow = document.createElement('div');
-          titleRow.className = 'flex items-center gap-1.5 min-w-0';
-
-          if (isAudit) {
-            const iconImg = document.createElement('img');
-            iconImg.src = AUDIT_ICON_SRC;
-            iconImg.alt = '服務稽核提醒';
-            iconImg.className = 'w-6 h-6 shrink-0 object-contain select-none';
-            titleRow.appendChild(iconImg);
+          const statusInfo = classifyCalendarEvent(ev, todayInfo);
+          if (statusInfo.isTodayOrOngoing) {
+            activeItems.push({ ev, statusInfo });
+          } else {
+            upcomingItems.push({ ev, statusInfo });
           }
-
-          const title = document.createElement('div');
-          title.className = 'text-xs sm:text-sm font-semibold text-[#33302C] truncate';
-          title.textContent = ev.title;
-          titleRow.appendChild(title);
-
-          const meta = document.createElement('div');
-          meta.className = 'text-[11px] text-[#7A746B] mt-0.5 truncate';
-          meta.textContent = ev.location ? `${ev.timeLabel} · ${ev.location}` : ev.timeLabel;
-
-          info.appendChild(titleRow);
-          info.appendChild(meta);
-          row.appendChild(dateBox);
-          row.appendChild(info);
-          listWrap.appendChild(row);
         });
-        container.appendChild(listWrap);
+
+        // 上方獨立區域：當日或還在進行中的行程
+        const activeBox = document.createElement('div');
+        activeBox.className = 'rounded-2xl bg-[#F4EFE4]/85 border border-[#DDD3BE] p-3 mb-3.5';
+
+        const activeHeader = document.createElement('div');
+        activeHeader.className = 'flex items-center justify-between gap-2 mb-2 px-0.5';
+
+        const activeTitleWrap = document.createElement('div');
+        activeTitleWrap.className = 'flex items-center gap-1.5 text-xs font-semibold text-[#5E5242]';
+        const liveDot = document.createElement('span');
+        liveDot.className = activeItems.length > 0
+          ? 'w-2 h-2 rounded-full bg-[#5E6E60] shrink-0'
+          : 'w-2 h-2 rounded-full bg-[#B9B0A0] shrink-0';
+        const activeTitleText = document.createElement('span');
+        activeTitleText.textContent = '當日 · 進行中行程';
+        activeTitleWrap.appendChild(liveDot);
+        activeTitleWrap.appendChild(activeTitleText);
+
+        const activeDateBadge = document.createElement('span');
+        activeDateBadge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#FCFBF8] text-[#7A6343] border border-[#E2D6BF]';
+        activeDateBadge.textContent = `今日 ${todayInfo.mmdd}`;
+
+        activeHeader.appendChild(activeTitleWrap);
+        activeHeader.appendChild(activeDateBadge);
+        activeBox.appendChild(activeHeader);
+
+        if (activeItems.length > 0) {
+          const activeList = document.createElement('div');
+          activeList.className = 'grid grid-cols-1 gap-2';
+          activeItems.forEach(({ ev, statusInfo }) => {
+            activeList.appendChild(buildCalendarEventRow(ev, statusInfo));
+          });
+          activeBox.appendChild(activeList);
+        } else {
+          const activeEmpty = document.createElement('div');
+          activeEmpty.className = 'text-xs text-[#8A7F70] py-2 text-center bg-[#FCFBF8]/75 rounded-xl border border-[#E7DEC9]';
+          activeEmpty.textContent = '今日暫無進行中行程';
+          activeBox.appendChild(activeEmpty);
+        }
+
+        container.appendChild(activeBox);
+
+        // 下方接續：一週內的行程
+        const upcomingSection = document.createElement('div');
+        const upcomingHeader = document.createElement('div');
+        upcomingHeader.className = 'flex items-center justify-between px-1 mb-2';
+        const upcomingLabel = document.createElement('span');
+        upcomingLabel.className = 'text-xs font-semibold text-[#6B665E]';
+        upcomingLabel.textContent = '一週內行程';
+        const upcomingCount = document.createElement('span');
+        upcomingCount.className = 'text-[11px] text-[#8D867C]';
+        upcomingCount.textContent = `${upcomingItems.length} 筆`;
+        upcomingHeader.appendChild(upcomingLabel);
+        upcomingHeader.appendChild(upcomingCount);
+        upcomingSection.appendChild(upcomingHeader);
+
+        if (upcomingItems.length > 0) {
+          const listWrap = document.createElement('div');
+          listWrap.className = 'grid grid-cols-1 gap-2.5';
+          upcomingItems.forEach(({ ev, statusInfo }) => {
+            listWrap.appendChild(buildCalendarEventRow(ev, statusInfo));
+          });
+          upcomingSection.appendChild(listWrap);
+        } else {
+          const upEmpty = document.createElement('div');
+          upEmpty.className = 'text-xs text-[#8D867C] py-3 text-center bg-[#F7F5F0]/70 rounded-2xl border border-[#EAE4D8]';
+          upEmpty.textContent = '一週內暫無其他排定行程';
+          upcomingSection.appendChild(upEmpty);
+        }
+
+        container.appendChild(upcomingSection);
       }
 
       if (noteEl) {
