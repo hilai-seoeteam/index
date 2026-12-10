@@ -40,8 +40,8 @@
       transform: translateY(0);
     }
     .portal-card {
-      background: rgba(252, 251, 248, 0.92);
-      border-color: #E6E0D5;
+      background: rgba(247, 245, 240, 0.85);
+      border-color: #EAE4D8;
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .portal-card:hover {
@@ -160,13 +160,27 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
         <!-- 5 System Entry Cards (Mobile: Top / Desktop: Right 2-per-row) -->
-        <div class="order-1 lg:order-2 lg:col-span-8">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-base sm:text-lg font-semibold text-[#4A463F] tracking-wide">服務稽核系統</h2>
+        <div class="order-1 lg:order-2 lg:col-span-8 flex flex-col gap-5">
+          <!-- Service Audit Section -->
+          <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">服務稽核</h2>
+            </div>
+
+            <div id="portal-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- Populated dynamically from PORTAL_SYSTEMS -->
+            </div>
           </div>
 
-          <div id="portal-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- Populated dynamically from PORTAL_SYSTEMS -->
+          <!-- Education & Training Section -->
+          <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">教育訓練</h2>
+            </div>
+
+            <div id="training-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- Populated dynamically from TRAINING_SYSTEMS -->
+            </div>
           </div>
         </div>
 
@@ -761,6 +775,17 @@
       }
     ];
 
+    const TRAINING_SYSTEMS = [
+      {
+        id: 'training-archive',
+        iconBg: 'bg-[#E6ECEA] text-[#4C6460] border border-[#D3DFDB]',
+        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>',
+        title: '訓練課程歸檔系統平台',
+        url: 'https://script.google.com/macros/s/AKfycby21W0t7WPHe5pePSdpK4VOgBDaGGbGzjy07maO-apkI7Q6En1LcnlqwWw2G9jE0y5XYw/exec',
+        btnText: 'Start'
+      }
+    ];
+
     const PREVIEW_AUDITORS = {
       '7703': 'Kathy',
       '7704': 'Albert',
@@ -993,10 +1018,11 @@
     let isAdminUnlocked = false;
     let unlockedUser = '';
 
-    function renderPortalCards() {
-      const grid = document.getElementById('portal-grid');
+    function renderCardsToGrid(systems, gridId) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
       grid.replaceChildren();
-      PORTAL_SYSTEMS.forEach(sys => {
+      systems.forEach(sys => {
         const card = document.createElement('div');
         card.className = 'portal-card rounded-3xl border p-5 sm:p-6 flex flex-col justify-between gap-5';
 
@@ -1027,6 +1053,11 @@
         card.appendChild(bottom);
         grid.appendChild(card);
       });
+    }
+
+    function renderPortalCards() {
+      renderCardsToGrid(PORTAL_SYSTEMS, 'portal-grid');
+      renderCardsToGrid(TRAINING_SYSTEMS, 'training-grid');
     }
 
     function switchView(view) {
