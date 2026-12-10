@@ -305,7 +305,7 @@
           </div>
 
           <div class="w-full overflow-x-auto" style="-webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;">
-            <svg viewBox="0 0 780 734" class="w-full h-auto min-w-[600px] select-none" role="img" aria-label="漢來美食服務體驗與營運協同團隊系統架構圖">
+            <svg viewBox="0 0 780 752" class="w-full h-auto min-w-[600px] select-none" role="img" aria-label="漢來美食服務體驗與營運協同團隊系統架構圖">
               <defs>
                 <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -326,7 +326,7 @@
                 <clipPath id="clip-sys-phone"><rect x="422" y="308" width="204" height="66" rx="14"/></clipPath>
                 <clipPath id="clip-sys-portal"><rect x="272" y="516" width="252" height="100" rx="16"/></clipPath>
                 <clipPath id="clip-sys-tools"><rect x="554" y="520" width="204" height="92" rx="14"/></clipPath>
-                <clipPath id="clip-sys-training"><rect x="268" y="646" width="260" height="70" rx="14"/></clipPath>
+                <clipPath id="clip-sys-training"><rect x="272" y="646" width="252" height="84" rx="14"/></clipPath>
               </defs>
 
               <rect x="8" y="8" width="764" height="624" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
@@ -523,17 +523,32 @@
                 <text x="656" y="598" text-anchor="middle" font-size="10.5" fill="#475569">支援「最常用五路線」排行</text>
               </g>
 
-              <!-- Row 6: 訓練課程歸檔系統平台 (教育訓練) -->
+              <!-- Row 6: 訓練課程歸檔系統平台 + 課程總覽紀錄/照片歸檔 -->
               <line class="edge-anim role-system" x1="398" y1="616" x2="398" y2="643" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+              <!-- Red cross-system link: <分店與信箱設定表> (總部稽核人員) -> 訓練課程歸檔系統平台 -->
+              <path class="edge-anim role-link" d="M 396 496 L 257 496 L 257 688 L 268 688" fill="none" stroke="#f8fafc" stroke-width="6"/>
+              <path class="edge-anim role-link" d="M 396 496 L 257 496 L 257 688 L 268 688" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow-red)"/>
+
               <g class="svg-node role-system" data-id="sys_training" tabindex="0">
-                <rect class="node-shape" x="268" y="646" width="260" height="70" rx="14" fill="#ffffff"/>
+                <rect class="node-shape" x="272" y="646" width="252" height="84" rx="14" fill="#ffffff"/>
                 <g clip-path="url(#clip-sys-training)">
-                  <rect x="268" y="646" width="260" height="21" fill="#ecfdf5"/>
+                  <rect x="272" y="646" width="252" height="21" fill="#ecfdf5"/>
                 </g>
-                <rect class="node-border" x="268" y="646" width="260" height="70" rx="14" fill="none" stroke="#059669" stroke-width="1.8"/>
+                <rect class="node-border" x="272" y="646" width="252" height="84" rx="14" fill="none" stroke="#059669" stroke-width="1.8"/>
                 <text x="398" y="660" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">教育訓練 · GAS Web App</text>
-                <text x="398" y="685" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">訓練課程歸檔系統平台</text>
-                <text x="398" y="703" text-anchor="middle" font-size="10.5" fill="#475569">團隊教育訓練課程歸檔查詢</text>
+                <text x="398" y="684" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">訓練課程歸檔系統平台</text>
+                <text x="398" y="703" text-anchor="middle" font-size="10" fill="#475569">歸檔查詢 · 講師成果 · 年度統計 · 課程登錄</text>
+                <text x="398" y="718" text-anchor="middle" font-size="10" fill="#047857">總部稽核人員驗證 · CacheService 照片快取</text>
+              </g>
+
+              <line class="edge-anim role-form" x1="524" y1="688" x2="550" y2="688" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+
+              <g class="svg-node role-form" data-id="form_training" tabindex="0">
+                <rect class="node-shape" x="554" y="646" width="204" height="84" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>
+                <text x="656" y="672" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">&lt;課程總覽紀錄 / 照片歸檔&gt;</text>
+                <text x="656" y="693" text-anchor="middle" font-size="10.5" fill="#475569">2026 明細 (25筆) · 品牌分店歸檔</text>
+                <text x="656" y="712" text-anchor="middle" font-size="10.5" fill="#475569">課程照片歸檔子資料夾 (點擊載入)</text>
               </g>
             </svg>
           </div>
@@ -1028,13 +1043,34 @@
         badge: '教育訓練 · GAS Web App',
         badgeClass: 'bg-emerald-100 text-emerald-800',
         title: '訓練課程歸檔系統平台',
-        summary: '團隊教育訓練專屬系統，提供訓練課程資料歸檔與線上查閱，掛載於團隊系統入口首頁「教育訓練」區塊。',
+        summary: '整合「歸檔查詢 → 講師成果 → 年度統計 → 課程登錄」四大分頁，串聯「課程總覽紀錄」、「課程照片歸檔」與「分店與信箱設定表」三方雲端資源。',
         links: [
-          '由「SEOE 團隊系統入口首頁 ＞ 教育訓練」卡片直接開啟使用。'
+          '紅線連動「服務稽核_分店與信箱設定表 ＞ 總部稽核人員」：進入「課程登錄」分頁直接驗證人員姓名與密碼（大標題：總部稽核人員驗證）。',
+          '連動「課程總覽紀錄」試算表：讀取「2026」年度明細清單與「品牌分店歸檔」選項，新增紀錄時同步寫回試算表並刷新品牌／講師清單。',
+          '連動「課程照片歸檔」資料夾：開啟網頁先透過 getInitialData() 秒速載入清單（頁首顯示連線燈號與同步視窗），點擊結案小卡時再由 getCoursePhotos() 動態抓取照片並搭配 CacheService 快取。'
         ],
-        job: 'GAS Web App 線上即時服務。',
+        job: 'GAS Web App 即時連線作業（支援 iPhone 版面與「我的」身分授權）。',
         urls: [
-          { label: '開啟訓練課程歸檔系統平台', href: 'https://script.google.com/macros/s/AKfycby21W0t7WPHe5pePSdpK4VOgBDaGGbGzjy07maO-apkI7Q6En1LcnlqwWw2G9jE0y5XYw/exec' }
+          { label: '開啟訓練課程歸檔系統平台', href: 'https://script.google.com/macros/s/AKfycby21W0t7WPHe5pePSdpK4VOgBDaGGbGzjy07maO-apkI7Q6En1LcnlqwWw2G9jE0y5XYw/exec' },
+          { label: '開啟課程總覽紀錄（試算表）', href: 'https://docs.google.com/spreadsheets/d/1og-0vg-egjk7sF01KB7ShppQjJZ1Xtr482E8mDhU-mI/edit' },
+          { label: '開啟課程照片歸檔（雲端資料夾）', href: 'https://drive.google.com/drive/folders/1nCdzj7WERP-kV-_UAFisUxHJf99JyrSq' }
+        ]
+      },
+      form_training: {
+        badge: '表單與雲端資料夾 · 教育訓練資料庫',
+        badgeClass: 'bg-slate-200 text-slate-800',
+        title: '課程總覽紀錄 與 課程照片歸檔資料夾',
+        summary: '教育訓練系統的底層試算表與照片儲存架構：試算表負責清單與統計，雲端資料夾負責依場次儲存現場課程照片。',
+        links: [
+          '試算表「2026」分頁：記錄 No.、日期、時間、中/西餐、品牌、餐廳場地、課程名稱、授課講師、參與對象、人次、時數、分類、照片資料夾連結與結案備註。',
+          '試算表「品牌分店歸檔」分頁：供應「課程登錄」表單的品牌、分店與講師清單。',
+          '「訓練課程歸檔 ＞ 課程照片歸檔」資料夾：每場次獨立子資料夾，由 getCoursePhotos() 按需讀取並快取，避免初始化逾時。'
+        ],
+        job: '隨「訓練課程歸檔系統平台」查詢與登錄即時讀寫更新。',
+        urls: [
+          { label: '開啟課程總覽紀錄（試算表）', href: 'https://docs.google.com/spreadsheets/d/1og-0vg-egjk7sF01KB7ShppQjJZ1Xtr482E8mDhU-mI/edit' },
+          { label: '開啟訓練課程歸檔（主資料夾）', href: 'https://drive.google.com/drive/folders/1jH1CMCOjRydZzcQ7AqEMcCnkzGA9zQqz' },
+          { label: '開啟課程照片歸檔（照片資料夾）', href: 'https://drive.google.com/drive/folders/1nCdzj7WERP-kV-_UAFisUxHJf99JyrSq' }
         ]
       }
     };
