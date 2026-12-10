@@ -658,14 +658,11 @@
         <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">後台權限驗證</span>
         <button type="button" id="btn-pwd-close" class="text-slate-400 hover:text-slate-600 text-lg leading-none" aria-label="關閉">×</button>
       </div>
-      <h3 class="text-lg font-bold text-slate-900">請輸入總部稽核人員密碼</h3>
-      <p class="text-xs text-slate-500 mt-1">
-        密碼比對「服務稽核_分店與信箱設定表 ＞ 總部稽核人員」清單，通過後即可檢視系統架構與底層檔案連結。
-      </p>
+      <h3 class="text-lg font-bold text-slate-900">總部服務稽核人員驗證</h3>
 
       <form id="pwd-form" class="mt-4 space-y-3">
         <div>
-          <input id="pwd-input" type="password" inputmode="numeric" autocomplete="off" placeholder="請輸入 4 位數密碼"
+          <input id="pwd-input" type="password" inputmode="numeric" autocomplete="off"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900">
           <div id="pwd-error" class="text-xs text-rose-600 mt-1.5 hidden"></div>
         </div>
@@ -674,7 +671,7 @@
             取消
           </button>
           <button type="submit" id="btn-pwd-submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#5E6E60] hover:bg-[#4D5C4F] text-[#FCFBF8]">
-            確認解鎖
+            密碼驗證
           </button>
         </div>
       </form>
@@ -1100,7 +1097,7 @@
 
       const finishSuccess = (name) => {
         submitBtn.disabled = false;
-        submitBtn.textContent = '確認解鎖';
+        submitBtn.textContent = '密碼驗證';
         handleUnlockSuccess(name);
       };
 
@@ -1108,7 +1105,7 @@
         errEl.textContent = msg || '密碼錯誤，請確認「總部稽核人員」清單內的密碼';
         errEl.classList.remove('hidden');
         submitBtn.disabled = false;
-        submitBtn.textContent = '確認解鎖';
+        submitBtn.textContent = '密碼驗證';
       };
 
       if (hasGasApiConfigured()) {
