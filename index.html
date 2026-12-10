@@ -231,7 +231,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
             <div class="bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-200 text-center">
               <div class="text-xs text-slate-500">系統入口</div>
-              <div class="text-lg font-bold text-slate-900">5 大平台</div>
+              <div class="text-lg font-bold text-slate-900">5 系統 ＋ 首頁</div>
             </div>
             <div class="bg-emerald-50 rounded-xl px-3.5 py-2.5 border border-emerald-200 text-center">
               <div class="text-xs text-emerald-700">核心樞紐</div>
@@ -255,7 +255,7 @@
             全部關聯
           </button>
           <button type="button" data-filter="system" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>系統（5 大平台）
+            <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>系統（5 大平台 ＋ 首頁 / 小工具）
           </button>
           <button type="button" data-filter="form" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-sm bg-slate-500 inline-block"></span>表單（試算表 / 資料夾）
@@ -277,8 +277,8 @@
             <span id="active-filter-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">顯示全部</span>
           </div>
 
-          <div class="w-full overflow-x-auto">
-            <svg viewBox="0 0 740 560" class="w-full h-auto min-w-[560px] select-none" role="img" aria-label="漢來美食服務稽核與評論五大系統架構圖">
+          <div class="w-full overflow-x-auto" style="-webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;">
+            <svg viewBox="0 0 780 640" class="w-full h-auto min-w-[600px] select-none" role="img" aria-label="漢來美食服務體驗與營運協同團隊系統架構圖">
               <defs>
                 <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -289,144 +289,188 @@
                 <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </marker>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
               </defs>
 
-              <rect x="8" y="8" width="724" height="544" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+              <rect x="8" y="8" width="764" height="624" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
 
               <!-- Cross-System Red Arrows from Hub -->
-              <line class="edge-anim role-link" x1="370" y1="184" x2="370" y2="106" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
-              <line class="edge-anim role-link" x1="268" y1="216" x2="220" y2="216" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
-              <line class="edge-anim role-link" x1="472" y1="216" x2="520" y2="216" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
-              <path class="edge-anim role-link" d="M 330 248 L 330 278 L 265 278 L 265 304" fill="none" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
-              <path class="edge-anim role-link" d="M 410 248 L 410 278 L 505 278 L 505 304" fill="none" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+              <line class="edge-anim role-link" x1="390" y1="186" x2="390" y2="100" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+              <line class="edge-anim role-link" x1="288" y1="218" x2="218" y2="218" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+              <line class="edge-anim role-link" x1="492" y1="218" x2="562" y2="218" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+              <path class="edge-anim role-link" d="M 345 250 L 345 280 L 269 280 L 269 304" fill="none" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+              <path class="edge-anim role-link" d="M 435 250 L 435 280 L 524 280 L 524 304" fill="none" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+              <!-- Active Cross-System Link: form_phone -> sys_online -->
+              <path class="edge-anim role-link" d="M 414 440 L 398 440 L 398 350 L 376 350" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow-red)"/>
 
               <!-- Data Source Dashed Lines -->
-              <path class="edge-anim role-form" d="M 115 84 L 115 64 L 248 64" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
-              <line class="edge-anim role-form" x1="115" y1="146" x2="115" y2="178" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
-              <line class="edge-anim role-form" x1="625" y1="146" x2="625" y2="178" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
-              <line class="edge-anim role-form" x1="265" y1="374" x2="265" y2="398" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
-              <line class="edge-anim role-form" x1="505" y1="374" x2="505" y2="398" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+              <path class="edge-anim role-form" d="M 115 86 L 115 60 L 268 60" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+              <line class="edge-anim role-form" x1="115" y1="146" x2="115" y2="180" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+              <line class="edge-anim role-form" x1="665" y1="146" x2="665" y2="180" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+              <line class="edge-anim role-form" x1="271" y1="374" x2="271" y2="400" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+              <line class="edge-anim role-form" x1="524" y1="374" x2="524" y2="400" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
 
-              <!-- Future Planned Links -->
-              <path class="edge-anim role-link" d="M 162 340 L 115 340 L 115 256" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-slate)"/>
-              <rect class="edge-anim role-link" x="22" y="286" width="112" height="22" rx="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-              <text class="edge-anim role-link" x="78" y="300" text-anchor="middle" font-size="11" fill="#475569">穩定後可串接</text>
-              <path class="edge-anim role-link" d="M 400 438 L 386 438 L 386 350 L 368 350" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow-red)"/>
+              <!-- Portal Layer Connectors (Bottom Band) -->
+              <line class="edge-anim role-link" x1="336" y1="478" x2="336" y2="512" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow-red)"/>
+              <line class="edge-anim role-form" x1="242" y1="566" x2="268" y2="566" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+              <line class="edge-anim role-link" x1="524" y1="566" x2="550" y2="566" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+              <!-- Future Planned Link: sys_online -> sys_defect -->
+              <path class="edge-anim role-link" d="M 166 340 L 118 340 L 118 258" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-slate)"/>
+              <rect class="edge-anim role-link" x="68" y="286" width="100" height="22" rx="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <text class="edge-anim role-link" x="118" y="301" text-anchor="middle" font-size="10.5" fill="#475569">穩定後可串接</text>
 
               <!-- Job Arrows -->
-              <line class="edge-anim role-job" x1="54" y1="252" x2="54" y2="396" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-brown)"/>
-              <path class="edge-anim role-job" d="M 464 236 Q 505 248 532 254" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-brown)"/>
-              <line class="edge-anim role-job" x1="654" y1="252" x2="654" y2="274" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-brown)"/>
-              <line class="edge-anim role-job" x1="612" y1="340" x2="634" y2="340" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-brown)"/>
+              <line class="edge-anim role-job" x1="58" y1="254" x2="58" y2="400" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-brown)"/>
+              <line class="edge-anim role-job" x1="466" y1="186" x2="466" y2="162" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-brown)"/>
+              <line class="edge-anim role-job" x1="702" y1="254" x2="702" y2="270" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-brown)"/>
+              <line class="edge-anim role-job" x1="626" y1="342" x2="650" y2="342" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-brown)"/>
 
               <!-- FORM: Left Top -->
               <g class="svg-node role-form" data-id="form_annual" tabindex="0">
-                <rect class="node-shape" x="22" y="84" width="186" height="60" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2"/>
-                <text x="115" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">&lt;年度資料清單 / 資料夾&gt;</text>
-                <text x="115" y="128" text-anchor="middle" font-size="11" fill="#475569">2026+ 追蹤總表 · 稽核 PDF</text>
+                <rect class="node-shape" x="22" y="86" width="186" height="60" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2"/>
+                <text x="115" y="110" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">&lt;年度資料清單 / 資料夾&gt;</text>
+                <text x="115" y="130" text-anchor="middle" font-size="11" fill="#475569">2026+ 追蹤總表 · 稽核 PDF</text>
               </g>
 
               <!-- FORM: Right Top -->
               <g class="svg-node role-form" data-id="form_review" tabindex="0">
-                <rect class="node-shape" x="532" y="84" width="186" height="60" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2"/>
-                <text x="625" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">&lt;評論與週星等追蹤總表&gt;</text>
-                <text x="625" y="128" text-anchor="middle" font-size="11" fill="#475569">負評明細 · 週星等追蹤</text>
+                <rect class="node-shape" x="572" y="86" width="186" height="60" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2"/>
+                <text x="665" y="110" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">&lt;評論與週星等追蹤總表&gt;</text>
+                <text x="665" y="130" text-anchor="middle" font-size="11" fill="#475569">負評明細 · 週星等追蹤</text>
               </g>
 
               <!-- SYSTEM 5: Top (服務稽核成績統計平台) -->
               <g class="svg-node role-system" data-id="sys_score" tabindex="0">
-                <rect class="node-shape" x="252" y="28" width="236" height="72" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
-                <rect x="252" y="28" width="236" height="22" rx="14" fill="#eff6ff"/>
-                <rect x="252" y="42" width="236" height="8" fill="#eff6ff"/>
-                <text x="370" y="43" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">系統 ⑤ · GAS Web App</text>
-                <text x="370" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">服務稽核成績統計平台</text>
-                <text x="370" y="86" text-anchor="middle" font-size="11.5" fill="#475569">當期/年度雙區 · 2026+ 全指標與 YoY</text>
+                <rect class="node-shape" x="272" y="24" width="236" height="72" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+                <rect x="272" y="24" width="236" height="22" rx="14" fill="#eff6ff"/>
+                <rect x="272" y="38" width="236" height="8" fill="#eff6ff"/>
+                <text x="390" y="39" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">系統 ⑤ · GAS Web App</text>
+                <text x="390" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">服務稽核成績統計平台</text>
+                <text x="390" y="82" text-anchor="middle" font-size="11" fill="#475569">當期/年度雙區 · 2026+ 全指標與 YoY</text>
+              </g>
+
+              <!-- JOB: Sort (Cleanly placed between sys_score and hub_config) -->
+              <g class="svg-node role-job" data-id="job_sort" tabindex="0">
+                <rect class="node-shape" x="418" y="114" width="124" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+                <text x="480" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">每日 9 a.m.</text>
+                <text x="480" y="149" text-anchor="middle" font-size="10" fill="#78350f">分店排序與格式檢查</text>
               </g>
 
               <!-- SYSTEM 4: Left (服務稽核缺失改善儀表板) -->
               <g class="svg-node role-system" data-id="sys_defect" tabindex="0">
-                <rect class="node-shape" x="22" y="182" width="192" height="70" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
-                <rect x="22" y="182" width="192" height="21" rx="14" fill="#eff6ff"/>
-                <rect x="22" y="195" width="192" height="8" fill="#eff6ff"/>
-                <text x="118" y="196" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">系統 ④ · GAS Web App</text>
-                <text x="118" y="220" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">服務稽核缺失改善儀表板</text>
-                <text x="118" y="239" text-anchor="middle" font-size="11" fill="#475569">2026 起 7 分頁追蹤 · 密碼 0525</text>
+                <rect class="node-shape" x="22" y="184" width="192" height="70" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+                <rect x="22" y="184" width="192" height="21" rx="14" fill="#eff6ff"/>
+                <rect x="22" y="197" width="192" height="8" fill="#eff6ff"/>
+                <text x="118" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">系統 ④ · GAS Web App</text>
+                <text x="118" y="222" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">服務稽核缺失改善儀表板</text>
+                <text x="118" y="241" text-anchor="middle" font-size="11" fill="#475569">2026+ 7 分頁追蹤 · 密碼 0525</text>
               </g>
 
               <!-- CENTRAL HUB -->
               <g class="svg-node role-form is-selected" data-id="hub_config" tabindex="0">
-                <rect class="node-shape" x="268" y="184" width="204" height="64" rx="32" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
-                <text x="370" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">&lt;分店與信箱設定表&gt;</text>
-                <text x="370" y="230" text-anchor="middle" font-size="11.5" fill="#047857">全系統核心樞紐 · 28 店</text>
+                <rect class="node-shape" x="288" y="186" width="204" height="64" rx="32" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+                <text x="390" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">&lt;分店與信箱設定表&gt;</text>
+                <text x="390" y="232" text-anchor="middle" font-size="11.5" fill="#047857">全系統核心樞紐 · 28 店</text>
               </g>
 
               <!-- SYSTEM 3: Right (評論星等與負評分析看板) -->
               <g class="svg-node role-system" data-id="sys_review" tabindex="0">
-                <rect class="node-shape" x="526" y="182" width="192" height="70" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
-                <rect x="526" y="182" width="192" height="21" rx="14" fill="#eff6ff"/>
-                <rect x="526" y="195" width="192" height="8" fill="#eff6ff"/>
-                <text x="622" y="196" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">系統 ③ · GAS Web App</text>
-                <text x="622" y="220" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">評論星等與負評分析看板</text>
-                <text x="622" y="239" text-anchor="middle" font-size="11" fill="#475569">品牌色走勢 · 服務稽核驗證</text>
+                <rect class="node-shape" x="566" y="184" width="192" height="70" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+                <rect x="566" y="184" width="192" height="21" rx="14" fill="#eff6ff"/>
+                <rect x="566" y="197" width="192" height="8" fill="#eff6ff"/>
+                <text x="662" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">系統 ③ · GAS Web App</text>
+                <text x="662" y="222" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">評論星等與負評分析看板</text>
+                <text x="662" y="241" text-anchor="middle" font-size="11" fill="#475569">品牌色走勢 · 服務稽核驗證</text>
+              </g>
+
+              <!-- JOB: Manual Review Update -->
+              <g class="svg-node role-job" data-id="job_manual" tabindex="0">
+                <rect class="node-shape" x="638" y="274" width="124" height="32" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <text x="700" y="294" text-anchor="middle" font-size="11" font-weight="600" fill="#c2410c">每日/週手動更新</text>
               </g>
 
               <!-- SYSTEM 2: Bottom Left-Center (餐廳服務稽核線上檢視表) -->
               <g class="svg-node role-system" data-id="sys_online" tabindex="0">
-                <rect class="node-shape" x="162" y="308" width="206" height="66" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
-                <rect x="162" y="308" width="206" height="20" rx="14" fill="#eff6ff"/>
-                <rect x="162" y="320" width="206" height="8" fill="#eff6ff"/>
-                <text x="265" y="322" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">系統 ② · GitHub Pages + GAS</text>
-                <text x="265" y="345" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">餐廳服務稽核線上檢視表</text>
-                <text x="265" y="363" text-anchor="middle" font-size="11" fill="#475569">讀雙月電話表 · PDF 隱去撥打人</text>
+                <rect class="node-shape" x="166" y="308" width="206" height="66" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+                <rect x="166" y="308" width="206" height="20" rx="14" fill="#eff6ff"/>
+                <rect x="166" y="320" width="206" height="8" fill="#eff6ff"/>
+                <text x="269" y="322" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">系統 ② · GitHub Pages + GAS</text>
+                <text x="269" y="345" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">餐廳服務稽核線上檢視表</text>
+                <text x="269" y="363" text-anchor="middle" font-size="11" fill="#475569">讀雙月電話表 · PDF 隱去撥打人</text>
               </g>
 
               <!-- SYSTEM 1: Bottom Right-Center (餐廳服務稽核電話檢視) -->
               <g class="svg-node role-system" data-id="sys_phone" tabindex="0">
-                <rect class="node-shape" x="404" y="308" width="204" height="66" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-                <rect x="404" y="308" width="204" height="20" rx="14" fill="#f5f3ff"/>
-                <rect x="404" y="320" width="204" height="8" fill="#f5f3ff"/>
-                <text x="506" y="322" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6d28d9">系統 ① · GAS Web App</text>
-                <text x="506" y="345" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">餐廳服務稽核電話檢視</text>
-                <text x="506" y="363" text-anchor="middle" font-size="11" fill="#475569">雙月建檔 · P/Q/R 撥打紀錄</text>
+                <rect class="node-shape" x="422" y="308" width="204" height="66" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+                <rect x="422" y="308" width="204" height="20" rx="14" fill="#f5f3ff"/>
+                <rect x="422" y="320" width="204" height="8" fill="#f5f3ff"/>
+                <text x="524" y="322" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6d28d9">系統 ① · GAS Web App</text>
+                <text x="524" y="345" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">餐廳服務稽核電話檢視</text>
+                <text x="524" y="363" text-anchor="middle" font-size="11" fill="#475569">雙月建檔 · P/Q/R 撥打紀錄</text>
+              </g>
+
+              <!-- JOB: Phone Sync -->
+              <g class="svg-node role-job" data-id="job_phone_sync" tabindex="0">
+                <rect class="node-shape" x="654" y="314" width="104" height="58" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+                <text x="706" y="335" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">9:30 a.m.</text>
+                <text x="706" y="351" text-anchor="middle" font-size="10" fill="#78350f">同步當期與</text>
+                <text x="706" y="364" text-anchor="middle" font-size="10" fill="#78350f">未來雙月店</text>
+              </g>
+
+              <!-- JOB: PDF Scan -->
+              <g class="svg-node role-job" data-id="job_pdf" tabindex="0">
+                <rect class="node-shape" x="22" y="404" width="118" height="74" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+                <text x="81" y="429" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">每日 9 a.m.</text>
+                <text x="81" y="447" text-anchor="middle" font-size="10.5" fill="#78350f">掃描 2026+ PDF</text>
+                <text x="81" y="463" text-anchor="middle" font-size="10.5" fill="#78350f">自動更新總表</text>
               </g>
 
               <!-- FORM: Bottom Left -->
               <g class="svg-node role-form" data-id="form_online_tabs" tabindex="0">
-                <rect class="node-shape" x="150" y="402" width="230" height="74" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2"/>
-                <text x="265" y="423" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">設定表內 5 個專屬分頁</text>
-                <text x="265" y="443" text-anchor="middle" font-size="10.5" fill="#475569">&lt;總部稽核人員&gt; · &lt;系統設定&gt;</text>
-                <text x="265" y="460" text-anchor="middle" font-size="10.5" fill="#475569">&lt;服務 60%&gt; · &lt;清潔 40%&gt; · &lt;重點觀察&gt;</text>
+                <rect class="node-shape" x="156" y="404" width="230" height="74" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2"/>
+                <text x="271" y="425" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">設定表內 5 個專屬分頁</text>
+                <text x="271" y="445" text-anchor="middle" font-size="10.5" fill="#475569">&lt;總部稽核人員&gt; · &lt;系統設定&gt;</text>
+                <text x="271" y="462" text-anchor="middle" font-size="10.5" fill="#475569">&lt;服務 60%&gt; · &lt;清潔 40%&gt; · &lt;重點觀察&gt;</text>
               </g>
 
               <!-- FORM: Bottom Right -->
               <g class="svg-node role-form" data-id="form_phone" tabindex="0">
-                <rect class="node-shape" x="400" y="402" width="212" height="74" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="4 2"/>
-                <text x="506" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">&lt;服務稽核_電話檢視&gt;</text>
-                <text x="506" y="443" text-anchor="middle" font-size="10.5" fill="#5b21b6">電話檢視總覽（動態公式 2:60）</text>
-                <text x="506" y="460" text-anchor="middle" font-size="10.5" fill="#5b21b6">雙月分頁 · P/Q/R 供檢視表連動</text>
+                <rect class="node-shape" x="414" y="404" width="220" height="74" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="4 2"/>
+                <text x="524" y="425" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">&lt;服務稽核_電話檢視&gt;</text>
+                <text x="524" y="445" text-anchor="middle" font-size="10.5" fill="#5b21b6">電話檢視總覽（動態公式 2:60）</text>
+                <text x="524" y="462" text-anchor="middle" font-size="10.5" fill="#5b21b6">雙月分頁 · P/Q/R 供檢視表連動</text>
               </g>
 
-              <!-- JOBS -->
-              <g class="svg-node role-job" data-id="job_pdf" tabindex="0">
-                <rect class="node-shape" x="18" y="402" width="118" height="74" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-                <text x="77" y="428" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">每日 9 a.m.</text>
-                <text x="77" y="446" text-anchor="middle" font-size="10.5" fill="#78350f">掃描 2026+ PDF</text>
-                <text x="77" y="462" text-anchor="middle" font-size="10.5" fill="#78350f">自動更新總表</text>
+              <!-- PORTAL LAYER (Row 5): Team Calendar + Team Portal Home + Mini-Tools -->
+              <g class="svg-node role-form" data-id="form_calendar" tabindex="0">
+                <rect class="node-shape" x="22" y="520" width="220" height="92" rx="14" fill="#f0fdf4" stroke="#14b8a6" stroke-width="1.4" stroke-dasharray="4 2"/>
+                <text x="132" y="546" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">&lt;團隊 Google 行事曆&gt;</text>
+                <text x="132" y="568" text-anchor="middle" font-size="10.5" fill="#0f766e">近 7 天行程清單即時同步</text>
+                <text x="132" y="588" text-anchor="middle" font-size="10.5" fill="#0f766e">「服務稽核」關鍵字圖示提醒</text>
               </g>
-              <g class="svg-node role-job" data-id="job_manual" tabindex="0">
-                <rect class="node-shape" x="598" y="274" width="124" height="32" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3 2"/>
-                <text x="660" y="294" text-anchor="middle" font-size="11" font-weight="600" fill="#c2410c">每日/週手動更新</text>
+
+              <g class="svg-node role-system" data-id="sys_portal" tabindex="0">
+                <rect class="node-shape" x="272" y="516" width="252" height="100" rx="16" fill="#ffffff" stroke="#0d9488" stroke-width="2.2"/>
+                <rect x="272" y="516" width="252" height="23" rx="16" fill="#f0fdfa"/>
+                <rect x="272" y="530" width="252" height="9" fill="#f0fdfa"/>
+                <text x="398" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">團隊入口 · GitHub Pages + GAS API</text>
+                <text x="398" y="558" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">SEOE 團隊系統入口首頁</text>
+                <text x="398" y="579" text-anchor="middle" font-size="11" fill="#475569">串接 5 大系統 · 行事曆 · 團隊小工具</text>
+                <text x="398" y="598" text-anchor="middle" font-size="10.5" fill="#0f766e">驗證「總部稽核人員」密碼解鎖本圖</text>
               </g>
-              <g class="svg-node role-job" data-id="job_sort" tabindex="0">
-                <rect class="node-shape" x="492" y="256" width="100" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-                <text x="542" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">每日 9 a.m.</text>
-                <text x="542" y="291" text-anchor="middle" font-size="10" fill="#78350f">分店排序檢查</text>
-              </g>
-              <g class="svg-node role-job" data-id="job_phone_sync" tabindex="0">
-                <rect class="node-shape" x="634" y="316" width="88" height="58" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-                <text x="678" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">9:30 a.m.</text>
-                <text x="678" y="354" text-anchor="middle" font-size="10" fill="#78350f">同步當期與</text>
-                <text x="678" y="367" text-anchor="middle" font-size="10" fill="#78350f">未來雙月店</text>
+
+              <g class="svg-node role-system" data-id="sys_tools" tabindex="0">
+                <rect class="node-shape" x="554" y="520" width="204" height="92" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+                <rect x="554" y="520" width="204" height="21" rx="14" fill="#f0f9ff"/>
+                <rect x="554" y="533" width="204" height="8" fill="#f0f9ff"/>
+                <text x="656" y="534" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0369a1">團隊小工具 · GAS Web App</text>
+                <text x="656" y="560" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">臺北捷運票價與距離查詢</text>
+                <text x="656" y="581" text-anchor="middle" font-size="10.5" fill="#475569">118 站 / 13,924 組路線</text>
+                <text x="656" y="598" text-anchor="middle" font-size="10.5" fill="#475569">支援「最常用五路線」排行</text>
               </g>
             </svg>
           </div>
@@ -876,6 +920,48 @@
         links: ['避免過去歷史月份被新開幕或結束營業分店覆寫。'],
         job: '每日台灣時間上午 9:30 左右自動執行。',
         urls: [{ label: '開啟服務稽核_電話檢視', href: 'https://docs.google.com/spreadsheets/d/1-F6oJAKDIC5xGrEekqhq0-nnSZbMBLljFxRAKIQkW9s/edit' }]
+      }
+      ,
+      sys_portal: {
+        badge: '團隊入口 · GitHub Pages + GAS API',
+        badgeClass: 'bg-teal-100 text-teal-800',
+        title: '漢來美食｜服務體驗與營運協同團隊 系統入口',
+        summary: '整合五大稽核與評論系統、近 7 天團隊行事曆及團隊小工具之單一入口首頁。採用 GitHub Pages 託管靜態前端（文青莫蘭迪視覺），並透過 GAS JSON API 後端即時讀取日曆與驗證密碼。',
+        links: [
+          '右側／上方卡片依序串接：電話檢視、線上檢視表、Google評論看板、缺失改善儀表板、成績統計平台。',
+          '透過 GAS 後端 API 讀取「服務稽核_分店與信箱設定表 > 總部稽核人員」密碼解鎖本互動架構圖。',
+          '左側／下方即時顯示團隊近 7 天 Google 行事曆與團隊小工具快速入口。'
+        ],
+        job: 'GitHub Pages 靜態頁免重部 GAS，更新 index.html 推上儲存庫約 1 分鐘自動生效。',
+        urls: [
+          { label: '團隊入口後端 API (/exec)', href: 'https://script.google.com/macros/s/AKfycbw9de7iIkhlH8IDspx0_el1KHCTqJTbYj0-f6XhCGjmv1qNXb57CXs9Y12mHYEcWdHMGg/exec' }
+        ]
+      },
+      form_calendar: {
+        badge: '表單 · 團隊共用 Google 行事曆',
+        badgeClass: 'bg-teal-100 text-teal-800',
+        title: 'SEOE 團隊 Google 行事曆（近 7 天行程）',
+        summary: '由團隊入口 GAS 後端 API（CalendarApp）即時讀取團隊共用日曆未來 7 天行程，支援內部未公開日曆直接呈現在首頁清單。',
+        links: [
+          '行程標題含「服務稽核」關鍵字時，自動在前方加上莫蘭迪檢視表小圖示與暖沙色底高亮提醒。'
+        ],
+        job: '每次開啟入口首頁即時抓取最新行程。',
+        urls: [
+          { label: '開啟團隊 Google 日曆', href: 'https://calendar.google.com/calendar/u/0?cid=NTNjMzczZGIxYmI5OGFmYTQ0OWUyYzlhYjlhNzJmZTA5YTU4NjhlYjgyYjFjNDI2MTU5YmQ0N2E2OWQyYmY1OEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t' }
+        ]
+      },
+      sys_tools: {
+        badge: '團隊小工具 · GAS Web App',
+        badgeClass: 'bg-sky-100 text-sky-800',
+        title: '臺北捷運各站票價與距離查詢',
+        summary: '內建 118 座臺北捷運車站與 13,924 組起訖站票價、距離及動態轉乘路線規劃，支援「記錄最常使用的五條路線」排行榜與一鍵帶入查詢。',
+        links: [
+          '掛載於團隊入口首頁左下角「團隊小工具」區塊，未來可透過 TEAM_TOOLS 清單持續擴充新工具。'
+        ],
+        job: '純前端互動運算，開啟即可即時查詢。',
+        urls: [
+          { label: '開啟臺北捷運查詢工具', href: 'https://script.google.com/macros/s/AKfycbzy6sE4I22eUMO_dCKJd0wTaSrgr8o8ZHfy14wP4rHXZ0qY4-yqjcfllOmyU0kGgaRN/exec' }
+        ]
       }
     };
 
