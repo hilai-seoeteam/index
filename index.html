@@ -1435,13 +1435,13 @@
       let resolvedKey = ev.ownerKey || '';
       let resolvedOwner = ev.owner || '';
       if (!resolvedKey && rawCid) {
-        if (rawCid === '5' || rawCid === '6' || rawCid === 'YELLOW' || rawCid === 'ORANGE') {
+        if (rawCid === '6' || rawCid === 'ORANGE') {
           resolvedKey = 'kathy';
           resolvedOwner = 'Kathy';
-        } else if (rawCid === '10' || rawCid === '2' || rawCid === 'GREEN' || rawCid === 'PALE_GREEN') {
+        } else if (rawCid === '10' || rawCid === 'GREEN') {
           resolvedKey = 'albert';
           resolvedOwner = 'Albert';
-        } else if (rawCid === '3' || rawCid === '1' || rawCid === '9' || rawCid === 'MAUVE' || rawCid === 'PALE_BLUE' || rawCid === 'BLUE') {
+        } else if (rawCid === '1' || rawCid === 'PALE_BLUE') {
           resolvedKey = 'lala';
           resolvedOwner = 'Lala';
         }
