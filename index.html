@@ -1431,31 +1431,43 @@
       const metaRow = document.createElement('div');
       metaRow.className = 'flex flex-wrap items-center gap-1.5 mt-1';
 
-      if (ev.owner) {
-        const ownerStyles = {
-          kathy: {
-            pill: 'bg-[#F7EAE1] text-[#A25B36] border-[#E7CFC0]',
-            dot: 'bg-[#C97B52]'
-          },
-          albert: {
-            pill: 'bg-[#E4EDE5] text-[#3F6347] border-[#C6D8C9]',
-            dot: 'bg-[#5E8264]'
-          },
-          lala: {
-            pill: 'bg-[#EEEAF5] text-[#61527A] border-[#DBD3E8]',
-            dot: 'bg-[#8572A3]'
-          }
-        };
-        const st = ownerStyles[ev.ownerKey] || {
-          pill: 'bg-[#EFECE4] text-[#5E584F] border-[#DDD7CB]',
-          dot: 'bg-[#8D867C]'
-        };
+      const rawCid = String(ev.colorId || '').trim().toUpperCase();
+      let resolvedKey = ev.ownerKey || '';
+      let resolvedOwner = ev.owner || '';
+      if (!resolvedKey && rawCid) {
+        if (rawCid === '5' || rawCid === '6' || rawCid === 'YELLOW' || rawCid === 'ORANGE') {
+          resolvedKey = 'kathy';
+          resolvedOwner = 'Kathy';
+        } else if (rawCid === '10' || rawCid === '2' || rawCid === 'GREEN' || rawCid === 'PALE_GREEN') {
+          resolvedKey = 'albert';
+          resolvedOwner = 'Albert';
+        } else if (rawCid === '3' || rawCid === '1' || rawCid === '9' || rawCid === 'MAUVE' || rawCid === 'PALE_BLUE' || rawCid === 'BLUE') {
+          resolvedKey = 'lala';
+          resolvedOwner = 'Lala';
+        }
+      }
+      const ownerStyles = {
+        kathy: {
+          pill: 'bg-[#F7EAE1] text-[#A25B36] border-[#E7CFC0]',
+          dot: 'bg-[#C97B52]'
+        },
+        albert: {
+          pill: 'bg-[#E4EDE5] text-[#3F6347] border-[#C6D8C9]',
+          dot: 'bg-[#5E8264]'
+        },
+        lala: {
+          pill: 'bg-[#EEEAF5] text-[#61527A] border-[#DBD3E8]',
+          dot: 'bg-[#8572A3]'
+        }
+      };
+      if (resolvedOwner && ownerStyles[resolvedKey]) {
+        const st = ownerStyles[resolvedKey];
         const ownerTag = document.createElement('span');
         ownerTag.className = `shrink-0 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] leading-none font-medium border ${st.pill}`;
         const dot = document.createElement('span');
         dot.className = `w-1.5 h-1.5 rounded-full ${st.dot}`;
         const ownerText = document.createElement('span');
-        ownerText.textContent = ev.owner;
+        ownerText.textContent = resolvedOwner;
         ownerTag.appendChild(dot);
         ownerTag.appendChild(ownerText);
         metaRow.appendChild(ownerTag);
