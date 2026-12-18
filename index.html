@@ -266,32 +266,37 @@
                     <line x1="3" y1="10" x2="21" y2="10"/>
                   </svg>
                 </div>
-                <span id="today-date-full" class="calendar-flip-date inline-block font-editorial text-lg font-bold text-[#33302C] tracking-tight leading-tight whitespace-nowrap">-- 年 -- 月 -- 日</span>
+                <span id="today-date-full" class="calendar-flip-date inline-flex items-baseline gap-1.5 font-editorial text-[#33302C] tracking-tight leading-none whitespace-nowrap">
+                  <span id="today-month-day" class="text-[22px] sm:text-[24px] font-bold">-- 月 -- 日</span>
+                  <span id="today-year" class="text-[14px] sm:text-[15px] font-semibold text-[#7A7368]">---- 年</span>
+                </span>
               </div>
               <span id="today-weekday-pill" class="calendar-flip-pill inline-block shrink-0 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#EDF2EC] text-[#4A614D] border border-[#D7E2D6]">星期--</span>
             </div>
 
             <!-- Bottom Row: Kaohsiung Weather & Air Quality (2-col grid matching calendar width) -->
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-2 gap-2.5 items-stretch">
               <!-- Weather -->
-              <div class="flex items-center gap-2 px-3 py-2 rounded-2xl bg-[#F7F5F0]/90 border border-[#EAE4D8] min-w-0">
+              <div class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-[#F7F5F0]/90 border border-[#EAE4D8] min-w-0 h-full">
                 <span id="kh-weather-icon" class="w-7 h-7 rounded-xl bg-[#EFE6D4] border border-[#E2D6BF] text-[#7A6343] flex items-center justify-center shrink-0">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="4"/>
                     <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
                   </svg>
                 </span>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-baseline gap-1 min-w-0">
+                <div class="min-w-0 flex-1 flex flex-col justify-center">
+                  <div class="flex items-baseline flex-wrap gap-x-1 gap-y-0.5 min-w-0">
                     <span id="kh-temp-now" class="text-[13px] font-bold text-[#33302C] leading-none shrink-0">--°C</span>
-                    <span id="kh-weather-desc" class="text-[10px] font-medium text-[#6B665E] truncate">載入中</span>
+                    <span id="kh-weather-desc" class="text-[10px] font-medium text-[#6B665E] leading-tight">載入中</span>
                   </div>
-                  <div id="kh-temp-range" class="text-[10px] text-[#8A8378] mt-1 leading-none truncate">高雄 --</div>
+                  <div id="kh-temp-range" class="text-[10px] text-[#8A8378] mt-1 leading-snug flex flex-col gap-0.5">
+                    <span>高雄 --</span>
+                  </div>
                 </div>
               </div>
 
               <!-- Air Quality -->
-              <div class="flex items-center gap-2 px-3 py-2 rounded-2xl bg-[#F7F5F0]/90 border border-[#EAE4D8] min-w-0">
+              <div class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-[#F7F5F0]/90 border border-[#EAE4D8] min-w-0 h-full">
                 <span id="kh-aqi-icon" class="w-7 h-7 rounded-xl bg-[#E2EBE0] border border-[#D2DFCF] text-[#4A614D] flex items-center justify-center shrink-0">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
@@ -299,12 +304,12 @@
                     <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
                   </svg>
                 </span>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-1 min-w-0">
+                <div class="min-w-0 flex-1 flex flex-col justify-center">
+                  <div class="flex items-center flex-wrap gap-1 min-w-0">
                     <span id="kh-aqi-value" class="text-[13px] font-bold text-[#33302C] leading-none shrink-0">AQI --</span>
                     <span id="kh-aqi-badge" class="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-[#E9ECE6] text-[#4E6151] border border-[#D2DAD0] leading-none shrink-0">載入中</span>
                   </div>
-                  <div id="kh-pm25" class="text-[10px] text-[#8A8378] mt-1 leading-none truncate">PM2.5 --</div>
+                  <div id="kh-pm25" class="text-[10px] text-[#8A8378] mt-1 leading-snug">PM2.5 --</div>
                 </div>
               </div>
             </div>
@@ -406,7 +411,7 @@
             <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>系統（6 大平台 ＋ 首頁 / 小工具）
           </button>
           <button type="button" data-filter="form" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-sm bg-slate-500 inline-block"></span>表單（試算表 / 資料夾）
+            <span class="w-2.5 h-2.5 rounded-sm bg-slate-500 inline-block"></span>表單 / 資料來源（試算表 · 資料夾 · API）
           </button>
           <button type="button" data-filter="link" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>跨系統關聯（紅線連動）
@@ -450,7 +455,7 @@
                 <clipPath id="clip-sys-training"><rect x="272" y="646" width="252" height="84" rx="14"/></clipPath>
               </defs>
 
-              <rect x="8" y="8" width="764" height="624" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+              <rect x="8" y="8" width="764" height="736" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
 
               <!-- Cross-System Red Arrows from Hub -->
               <line class="edge-anim role-link" x1="390" y1="186" x2="390" y2="100" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
@@ -617,7 +622,7 @@
                 <rect class="node-shape" x="22" y="520" width="220" height="92" rx="14" fill="#f0fdf4" stroke="#14b8a6" stroke-width="1.4" stroke-dasharray="4 2"/>
                 <text x="132" y="546" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">&lt;團隊 Google 行事曆&gt;</text>
                 <text x="132" y="568" text-anchor="middle" font-size="10.5" fill="#0f766e">近 7 天行程清單即時同步</text>
-                <text x="132" y="588" text-anchor="middle" font-size="10.5" fill="#0f766e">「服務稽核」關鍵字圖示提醒</text>
+                <text x="132" y="588" text-anchor="middle" font-size="10.5" fill="#0f766e">色標區分負責人 · 稽核圖示提醒</text>
               </g>
 
               <g class="svg-node role-system" data-id="sys_portal" tabindex="0">
@@ -628,7 +633,7 @@
                 <rect class="node-border" x="272" y="516" width="252" height="100" rx="16" fill="none" stroke="#0d9488" stroke-width="2.2"/>
                 <text x="398" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">團隊入口 · GitHub Pages + GAS API</text>
                 <text x="398" y="558" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">SEOE 團隊系統入口首頁</text>
-                <text x="398" y="579" text-anchor="middle" font-size="11" fill="#475569">串接 6 大系統 · 行事曆 · 團隊小工具</text>
+                <text x="398" y="579" text-anchor="middle" font-size="11" fill="#475569">6 系統 · 行事曆 · 天氣/空品 · 進度條</text>
                 <text x="398" y="598" text-anchor="middle" font-size="10.5" fill="#0f766e">驗證「總部稽核人員」密碼解鎖本圖</text>
               </g>
 
@@ -644,7 +649,15 @@
                 <text x="656" y="598" text-anchor="middle" font-size="10.5" fill="#475569">支援「最常用五路線」排行</text>
               </g>
 
-              <!-- Row 6: 訓練課程歸檔系統平台 + 課程總覽紀錄/照片歸檔 -->
+              <!-- Row 6: Open-Meteo 天氣與空品 API + 訓練課程歸檔系統平台 + 課程總覽紀錄/照片歸檔 -->
+              <path class="edge-anim role-form" d="M 132 646 L 132 628 L 320 628 L 320 619" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+
+              <g class="svg-node role-form" data-id="api_weather" tabindex="0">
+                <rect class="node-shape" x="22" y="646" width="220" height="84" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="4 2"/>
+                <text x="132" y="672" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">&lt;Open-Meteo 即時 API&gt;</text>
+                <text x="132" y="693" text-anchor="middle" font-size="10.5" fill="#0369a1">高雄氣溫 · 降雨機率 · 體感天氣</text>
+                <text x="132" y="712" text-anchor="middle" font-size="10.5" fill="#0369a1">US AQI 與 PM2.5（免金鑰）</text>
+              </g>
               <line class="edge-anim role-system" x1="398" y1="616" x2="398" y2="643" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
 
               <!-- Red cross-system link: <分店與信箱設定表> (總部稽核人員) -> 訓練課程歸檔系統平台 -->
@@ -944,13 +957,14 @@
         badge: '核心樞紐 · Single Source of Truth',
         badgeClass: 'bg-emerald-100 text-emerald-800',
         title: '服務稽核_分店與信箱設定表',
-        summary: '整套架構的唯一設定主檔。五大系統與本團隊入口皆即時讀取此表，統一控制品牌排序、色碼、分店營業狀態、稽核人員密碼與電話檢視題庫。',
+        summary: '整套架構的唯一設定主檔。六大系統與本團隊入口皆即時讀取此表，統一控制品牌排序、色碼、分店營業狀態、稽核人員密碼與電話檢視題庫。',
         links: [
           '① 電話檢視系統：自動讀取營運中分店、品牌色碼、稽核人員與「服務檢視題庫」前 6 題（含 ※ 標記）。',
           '② 線上檢視表：直接讀取人員、系統設定、服務/清潔題庫與重點觀察。',
           '③ 評論星等看板：讀取品牌色碼、營運中分店清單與總部服務稽核人員密碼。',
           '④ 缺失改善儀表板：動態更新品牌與分店選單（隱藏籌備中；當年度有紀錄之結束營業店保留標註）。',
           '⑤ 成績統計平台：讀取品牌順序/色碼、分店北到南排序、狀態與開幕日（3 個月內標註 [新]）。',
+          '⑥ 訓練課程歸檔系統平台：進入「課程登錄」分頁時即時驗證「總部稽核人員」姓名與密碼。',
           '團隊入口後台：透過 GAS JSON API 即時驗證「總部稽核人員」密碼與讀取團隊近 7 天行事曆。'
         ],
         job: '每日上午 9:00 左右由排程「檢查並排序分店與信箱設定」自動巡檢重排並統一格式。',
@@ -1123,11 +1137,12 @@
         badge: '團隊入口 · GitHub Pages + GAS API',
         badgeClass: 'bg-teal-100 text-teal-800',
         title: '漢來美食｜服務體驗與營運協同團隊 系統入口',
-        summary: '整合五大稽核與評論系統、近 7 天團隊行事曆及團隊小工具之單一入口首頁。採用 GitHub Pages 託管靜態前端（文青莫蘭迪視覺），並透過 GAS JSON API 後端即時讀取日曆與驗證密碼。',
+        summary: '整合六大業務系統、近 7 天團隊行事曆、高雄即時天氣／空氣品質、年度進度條及團隊小工具之單一入口首頁。採用 GitHub Pages 託管靜態前端，並透過 GAS JSON API 即時讀取日曆與驗證密碼。',
         links: [
-          '右側／上方「服務稽核」串接五大稽核系統，「教育訓練」串接訓練課程歸檔系統平台。',
-          '透過 GAS 後端 API 讀取「服務稽核_分店與信箱設定表 > 總部稽核人員」密碼解鎖本互動架構圖。',
-          '左側／下方即時顯示團隊近 7 天 Google 行事曆與團隊小工具快速入口。'
+          '右側區塊依序為「服務稽核」（5 系統）→「教育訓練」（1 系統）→「團隊小工具」，採一致卡片樣式。',
+          '左欄（手機版置於最上方）顯示翻日曆日期（月日放大、年份在後）、高雄即時天氣與降雨機率、AQI／PM2.5 及年度進度條。',
+          '透過 GAS 後端 API 讀取「服務稽核_分店與信箱設定表 > 總部稽核人員」密碼解鎖本互動架構圖，並即時同步團隊近 7 天行事曆。',
+          '串接免金鑰 Open-Meteo API 取得高雄即時氣象、高低溫、降雨機率與空氣品質指標。'
         ],
         job: 'GitHub Pages 靜態頁免重部 GAS，更新 index.html 推上儲存庫約 1 分鐘自動生效。',
         urls: [
@@ -1140,6 +1155,7 @@
         title: 'SEOE 團隊 Google 行事曆（近 7 天行程）',
         summary: '由團隊入口 GAS 後端 API（CalendarApp）即時讀取團隊共用日曆未來 7 天行程，支援內部未公開日曆直接呈現在首頁清單。',
         links: [
+          '依 Google 日曆標準色標辨識負責人：香蕉黃（5）→ Kathy、羅勒綠（10）→ Albert、薰衣草紫（1）→ Lala；粉紅／預設共用行程不標記人名。',
           '行程標題含「服務稽核」關鍵字時，自動在前方加上莫蘭迪檢視表小圖示與暖沙色底高亮提醒。'
         ],
         job: '每次開啟入口首頁即時抓取最新行程。',
@@ -1153,7 +1169,7 @@
         title: '臺北捷運各站票價與距離查詢',
         summary: '內建 118 座臺北捷運車站與 13,924 組起訖站票價、距離及動態轉乘路線規劃，支援「記錄最常使用的五條路線」排行榜與一鍵帶入查詢。',
         links: [
-          '掛載於團隊入口首頁左下角「團隊小工具」區塊，未來可透過 TEAM_TOOLS 清單持續擴充新工具。'
+          '掛載於團隊入口首頁右側「團隊小工具」區塊（位於「教育訓練」下方），卡片樣式與上方區塊一致；未來可透過 TEAM_TOOLS 清單持續擴充。'
         ],
         job: '純前端互動運算，開啟即可即時查詢。',
         urls: [
@@ -1166,7 +1182,7 @@
         title: '訓練課程歸檔系統平台',
         summary: '整合「歸檔查詢 → 講師成果 → 年度統計 → 課程登錄」四大分頁，串聯「課程總覽紀錄」、「課程照片歸檔」與「分店與信箱設定表」三方雲端資源。',
         links: [
-          '紅線連動「服務稽核_分店與信箱設定表 ＞ 總部稽核人員」：進入「課程登錄」分頁直接驗證人員姓名與密碼（大標題：總部稽核人員驗證）。',
+          '紅線連動「服務稽核_分店與信箱設定表 ＞ 總部稽核人員」：進入「課程登錄」分頁直接驗證人員姓名與密碼（大標題：總部服務稽核人員驗證）。',
           '連動「課程總覽紀錄」試算表：讀取「2026」年度明細清單與「品牌分店歸檔」選項，新增紀錄時同步寫回試算表並刷新品牌／講師清單。',
           '連動「課程照片歸檔」資料夾：開啟網頁先透過 getInitialData() 秒速載入清單（頁首顯示連線燈號與同步視窗），點擊結案小卡時再由 getCoursePhotos() 動態抓取照片並搭配 CacheService 快取。'
         ],
@@ -1192,6 +1208,21 @@
           { label: '開啟課程總覽紀錄（試算表）', href: 'https://docs.google.com/spreadsheets/d/1og-0vg-egjk7sF01KB7ShppQjJZ1Xtr482E8mDhU-mI/edit' },
           { label: '開啟訓練課程歸檔（主資料夾）', href: 'https://drive.google.com/drive/folders/1jH1CMCOjRydZzcQ7AqEMcCnkzGA9zQqz' },
           { label: '開啟課程照片歸檔（照片資料夾）', href: 'https://drive.google.com/drive/folders/1nCdzj7WERP-kV-_UAFisUxHJf99JyrSq' }
+        ]
+      },
+      api_weather: {
+        badge: '外部資料來源 · 公開免金鑰 JSON API',
+        badgeClass: 'bg-sky-100 text-sky-800',
+        title: 'Open-Meteo 高雄即時天氣與空氣品質 API',
+        summary: '由入口首頁前端直接透過 CORS 非同步讀取 Open-Meteo 公開氣象與空品端點，定位於高雄市區（22.6273, 120.3014），無須申請金鑰亦不經過 GAS 後端。',
+        links: [
+          'Weather Forecast API：提供目前氣溫、天氣現象代碼（動態對應晴／多雲／雨等圖示）、當日最高低溫與降雨機率。',
+          'Air Quality API：提供美國標準即時空氣品質指標（US AQI）與細懸浮微粒（PM2.5 μg/m³）濃度與等級徽章。'
+        ],
+        job: '每次開啟入口首頁即時抓取最新資料。',
+        urls: [
+          { label: '檢視高雄氣象 API JSON', href: 'https://api.open-meteo.com/v1/forecast?latitude=22.6273&longitude=120.3014&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1' },
+          { label: '檢視高雄空品 API JSON', href: 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=22.6273&longitude=120.3014&current=us_aqi,pm2_5&timezone=Asia%2FTaipei' }
         ]
       }
     };
@@ -1769,9 +1800,11 @@
       const map = {};
       parts.forEach(p => { map[p.type] = p.value; });
       const wdMap = { Sun: '星期日', Mon: '星期一', Tue: '星期二', Wed: '星期三', Thu: '星期四', Fri: '星期五', Sat: '星期六' };
-      const dateEl = document.getElementById('today-date-full');
+      const mdEl = document.getElementById('today-month-day');
+      const yrEl = document.getElementById('today-year');
       const wdEl = document.getElementById('today-weekday-pill');
-      if (dateEl) dateEl.textContent = `${map.year} 年 ${map.month} 月 ${map.day} 日`;
+      if (mdEl) mdEl.textContent = `${map.month} 月 ${map.day} 日`;
+      if (yrEl) yrEl.textContent = `${map.year} 年`;
       if (wdEl) wdEl.textContent = wdMap[map.weekday] || '';
     }
 
@@ -1813,16 +1846,16 @@
             if (tempEl) tempEl.textContent = `${Math.round(cur.temperature_2m)}°C`;
             if (descEl) descEl.textContent = meta.desc;
             if (iconEl) {
-              iconEl.className = 'w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ' + meta.bg;
+              iconEl.className = 'w-7 h-7 rounded-xl border flex items-center justify-center shrink-0 ' + meta.bg;
               iconEl.innerHTML = meta.svg;
             }
             if (rangeEl && daily && daily.temperature_2m_min && daily.temperature_2m_max) {
               const tMin = Math.round(daily.temperature_2m_min[0]);
               const tMax = Math.round(daily.temperature_2m_max[0]);
-              const pop = (daily.precipitation_probability_max && daily.precipitation_probability_max[0] != null)
-                ? ` · 降雨 ${daily.precipitation_probability_max[0]}%`
+              const popHtml = (daily.precipitation_probability_max && daily.precipitation_probability_max[0] != null)
+                ? `<span>降雨機率 ${daily.precipitation_probability_max[0]}%</span>`
                 : '';
-              rangeEl.textContent = `高雄 ${tMin}–${tMax}°C${pop}`;
+              rangeEl.innerHTML = `<span>高雄 ${tMin}–${tMax}°C</span>${popHtml}`;
             }
           }
         }
