@@ -384,7 +384,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
             <div class="bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-200 text-center">
               <div class="text-xs text-slate-500">系統入口</div>
-              <div class="text-lg font-bold text-slate-900">6 系統 ＋ 首頁</div>
+              <div class="text-lg font-bold text-slate-900">7 系統 ＋ 首頁</div>
             </div>
             <div class="bg-emerald-50 rounded-xl px-3.5 py-2.5 border border-emerald-200 text-center">
               <div class="text-xs text-emerald-700">核心樞紐</div>
@@ -408,7 +408,7 @@
             全部關聯
           </button>
           <button type="button" data-filter="system" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>系統（6 大平台 ＋ 首頁 / 小工具）
+            <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>系統（7 大平台 ＋ 首頁 / 小工具）
           </button>
           <button type="button" data-filter="form" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-sm bg-slate-500 inline-block"></span>表單 / 資料來源（試算表 · 資料夾 · API）
@@ -633,7 +633,7 @@
                 <rect class="node-border" x="272" y="516" width="252" height="100" rx="16" fill="none" stroke="#0d9488" stroke-width="2.2"/>
                 <text x="398" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">團隊入口 · GitHub Pages + GAS API</text>
                 <text x="398" y="558" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">SEOE 團隊系統入口首頁</text>
-                <text x="398" y="579" text-anchor="middle" font-size="11" fill="#475569">6 系統 · 行事曆 · 天氣/空品 · 進度條</text>
+                <text x="398" y="579" text-anchor="middle" font-size="11" fill="#475569">7 系統 · 行事曆 · 天氣/空品 · 進度條</text>
                 <text x="398" y="598" text-anchor="middle" font-size="10.5" fill="#0f766e">驗證「總部稽核人員」密碼解鎖本圖</text>
               </g>
 
@@ -932,6 +932,14 @@
         title: '服務稽核成績統計平台',
         url: 'https://script.google.com/macros/s/AKfycbwX7JsSmaHgLN4b9NTzaQrOfp6ApKZp--v0fTvN7zR_bQ6L74Ym_wj4JxUY0WcWMsSq/exec',
         btnText: 'Start'
+      },
+      {
+        id: 'hardware',
+        iconBg: 'bg-[#EFE4DB] text-[#7A5B47] border border-[#E2D2C5]',
+        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>',
+        title: '硬體改善追蹤報告',
+        url: 'https://script.google.com/macros/s/AKfycbxC42FIK4pmhC4Dg2LWyCuN1C9LlFGhEj6__4d_jJZJv4k3N9JU8HWsL7tkHO1c6j0nMA/exec',
+        btnText: 'Start'
       }
     ];
 
@@ -1139,7 +1147,7 @@
         title: '漢來美食｜服務體驗與營運協同團隊 系統入口',
         summary: '整合六大業務系統、近 7 天團隊行事曆、高雄即時天氣／空氣品質、年度進度條及團隊小工具之單一入口首頁。採用 GitHub Pages 託管靜態前端，並透過 GAS JSON API 即時讀取日曆與驗證密碼。',
         links: [
-          '右側區塊依序為「服務稽核」（5 系統）→「教育訓練」（1 系統）→「團隊小工具」，採一致卡片樣式。',
+          '右側區塊依序為「服務稽核」（6 系統，含硬體改善追蹤報告）→「教育訓練」（1 系統）→「團隊小工具」，採一致卡片樣式。',
           '左欄（手機版置於最上方）顯示翻日曆日期（月日放大、年份在後）、高雄即時天氣與降雨機率、AQI／PM2.5 及年度進度條。',
           '透過 GAS 後端 API 讀取「服務稽核_分店與信箱設定表 > 總部稽核人員」密碼解鎖本互動架構圖，並即時同步團隊近 7 天行事曆。',
           '串接免金鑰 Open-Meteo API 取得高雄即時氣象、高低溫、降雨機率與空氣品質指標。'
