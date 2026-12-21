@@ -392,7 +392,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
             <div class="bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-200 text-center">
               <div class="text-xs text-slate-500">系統入口</div>
-              <div class="text-lg font-bold text-slate-900">8 系統 ＋ 首頁</div>
+              <div class="text-lg font-bold text-slate-900">8 系統 ＋ 後台</div>
             </div>
             <div class="bg-emerald-50 rounded-xl px-3.5 py-2.5 border border-emerald-200 text-center">
               <div class="text-xs text-emerald-700">核心樞紐</div>
@@ -400,7 +400,7 @@
             </div>
             <div class="bg-amber-50 rounded-xl px-3.5 py-2.5 border border-amber-200 text-center">
               <div class="text-xs text-amber-800">自動排程</div>
-              <div class="text-lg font-bold text-amber-900">9:00 / 9:30</div>
+              <div class="text-base sm:text-lg font-bold text-amber-900">9:00 / 9:30 / 10:30</div>
             </div>
             <div class="bg-blue-50 rounded-xl px-3.5 py-2.5 border border-blue-200 text-center">
               <div class="text-xs text-blue-700">涵蓋範圍</div>
@@ -416,7 +416,7 @@
             全部關聯
           </button>
           <button type="button" data-filter="system" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>系統（8 大平台 ＋ 首頁 / 小工具）
+            <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>系統（8 業務平台 ＋ 後台 / 首頁 / 小工具）
           </button>
           <button type="button" data-filter="form" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-sm bg-slate-500 inline-block"></span>表單 / 資料來源（試算表 · 資料夾 · API）
@@ -439,7 +439,7 @@
           </div>
 
           <div class="w-full overflow-x-auto" style="-webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;">
-            <svg viewBox="0 0 780 864" class="w-full h-auto min-w-[600px] select-none" role="img" aria-label="漢來美食服務體驗與營運協同團隊系統架構圖">
+            <svg viewBox="0 0 780 1018" class="w-full h-auto min-w-[600px] select-none" role="img" aria-label="漢來美食服務體驗與營運協同團隊系統架構圖">
               <defs>
                 <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -462,9 +462,11 @@
                 <clipPath id="clip-sys-tools"><rect x="554" y="520" width="204" height="92" rx="14"/></clipPath>
                 <clipPath id="clip-sys-training"><rect x="272" y="646" width="252" height="84" rx="14"/></clipPath>
                 <clipPath id="clip-sys-hardware"><rect x="272" y="758" width="252" height="84" rx="14"/></clipPath>
+                <clipPath id="clip-sys-progress"><rect x="272" y="870" width="252" height="84" rx="14"/></clipPath>
+                <clipPath id="clip-sys-backend"><rect x="554" y="870" width="204" height="84" rx="14"/></clipPath>
               </defs>
 
-              <rect x="8" y="8" width="764" height="848" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+              <rect x="8" y="8" width="764" height="1002" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
 
               <!-- Cross-System Red Arrows from Hub -->
               <line class="edge-anim role-link" x1="390" y1="186" x2="390" y2="100" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-red)"/>
@@ -549,7 +551,7 @@
               <g class="svg-node role-form is-selected" data-id="hub_config" tabindex="0">
                 <rect class="node-shape" x="288" y="186" width="204" height="64" rx="32" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
                 <text x="390" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">&lt;分店與信箱設定表&gt;</text>
-                <text x="390" y="232" text-anchor="middle" font-size="11.5" fill="#047857">全系統核心樞紐 · 28 店</text>
+                <text x="390" y="232" text-anchor="middle" font-size="11" fill="#047857">核心樞紐 · 28 店 · 8 分頁(含異動紀錄)</text>
               </g>
 
               <!-- SYSTEM 3: Right (評論星等與負評分析看板) -->
@@ -642,7 +644,7 @@
                 <rect class="node-border" x="272" y="516" width="252" height="100" rx="16" fill="none" stroke="#0d9488" stroke-width="2.2"/>
                 <text x="398" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">團隊入口 · GitHub Pages + GAS API</text>
                 <text x="398" y="558" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">SEOE 團隊系統入口首頁</text>
-                <text x="398" y="579" text-anchor="middle" font-size="11" fill="#475569">8 系統 · 行事曆 · 天氣/空品 · 進度條</text>
+                <text x="398" y="579" text-anchor="middle" font-size="10.5" fill="#475569">8 業務系統 · 後台 · 行事曆 · 天氣/進度</text>
                 <text x="398" y="598" text-anchor="middle" font-size="10.5" fill="#0f766e">驗證「總部稽核人員」密碼解鎖本圖</text>
               </g>
 
@@ -729,6 +731,54 @@
                 <text x="656" y="782" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">&lt;硬體狀況追蹤資料庫&gt;</text>
                 <text x="656" y="803" text-anchor="middle" font-size="10" fill="#475569">追蹤明細主檔(90列) · 照片分類狀態</text>
                 <text x="656" y="821" text-anchor="middle" font-size="10" fill="#475569">統計總表(83件/跨月60) · 說明範本</text>
+              </g>
+
+              <!-- Row 8: PDF 歸檔資料夾 + 服務稽核進度追蹤平台 + 服務稽核設定後台 -->
+              <!-- Continue clean teal right-gutter connector from Row 7 (x=539) down to sys_progress & sys_backend -->
+              <path class="edge-anim role-system" d="M 539 772 L 539 898 L 528 898" fill="none" stroke="#f8fafc" stroke-width="5"/>
+              <path class="edge-anim role-system" d="M 539 772 L 539 898 L 528 898" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+              <line class="edge-anim role-system" x1="539" y1="898" x2="550" y2="898" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+              <!-- Red cross-system link: <分店自評 / 總部稽核 PDF 歸檔夾> -> 服務稽核進度追蹤平台 -->
+              <line class="edge-anim role-link" x1="242" y1="912" x2="268" y2="912" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+              <!-- Job arrow: sys_progress -> job_progress_sync -->
+              <line class="edge-anim role-job" x1="398" y1="954" x2="398" y2="965" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-brown)"/>
+
+              <g class="svg-node role-form" data-id="form_pdf_archive" tabindex="0">
+                <rect class="node-shape" x="22" y="870" width="220" height="84" rx="14" fill="#fff1f2" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="4 2"/>
+                <text x="132" y="895" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">&lt;分店自評 / 總部稽核 PDF 夾&gt;</text>
+                <text x="132" y="916" text-anchor="middle" font-size="10.5" fill="#881337">位於「服務稽核線上檢視表」資料夾</text>
+                <text x="132" y="935" text-anchor="middle" font-size="10" fill="#be123c">各期 YYYYMMDD_*.pdf · 支援版本數</text>
+              </g>
+
+              <g class="svg-node role-system" data-id="sys_progress" tabindex="0">
+                <rect class="node-shape" x="272" y="870" width="252" height="84" rx="14" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-progress)">
+                  <rect x="272" y="870" width="252" height="21" fill="#eef2f6"/>
+                </g>
+                <rect class="node-border" x="272" y="870" width="252" height="84" rx="14" fill="none" stroke="#4e5a6e" stroke-width="1.9"/>
+                <text x="398" y="884" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3b4658">系統 ⑦ · GAS Web App</text>
+                <text x="398" y="908" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">服務稽核進度追蹤平台</text>
+                <text x="398" y="927" text-anchor="middle" font-size="10" fill="#475569">自評/總部繳交狀態 · 立即同步掃描</text>
+                <text x="398" y="942" text-anchor="middle" font-size="10" fill="#3b4658">連動主控設定表與雙軌 PDF 歸檔夾</text>
+              </g>
+
+              <g class="svg-node role-system" data-id="sys_backend" tabindex="0">
+                <rect class="node-shape" x="554" y="870" width="204" height="84" rx="14" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-backend)">
+                  <rect x="554" y="870" width="204" height="21" fill="#ecfdf5"/>
+                </g>
+                <rect class="node-border" x="554" y="870" width="204" height="84" rx="14" fill="none" stroke="#059669" stroke-width="1.9"/>
+                <text x="656" y="884" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">管理後台 · GAS Web App</text>
+                <text x="656" y="908" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">服務稽核設定後台</text>
+                <text x="656" y="927" text-anchor="middle" font-size="10" fill="#475569">7 分頁互動編輯 · 100分防呆鎖</text>
+                <text x="656" y="942" text-anchor="middle" font-size="10" fill="#047857">寫入「設定異動紀錄」· 右上入口</text>
+              </g>
+
+              <g class="svg-node role-job" data-id="job_progress_sync" tabindex="0">
+                <rect class="node-shape" x="304" y="968" width="188" height="32" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+                <text x="398" y="988" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">每日 10:30 a.m. 掃描進度</text>
               </g>
             </svg>
           </div>
@@ -1019,14 +1069,16 @@
         badge: '核心樞紐 · Single Source of Truth',
         badgeClass: 'bg-emerald-100 text-emerald-800',
         title: '服務稽核_分店與信箱設定表',
-        summary: '整套架構的唯一設定主檔。六大系統與本團隊入口皆即時讀取此表，統一控制品牌排序、色碼、分店營業狀態、稽核人員密碼與電話檢視題庫。',
+        summary: '整套架構的唯一設定主檔（含原有 7 分頁＋自動建立之「設定異動紀錄」分頁）。全部業務系統、管理後台與本團隊入口皆即時讀寫此表，統一控制品牌排序、色碼、分店營業狀態、稽核人員密碼與題庫。',
         links: [
           '① 電話檢視系統：自動讀取營運中分店、品牌色碼、稽核人員與「服務檢視題庫」前 6 題（含 ※ 標記）。',
           '② 線上檢視表：直接讀取人員、系統設定、服務/清潔題庫與重點觀察。',
           '③ 評論星等看板：讀取品牌色碼、營運中分店清單與總部服務稽核人員密碼。',
           '④ 缺失改善儀表板：動態更新品牌與分店選單（隱藏籌備中；當年度有紀錄之結束營業店保留標註）。',
           '⑤ 成績統計平台：讀取品牌順序/色碼、分店北到南排序、狀態與開幕日（3 個月內標註 [新]）。',
-          '⑦ 訓練課程歸檔系統平台（教育訓練）：進入「課程登錄」分頁時即時驗證「總部稽核人員」姓名與密碼。',
+          '⑦ 服務稽核進度追蹤平台：讀取「品牌清單」與「分店與信箱設定」（北到南排序、營運狀態）即時比對繳交進度。',
+          '管理後台（服務稽核設定後台）：直接讀寫全部 7 個設定分頁，並於儲存時自動寫入「設定異動紀錄」。',
+          '教育訓練（訓練課程歸檔系統平台）：進入「課程登錄」分頁時即時驗證「總部稽核人員」姓名與密碼。',
           '團隊入口後台：透過 GAS JSON API 即時驗證「總部稽核人員」密碼與讀取團隊近 7 天行事曆。'
         ],
         job: '每日上午 9:00 左右由排程「檢查並排序分店與信箱設定」自動巡檢重排並統一格式。',
@@ -1059,7 +1111,8 @@
           '直接讀取「分店與信箱設定表」內的人員、系統設定、服務/清潔題庫與重點觀察。',
           '總部稽核選取分店時，自動帶入對應雙月分頁電話檢視結果，並於時間框下方展開有填寫的 P/Q/R 撥打紀錄卡片。',
           '產出 PDF 報告於基本資料表最底端新增單列不換行「電話撥打紀錄」（字級隨筆數自動縮放），並自動移除括號內 (…) 撥打人員姓名。',
-          '現場稽核照片存放於「總部稽核 > 期別 > 照片專用資料夾」，同步供應「⑥ 硬體改善追蹤報告」進行缺失照片分類與歸檔。'
+          '現場稽核照片存放於「總部稽核 > 期別 > 照片專用資料夾」，同步供應「⑥ 硬體改善追蹤報告」進行缺失照片分類與歸檔。',
+          '產出之 PDF 報告依「分店自評」與「總部稽核」期別資料夾歸檔，同步供應「⑦ 服務稽核進度追蹤平台」每日 10:30 掃描。'
         ],
         job: '現場稽核／自評送出當下即時產出 PDF 並寄信，暫存於「總部稽核」與「分店自評」資料夾。',
         urls: [
@@ -1204,7 +1257,7 @@
         links: [
           '右側區塊依序為「服務稽核」（7 系統，含硬體改善追蹤報告與服務稽核進度追蹤平台）→「教育訓練」（1 系統）→「團隊小工具」，採一致卡片樣式。',
           '左欄（手機版置於最上方）顯示翻日曆日期（月日放大、年份在後）、高雄即時天氣與降雨機率、AQI／PM2.5 及年度進度條。',
-          '透過 GAS 後端 API 讀取「服務稽核_分店與信箱設定表 > 總部稽核人員」密碼解鎖本互動架構圖，並即時同步團隊近 7 天行事曆。',
+          '透過 GAS 後端 API 讀取「服務稽核_分店與信箱設定表 > 總部稽核人員」密碼解鎖本互動架構圖，並即時同步團隊近 7 天行事曆；右上角提供「系統後台」快捷按鈕直連設定後台。',
           '串接免金鑰 Open-Meteo API 取得高雄即時氣象、高低溫、降雨機率與空氣品質指標。'
         ],
         job: 'GitHub Pages 靜態頁免重部 GAS，更新 index.html 推上儲存庫約 1 分鐘自動生效。',
@@ -1335,6 +1388,66 @@
         urls: [
           { label: '開啟照片專用資料夾（2026_11-12月）', href: 'https://drive.google.com/drive/folders/1rK7mpVeMf7bhYbmzYlTNcwm0LOhGLhtS' },
           { label: '開啟 2026_11-12月 期別資料夾', href: 'https://drive.google.com/drive/folders/1WXEjan1t5TkqIRHzxQ10xNQIJw81bfOd' }
+        ]
+      },
+      sys_progress: {
+        badge: '系統 ⑦ · GAS Web App',
+        badgeClass: 'bg-slate-200 text-slate-800',
+        title: '漢來美食｜服務稽核進度追蹤平台',
+        summary: '即時掌握各品牌分店當期「分店自評」與「總部稽核」PDF 報告繳交狀態、更新時間與重複上傳版本數（如 v2），支援右上角「立即同步掃描」手動刷新快取。',
+        links: [
+          '連動「服務稽核_分店與信箱設定表」：讀取「品牌清單」（七品牌順序／代表色）與「分店與信箱設定」（分店名單、北到南排序、營運狀態）。',
+          '跨系統掃描「服務稽核線上檢視表」資料夾內的「分店自評」與「總部稽核」期別 PDF 歸檔資料夾，自動比對 YYYYMMDD_分店自評/總部稽核_品牌_分店.pdf 檔名。'
+        ],
+        job: '每日台灣時間上午 10:30 自動排程掃描並更新快取；可隨時點擊「立即同步掃描」手動觸發。',
+        urls: [
+          { label: '開啟服務稽核進度追蹤平台', href: 'https://script.google.com/macros/s/AKfycbxmNEVNW9vAS0htLwdhUIwe6WsiILeEaratFLThS6qkrGx9vcAAR_m1CSRFfJ4fGNlZ/exec' },
+          { label: '開啟 GAS 專案編輯頁', href: 'https://script.google.com/d/1LMuOb7_U-2jrgawl4lGmZCbm7Gv0KDRs6MFqwEIrlqffrDzq0hj_Tabo/edit' },
+          { label: '開啟分店與信箱設定表', href: 'https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit' }
+        ]
+      },
+      sys_backend: {
+        badge: '管理後台 · GAS Web App',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        title: '漢來美食｜服務稽核設定後台',
+        summary: '將「服務稽核_分店與信箱設定表」升級為互動式設定後台（入口位於首頁右上角「系統後台」），免手動修改試算表即可安全管理 7 個設定分頁，後台存檔、前台各系統立即生效。',
+        links: [
+          '整合 7 個設定分頁：服務檢視題庫（56 題）、清潔檢視題庫（98 題）、本期重點觀察（4 題）、分店與信箱設定（28 店／批次同步品牌主管信箱）、品牌清單（色碼挑選）、系統設定（測試寄信開關）與總部稽核人員（登入密碼門禁）。',
+          '內建連動防呆：服務／清潔各區滿分「總分 100 分防呆鎖」、自動重編題號、異動「電話檢視」前 6 題時二次確認警示、LockService 併發鎖保護。',
+          '自動稽核軌跡：首次載入自動建立「設定異動紀錄」分頁，紀錄每次修改時間、操作人員、變更分頁與摘要。'
+        ],
+        job: '採「總部稽核人員」密碼驗證登入；所有變更即時寫回原試算表並維持既有表頭欄位索引相容。',
+        urls: [
+          { label: '開啟服務稽核設定後台', href: 'https://script.google.com/macros/s/AKfycbw9NNwCwUrDq_lSsapE_-xfkD1llo1ps7EDfyfusBYLiN4VZW5LoSIvpA8P5QFVgF26Hw/exec' },
+          { label: '開啟 GAS 專案編輯頁', href: 'https://script.google.com/d/1MnPIvjECS7CfeCZk1SII1CPeAMRIFointdll_YJ346W95y5RtCuvO62_/edit' },
+          { label: '開啟分店與信箱設定表', href: 'https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit' }
+        ]
+      },
+      form_pdf_archive: {
+        badge: '表單 / 雲端資料夾 · 雙軌 PDF 歸檔',
+        badgeClass: 'bg-rose-100 text-rose-800',
+        title: '分店自評 ＆ 總部稽核 PDF 歸檔資料夾',
+        summary: '位於「服務稽核線上檢視表」主資料夾下，分別存放「分店自評」與「總部稽核」各雙月期別（如 2026_11-12月）之正式檢視報告 PDF。',
+        links: [
+          '上游來源：由「② 餐廳服務稽核線上檢視表」送出後自動產出並歸檔（檔名規則：YYYYMMDD_分店自評/總部稽核_品牌_分店.pdf）。',
+          '下游連動：供應「⑦ 服務稽核進度追蹤平台」比對當期繳交進度與版本數，若有重複上傳自動採最新檔案。'
+        ],
+        job: '隨現場送出即時新增；由進度追蹤平台每日 10:30 自動掃描或手動同步。',
+        urls: [
+          { label: '開啟分店自評資料夾', href: 'https://drive.google.com/drive/folders/1ZjV2S0skpewB1DuYlXIGZ8J7ubaM1glV' },
+          { label: '開啟總部稽核資料夾', href: 'https://drive.google.com/drive/folders/1nImHZXIFy2Pd8thCKueyzfR7HIgkdA1_' },
+          { label: '開啟服務稽核線上檢視表資料夾', href: 'https://drive.google.com/drive/folders/1uJNR4KjKCzL-S5glxGNgtLLIyuWcz4K9' }
+        ]
+      },
+      job_progress_sync: {
+        badge: '工作 · 每日 10:30 a.m. 自動排程',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        title: '排程：服務稽核進度掃描與快取更新',
+        summary: '每日自動讀取「服務稽核_分店與信箱設定表」與「分店自評／總部稽核」當期 PDF 資料夾，更新進度追蹤平台快取。',
+        links: ['若當日有補交或異動分店名單，也可於平台右上角點擊「立即同步掃描」強制刷新。'],
+        job: '每日台灣時間上午 10:30 左右自動執行。',
+        urls: [
+          { label: '開啟服務稽核進度追蹤平台', href: 'https://script.google.com/macros/s/AKfycbxmNEVNW9vAS0htLwdhUIwe6WsiILeEaratFLThS6qkrGx9vcAAR_m1CSRFfJ4fGNlZ/exec' }
         ]
       }
     };
