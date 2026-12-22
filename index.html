@@ -361,12 +361,12 @@
             </div>
           </div>
 
-          <!-- Team Mini-Tools Section (Moved below Calendar to balance left & right columns) -->
-          <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-              <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">團隊小工具</h2>
+          <!-- Team Mini-Tools Section (Compact horizontal rows with arrow action) -->
+          <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="text-sm sm:text-base font-semibold text-[#33302C] tracking-wide">團隊小工具</h2>
             </div>
-            <div id="team-tools-container" class="grid grid-cols-1 gap-4">
+            <div id="team-tools-container" class="flex flex-col gap-2.5">
               <!-- Populated dynamically from TEAM_TOOLS -->
             </div>
           </div>
@@ -1002,7 +1002,7 @@
     <!-- Footer (extra bottom padding for iOS Safari floating bar) -->
     <footer class="relative z-10 bg-[#FCFBF8]/90 backdrop-blur-md border-t border-[#E5DFD3] pt-4 pb-12 sm:pb-5 px-4 text-center text-[11px] sm:text-xs text-[#7A746B] mt-8 shrink-0 leading-relaxed">
       <span class="block sm:inline">Copyright © 2026 Hi-Lai Foods - SEOE Team. All Rights Reserved.</span>
-      <span class="block sm:inline mt-0.5 sm:mt-0">．僅供 SEOE Team 同仁使用．</span>
+      <span class="block sm:inline mt-0.5 sm:mt-0">．僅供服務稽核同仁使用．</span>
     </footer>
   </div>
 
@@ -2090,7 +2090,37 @@
     ];
 
     function renderTeamTools() {
-      renderCardsToGrid(TEAM_TOOLS, 'team-tools-container');
+      const container = document.getElementById('team-tools-container');
+      if (!container) return;
+      container.replaceChildren();
+      TEAM_TOOLS.forEach(tool => {
+        const link = document.createElement('a');
+        link.href = tool.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl bg-[#F7F5F0]/85 border border-[#EAE4D8] hover:border-[#C9C1B2] hover:bg-[#FCFBF8] hover:shadow-sm transition-all';
+
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-2.5 min-w-0';
+
+        const iconBox = document.createElement('span');
+        iconBox.className = 'w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ' + tool.iconBg;
+        iconBox.innerHTML = tool.iconSvg.replace('w-5 h-5', 'w-4 h-4');
+
+        const title = document.createElement('span');
+        title.className = 'text-[13px] font-medium text-[#33302C] leading-snug truncate';
+        title.textContent = tool.title;
+
+        left.append(iconBox, title);
+
+        const arrow = document.createElement('span');
+        arrow.className = 'w-7 h-7 rounded-full bg-[#5E6E60] group-hover:bg-[#4D5C4F] text-[#FCFBF8] flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-0.5';
+        arrow.setAttribute('aria-label', '開啟 ' + tool.title);
+        arrow.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+        link.append(left, arrow);
+        container.appendChild(link);
+      });
     }
 
         function renderTodayDateBar() {
