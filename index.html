@@ -247,15 +247,6 @@
             </div>
           </div>
 
-          <!-- Team Mini-Tools Section (Extensible, same card style as 服務稽核 & 教育訓練) -->
-          <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-              <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">團隊小工具</h2>
-            </div>
-            <div id="team-tools-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <!-- Populated dynamically from TEAM_TOOLS -->
-            </div>
-          </div>
         </div>
 
         <!-- Left Sidebar Column on Desktop / Below on Mobile: Date+Weather + Year Progress + Calendar -->
@@ -343,8 +334,10 @@
 
         </div>
 
-        <!-- Team Google Calendar Section (Mobile: Bottom / Desktop: Left below progress bar) -->
-        <div class="order-3 lg:order-none lg:col-span-4 lg:col-start-1 lg:row-start-2 bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
+        <!-- Left Column Lower Stack (Mobile: Bottom / Desktop: Left below progress bar): Calendar + Team Mini-Tools -->
+        <div class="order-3 lg:order-none lg:col-span-4 lg:col-start-1 lg:row-start-2 flex flex-col gap-5">
+          <!-- Team Google Calendar Section -->
+          <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
             <div class="flex items-center justify-between gap-2 flex-wrap mb-4">
               <div class="flex items-center gap-2 flex-wrap">
                 <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">團隊行事曆</h2>
@@ -367,6 +360,17 @@
               <p id="cal-status-note" class="hidden text-[11px] text-[#8C857B] mt-3 leading-relaxed"></p>
             </div>
           </div>
+
+          <!-- Team Mini-Tools Section (Moved below Calendar to balance left & right columns) -->
+          <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">團隊小工具</h2>
+            </div>
+            <div id="team-tools-container" class="grid grid-cols-1 gap-4">
+              <!-- Populated dynamically from TEAM_TOOLS -->
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -777,7 +781,7 @@
                 <text x="825" y="814" text-anchor="middle" font-size="10" fill="#78350f">掃描雙軌 PDF 並更新進度快取</text>
               </g>
 
-              <!-- ROW 9: System ⑧ 服務稽核缺失改善追蹤平台 -->
+              <!-- ROW 9: System ⑧ 服務稽核缺失改善報告平台 -->
               <g class="svg-node role-system" data-id="sys_action_plan" tabindex="0">
                 <rect class="node-shape" x="196" y="864" width="276" height="74" rx="14" fill="#ffffff"/>
                 <g clip-path="url(#clip-sys-action-plan)">
@@ -785,7 +789,7 @@
                 </g>
                 <rect class="node-border" x="196" y="864" width="276" height="74" rx="14" fill="none" stroke="#55644c" stroke-width="1.9"/>
                 <text x="334" y="878" text-anchor="middle" font-size="10.5" font-weight="600" fill="#46533e">系統 ⑧ · GAS Web App</text>
-                <text x="334" y="902" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">服務稽核缺失改善追蹤平台</text>
+                <text x="334" y="902" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">服務稽核缺失改善報告平台</text>
                 <text x="334" y="921" text-anchor="middle" font-size="10" fill="#475569">Before/After 拍照上傳 · 產出行動計畫 PDF</text>
               </g>
 
@@ -1083,7 +1087,7 @@
         id: 'action-plan',
         iconBg: 'bg-[#E8ECE4] text-[#55644C] border border-[#D7DFCF]',
         iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>',
-        title: '服務稽核缺失改善追蹤平台',
+        title: '服務稽核缺失改善報告平台',
         url: 'https://script.google.com/macros/s/AKfycbxvgKEn3xPvdXJYwq1HmvAgmFppPQrw3m37lsTjnkjEdTtBrhsQXB05Y3RoPgMN2zqy/exec',
         btnText: 'Start'
       }
@@ -1119,7 +1123,7 @@
           '④ 缺失改善儀表板：動態更新品牌與分店選單（隱藏籌備中；當年度有紀錄之結束營業店保留標註）。',
           '⑤ 成績統計平台：讀取品牌順序/色碼、分店北到南排序、狀態與開幕日（3 個月內標註 [新]）。',
           '⑦ 服務稽核進度追蹤平台：讀取「品牌清單」與「分店與信箱設定」（北到南排序、營運狀態）即時比對繳交進度。',
-          '⑧ 服務稽核缺失改善追蹤平台：連動分店清單與原始稽核報告，提供分店填報改善對策與主管覆核結案。',
+          '⑧ 服務稽核缺失改善報告平台：連動分店清單與原始稽核報告，提供分店填報改善對策與主管覆核結案。',
           '管理後台（服務稽核設定後台）：直接讀寫全部 7 個設定分頁，並於儲存時自動寫入「設定異動紀錄」。',
           '教育訓練（訓練課程歸檔系統平台）：進入「課程登錄」分頁時即時驗證「總部稽核人員」姓名與密碼。',
           '團隊入口後台：透過 GAS JSON API 即時驗證「總部稽核人員」密碼與讀取團隊近 7 天行事曆。'
@@ -1156,7 +1160,7 @@
           '產出 PDF 報告於基本資料表最底端新增單列不換行「電話撥打紀錄」（字級隨筆數自動縮放），並自動移除括號內 (…) 撥打人員姓名。',
           '現場稽核照片存放於「總部稽核 > 期別 > 照片專用資料夾」，同步供應「⑥ 硬體改善追蹤報告」進行缺失照片分類與歸檔。',
           '產出之 PDF 報告依「分店自評」與「總部稽核」期別資料夾歸檔，同步供應「⑦ 服務稽核進度追蹤平台」每日 10:30 掃描。',
-          '送出報告時自動派發 Report_ID、Token、改善期限與扣分缺失快照至「服務稽核_改善行動計畫追蹤資料庫」，供「⑧ 服務稽核缺失改善追蹤平台」填報與追蹤。'
+          '送出報告時自動派發 Report_ID、Token、改善期限與扣分缺失快照至「服務稽核_改善行動計畫追蹤資料庫」，供「⑧ 服務稽核缺失改善報告平台」填報與追蹤。'
         ],
         job: '現場稽核／自評送出當下即時產出 PDF 並寄信，暫存於「總部稽核」與「分店自評」資料夾。',
         urls: [
@@ -1299,7 +1303,7 @@
         title: '漢來美食｜服務體驗與營運協同團隊 系統入口',
         summary: '整合六大業務系統、近 7 天團隊行事曆、高雄即時天氣／空氣品質、年度進度條及團隊小工具之單一入口首頁。採用 GitHub Pages 託管靜態前端，並透過 GAS JSON API 即時讀取日曆與驗證密碼。',
         links: [
-          '右側區塊依序為「服務稽核」（8 系統，含硬體改善追蹤報告、服務稽核進度追蹤平台與服務稽核缺失改善追蹤平台）→「教育訓練」（1 系統）→「團隊小工具」，採一致卡片樣式。',
+          '右側區塊為「服務稽核」（8 系統）→「教育訓練」（1 系統）；左側區塊為日期＋天氣／空品、年度進度條、團隊行事曆與「團隊小工具」。',
           '左欄（手機版置於最上方）顯示翻日曆日期（月日放大、年份在後）、高雄即時天氣與降雨機率、AQI／PM2.5 及年度進度條。',
           '透過 GAS 後端 API 讀取「服務稽核_分店與信箱設定表 > 總部稽核人員」密碼解鎖本互動架構圖，並即時同步團隊近 7 天行事曆；右上角提供「系統後台」快捷按鈕直連設定後台。',
           '串接免金鑰 Open-Meteo API 取得高雄即時氣象、高低溫、降雨機率與空氣品質指標。'
@@ -1329,7 +1333,7 @@
         title: '臺北捷運各站票價與距離查詢',
         summary: '內建 118 座臺北捷運車站與 13,924 組起訖站票價、距離及動態轉乘路線規劃，支援「記錄最常使用的五條路線」排行榜與一鍵帶入查詢。',
         links: [
-          '掛載於團隊入口首頁右側「團隊小工具」區塊（位於「教育訓練」下方），卡片樣式與上方區塊一致；未來可透過 TEAM_TOOLS 清單持續擴充。'
+          '掛載於團隊入口首頁左側「團隊小工具」區塊（位於「團隊行事曆」下方，平衡左右兩側高度）；未來可透過 TEAM_TOOLS 清單持續擴充。'
         ],
         job: '純前端互動運算，開啟即可即時查詢。',
         urls: [
@@ -1497,7 +1501,7 @@
       sys_action_plan: {
         badge: '系統 ⑧ · GAS Web App',
         badgeClass: 'bg-lime-100 text-lime-900',
-        title: '服務稽核缺失改善追蹤平台',
+        title: '服務稽核缺失改善報告平台',
         summary: '採「主表（報告層）＋明細表（缺失層）」雙表關聯與文字快照設計，支援分店手機端（iPhone）現場拍攝／上傳改善後照片、填寫改善對策與預計完成日，完成後自動產出《改善行動計畫》PDF 報告。',
         links: [
           '上游派發：由「② 餐廳服務稽核線上檢視表」送出後建立 Report_ID、專屬 Token（如 HL-xxxxxx）、稽核期限與各題扣分快照及改善前照片縮圖連結。',
@@ -1506,7 +1510,7 @@
         ],
         job: '分店透過 Token／連結即時填報並上傳壓縮照片；支援草稿暫存與逾期自動標記。',
         urls: [
-          { label: '開啟服務稽核缺失改善追蹤平台', href: 'https://script.google.com/macros/s/AKfycbxvgKEn3xPvdXJYwq1HmvAgmFppPQrw3m37lsTjnkjEdTtBrhsQXB05Y3RoPgMN2zqy/exec' },
+          { label: '開啟服務稽核缺失改善報告平台', href: 'https://script.google.com/macros/s/AKfycbxvgKEn3xPvdXJYwq1HmvAgmFppPQrw3m37lsTjnkjEdTtBrhsQXB05Y3RoPgMN2zqy/exec' },
           { label: '開啟 GAS 專案編輯頁', href: 'https://script.google.com/d/1hJzEpiJAjB88nb-oJYSo_JV5UJEvnFqUBwWfq_YmeUYSlCPvJLwALz5p/edit' },
           { label: '開啟改善行動計畫追蹤資料庫', href: 'https://docs.google.com/spreadsheets/d/1JB4dCXg6IjDUkSK-_TCap43VYAzrKCau7dSGPb2EyIg/edit' }
         ]
