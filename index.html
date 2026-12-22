@@ -1114,8 +1114,7 @@
 
     <!-- Footer (extra bottom padding for iOS Safari floating bar) -->
     <footer class="relative z-10 bg-[#FCFBF8]/90 backdrop-blur-md border-t border-[#E5DFD3] pt-4 pb-12 sm:pb-5 px-4 text-center text-[11px] sm:text-xs text-[#7A746B] mt-8 shrink-0 leading-relaxed">
-      <span class="block sm:inline">Copyright © 2026 Hi-Lai Foods - SEOE Team. All Rights Reserved.</span>
-      <span class="block sm:inline mt-0.5 sm:mt-0">．僅供SEOE Team 同仁使用．</span>
+      <span class="block sm:inline">Copyright © <span id="copyright-year">2026</span> Hi-Lai Foods - SEOE Team. All Rights Reserved.</span>
     </footer>
   </div>
 
@@ -2418,6 +2417,43 @@
     applyFilter('all');
     selectNode('hub_config');
     switchView('home');
+  </script>
+  <script>
+    (function () {
+      var el = document.getElementById('copyright-year');
+      if (el) el.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+  <script>
+    (function () {
+      function isEditable(el) {
+        return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+      }
+      document.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+        return false;
+      }, { capture: true });
+      ['copy', 'cut', 'selectstart', 'dragstart'].forEach(function (evt) {
+        document.addEventListener(evt, function (e) {
+          if (evt !== 'dragstart' && isEditable(e.target)) return;
+          e.preventDefault();
+          return false;
+        }, { capture: true });
+      });
+      document.addEventListener('keydown', function (e) {
+        var k = (e.key || '').toLowerCase();
+        var mod = e.ctrlKey || e.metaKey;
+        if (
+          e.key === 'F12' ||
+          (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
+          (mod && (k === 'u' || k === 's')) ||
+          (!isEditable(e.target) && mod && (k === 'c' || k === 'x' || k === 'a'))
+        ) {
+          e.preventDefault();
+          return false;
+        }
+      }, { capture: true });
+    })();
   </script>
 </body>
 </html>
