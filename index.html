@@ -404,7 +404,7 @@
             </div>
             <div class="bg-amber-50 rounded-xl px-3.5 py-2.5 border border-amber-200 text-center">
               <div class="text-xs text-amber-800">自動排程</div>
-              <div class="text-base sm:text-lg font-bold text-amber-900">9:00 / 9:30 / 10:30</div>
+              <div class="text-base sm:text-lg font-bold text-amber-900">每小時整點 · 10:30</div>
             </div>
             <div class="bg-blue-50 rounded-xl px-3.5 py-2.5 border border-blue-200 text-center">
               <div class="text-xs text-blue-700">涵蓋範圍</div>
@@ -604,7 +604,7 @@
 
               <g class="svg-node role-job" data-id="job_sort" tabindex="0">
                 <rect class="node-shape" x="404" y="138" width="152" height="46" rx="11" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-                <text x="480" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">每日 9 a.m. 排程</text>
+                <text x="480" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">每小時整點排程</text>
                 <text x="480" y="174" text-anchor="middle" font-size="10" fill="#78350f">分店排序與格式檢查</text>
               </g>
 
@@ -622,7 +622,7 @@
               <!-- ROW 3: Side Job Badges -->
               <g class="svg-node role-job" data-id="job_pdf" tabindex="0">
                 <rect class="node-shape" x="24" y="224" width="210" height="48" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
-                <text x="129" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">每日 9 a.m. 自動排程</text>
+                <text x="129" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">每小時整點自動排程</text>
                 <text x="129" y="261" text-anchor="middle" font-size="10" fill="#78350f">掃描 2026+ PDF 自動更新總表</text>
               </g>
 
@@ -765,7 +765,7 @@
               <!-- ROW 8: Jobs & Bridging Photo Folder -->
               <g class="svg-node role-job" data-id="job_phone_sync" tabindex="0">
                 <rect class="node-shape" x="24" y="772" width="210" height="58" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
-                <text x="129" y="796" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">每日 9:30 a.m. 排程</text>
+                <text x="129" y="796" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">每小時整點排程</text>
                 <text x="129" y="814" text-anchor="middle" font-size="10" fill="#78350f">同步當期與未來雙月營運中分店</text>
               </g>
 
@@ -857,15 +857,16 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
             <h3 class="text-base sm:text-lg font-bold text-slate-900">雲端硬碟資料夾 ＞ 檔案與程式結構總覽</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">完整對照三大根資料夾底下實際存放的試算表、PDF 歸檔路徑與 GAS 專案</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">完整對照四大根資料夾底下實際存放的試算表、歸檔路徑、工作排程時間與 GAS 專案</p>
           </div>
-          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 self-start sm:self-auto">3 大根資料夾 · 5 大系統</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 self-start sm:self-auto shrink-0">4 大根資料夾 · 9 系統 ＋ 後台</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-4">
+          <!-- Folder 1: 缺失改善儀表板 / 成績統計 / 改善報告 -->
           <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3">
             <div>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">成績統計 ＋ 缺失儀表板</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">成績統計 ＋ 缺失儀表板 ＋ 改善報告</span>
               <h4 class="text-sm font-bold text-slate-900 mt-1.5">
                 <a href="https://drive.google.com/drive/folders/11MPTLY7W5n4Paq-Tt2OHHJc9aM7SRj34" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">
                   📁 漢來美食｜服務稽核缺失改善儀表板 ↗
@@ -877,7 +878,7 @@
                 <div class="font-semibold text-slate-900">
                   <a href="https://docs.google.com/spreadsheets/d/1CLakH8f6Kx92-BqmY333q1gb2MHWIeWdNK6veN6hx28/edit" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">資料夾 ＞ 2025年度追蹤總表 ↗</a>
                 </div>
-                <div class="text-slate-500 mt-0.5">凍結歷史資料（5品牌 19店 66份），僅供成績統計平台查總成績</div>
+                <div class="text-slate-500 mt-0.5">凍結歷史資料（5品牌 19店 66份），僅供系統⑤成績統計平台查總成績</div>
               </li>
               <li class="bg-white rounded-lg p-2.5 border border-slate-200">
                 <div class="font-semibold text-slate-900">
@@ -889,25 +890,40 @@
                 <div class="font-semibold text-slate-900">
                   <a href="https://drive.google.com/drive/folders/1YaJjqMIapmV4WUbW6gSruQL5SWN3Hclb" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">資料夾 ＞ 2026 ＞ 雙月資料夾 ＞ PDF ↗</a>
                 </div>
-                <div class="text-slate-500 mt-0.5">每日 9 a.m. 排程掃描此路徑新增/異動之稽核 PDF</div>
+                <div class="text-slate-500 mt-0.5"><strong class="text-amber-800">每小時整點</strong> 排程掃描此路徑新增/異動之稽核 PDF</div>
+              </li>
+              <li class="bg-white rounded-lg p-2.5 border border-lime-200">
+                <div class="font-semibold text-slate-900">
+                  <a href="https://docs.google.com/spreadsheets/d/1JB4dCXg6IjDUkSK-_TCap43VYAzrKCau7dSGPb2EyIg/edit" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 hover:underline">資料夾 ＞ 服務稽核_改善行動計畫追蹤資料庫 ↗</a>
+                </div>
+                <div class="text-slate-500 mt-0.5">系統⑧ 資料庫（3 分頁：行動計畫主表、改善追蹤明細、登入與操作紀錄）</div>
+              </li>
+              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
+                <div class="font-semibold text-slate-900">
+                  <a href="https://drive.google.com/drive/folders/1IdCe8C20YWmYawc9kcOKJOfqb4Q69v4F" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">資料夾 ＞ 改善報告（分店自評 / 總部稽核）↗</a>
+                </div>
+                <div class="text-slate-500 mt-0.5">系統⑧ 改善行動計畫 PDF 與改善前後照片歸檔區</div>
               </li>
               <li class="bg-white rounded-lg p-2.5 border border-slate-200">
                 <div class="font-semibold text-slate-800">GAS 程式專案</div>
-                <div class="flex flex-wrap gap-1.5 mt-1">
-                  <a href="https://script.google.com/d/1s2guy6YqVZVk-8XaHxhGMOZv7rS_wNT7cNJiM7rWu8mPx8QicO3aGR5M/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">成績統計平台 ↗</a>
+                <div class="flex flex-wrap gap-x-1.5 gap-y-1 mt-1">
+                  <a href="https://script.google.com/d/1ulQwqyIwdsaf1KCxraAiA4LjSWoV2Z1joEQQp6yMVRPNs3owpyMpiHeO/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">④ 缺失改善儀表板 ↗</a>
                   <span class="text-slate-300">|</span>
-                  <a href="https://script.google.com/d/1ulQwqyIwdsaf1KCxraAiA4LjSWoV2Z1joEQQp6yMVRPNs3owpyMpiHeO/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">缺失改善儀表板 ↗</a>
+                  <a href="https://script.google.com/d/1s2guy6YqVZVk-8XaHxhGMOZv7rS_wNT7cNJiM7rWu8mPx8QicO3aGR5M/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">⑤ 成績統計平台 ↗</a>
+                  <span class="text-slate-300">|</span>
+                  <a href="https://script.google.com/d/1hJzEpiJAjB88nb-oJYSo_JV5UJEvnFqUBwWfq_YmeUYSlCPvJLwALz5p/edit" target="_blank" rel="noopener noreferrer" class="text-lime-800 font-medium hover:underline">⑧ 缺失改善報告平台 ↗</a>
                 </div>
               </li>
             </ul>
           </div>
 
+          <!-- Folder 2: 核心樞紐 + 電話/線上檢視 + 硬體 + 進度 + 後台 -->
           <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 flex flex-col gap-3">
             <div>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">核心樞紐 ＋ 線上檢視 ＋ 電話檢視</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">核心樞紐 ＋ 檢視 ＋ 硬體 ＋ 進度 ＋ 後台</span>
               <h4 class="text-sm font-bold text-slate-900 mt-1.5">
                 <a href="https://drive.google.com/drive/folders/1uJNR4KjKCzL-S5glxGNgtLLIyuWcz4K9" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 hover:underline">
-                  📁 漢來美食｜服務稽核檢視表 ↗
+                  📁 服務稽核線上檢視表 ↗
                 </a>
               </h4>
             </div>
@@ -916,13 +932,13 @@
                 <div class="font-semibold text-emerald-900">
                   <a href="https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 hover:underline">檢視表資料夾 ＞ 服務稽核_分店與信箱設定表 ↗</a>
                 </div>
-                <div class="text-slate-500 mt-0.5">全系統核心主檔，每日 9 a.m. 自動排序</div>
+                <div class="text-slate-500 mt-0.5">全系統核心主檔（28 店 · 8 分頁含設定異動紀錄），<strong class="text-amber-800">每小時整點</strong> 自動排序</div>
               </li>
               <li class="bg-white rounded-lg p-2.5 border border-purple-200">
                 <div class="font-semibold text-purple-900">
                   <a href="https://docs.google.com/spreadsheets/d/1-F6oJAKDIC5xGrEekqhq0-nnSZbMBLljFxRAKIQkW9s/edit" target="_blank" rel="noopener noreferrer" class="hover:text-purple-700 hover:underline">檢視表資料夾 ＞ 服務稽核_電話檢視 ↗</a>
                 </div>
-                <div class="text-slate-500 mt-0.5">系統① 獨立資料庫：電話檢視總覽 ＋ 2026_11-12～2027_11-12</div>
+                <div class="text-slate-500 mt-0.5">系統① 獨立資料庫，<strong class="text-amber-800">每小時整點</strong> 同步當期與未來雙月營運中分店</div>
               </li>
               <li class="bg-white rounded-lg p-2.5 border border-slate-200">
                 <div class="font-semibold text-slate-900">
@@ -930,19 +946,38 @@
                   <span class="text-slate-300 mx-1">/</span>
                   <a href="https://drive.google.com/drive/folders/1ZjV2S0skpewB1DuYlXIGZ8J7ubaM1glV" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">分店自評 ↗</a>
                 </div>
-                <div class="text-slate-500 mt-0.5">系統② PDF 暫存區</div>
+                <div class="text-slate-500 mt-0.5">系統② PDF 歸檔區；供系統⑦ 每日 <strong class="text-amber-800">10:30 a.m.</strong> 掃描進度（支援手動立即同步）</div>
+              </li>
+              <li class="bg-white rounded-lg p-2.5 border border-rose-200">
+                <div class="font-semibold text-slate-900">
+                  <a href="https://drive.google.com/drive/folders/1rK7mpVeMf7bhYbmzYlTNcwm0LOhGLhtS" target="_blank" rel="noopener noreferrer" class="hover:text-rose-700 hover:underline">總部稽核 ＞ 2026_11-12月 ＞ 照片專用資料夾 ↗</a>
+                </div>
+                <div class="text-slate-500 mt-0.5">由系統② 存檔建立，供系統⑥ 硬體改善追蹤報告進行照片分類</div>
+              </li>
+              <li class="bg-white rounded-lg p-2.5 border border-amber-200/80">
+                <div class="font-semibold text-slate-900">
+                  <a href="https://docs.google.com/spreadsheets/d/1HYzItbXSNwKbEaoqAc3c18uVWUBBXvZEDUp1HH2roUU/edit" target="_blank" rel="noopener noreferrer" class="hover:text-amber-800 hover:underline">檢視表資料夾 ＞ 硬體狀況追蹤資料庫 ↗</a>
+                </div>
+                <div class="text-slate-500 mt-0.5">系統⑥ 資料庫（4 分頁：追蹤明細主檔、照片分類狀態、統計總表、常用影響說明範本）</div>
               </li>
               <li class="bg-white rounded-lg p-2.5 border border-slate-200">
                 <div class="font-semibold text-slate-800">GAS 程式專案</div>
-                <div class="flex flex-wrap gap-1.5 mt-1">
-                  <a href="https://script.google.com/d/1Fwtz4yukDNKvSPatLzblxI1Lme4IetCdg5GPVv_OvEu1K2kTNuy2okno/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">系統② 線上檢視表 ↗</a>
+                <div class="flex flex-wrap gap-x-1.5 gap-y-1 mt-1">
+                  <a href="https://script.google.com/d/1A2sAOH9UMtdqrXO35qbYAnNqEQr7fT4cNDN2rNM1Xlb3xynOZqf8wQuH/edit" target="_blank" rel="noopener noreferrer" class="text-purple-700 font-medium hover:underline">① 電話檢視 ↗</a>
                   <span class="text-slate-300">|</span>
-                  <a href="https://script.google.com/d/1A2sAOH9UMtdqrXO35qbYAnNqEQr7fT4cNDN2rNM1Xlb3xynOZqf8wQuH/edit" target="_blank" rel="noopener noreferrer" class="text-purple-700 font-medium hover:underline">系統① 電話檢視 ↗</a>
+                  <a href="https://script.google.com/d/1Fwtz4yukDNKvSPatLzblxI1Lme4IetCdg5GPVv_OvEu1K2kTNuy2okno/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">② 線上檢視表 ↗</a>
+                  <span class="text-slate-300">|</span>
+                  <a href="https://script.google.com/d/1BBpQazS_3eYeJxhPr6Oux07nX75oEgfsX35xO5rnZd6Te7Wtsdp0493w/edit" target="_blank" rel="noopener noreferrer" class="text-amber-800 hover:underline">⑥ 硬體改善 ↗</a>
+                  <span class="text-slate-300">|</span>
+                  <a href="https://script.google.com/d/1LMuOb7_U-2jrgawl4lGmZCbm7Gv0KDRs6MFqwEIrlqffrDzq0hj_Tabo/edit" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:underline">⑦ 進度追蹤 ↗</a>
+                  <span class="text-slate-300">|</span>
+                  <a href="https://script.google.com/d/1MnPIvjECS7CfeCZk1SII1CPeAMRIFointdll_YJ346W95y5RtCuvO62_/edit" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-medium hover:underline">設定後台 ↗</a>
                 </div>
               </li>
             </ul>
           </div>
 
+          <!-- Folder 3: Google評論星等與負評分析看板 -->
           <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3">
             <div>
               <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-orange-100 text-orange-800">評論星等與負評分析</span>
@@ -957,15 +992,78 @@
                 <div class="font-semibold text-slate-900">
                   <a href="https://docs.google.com/spreadsheets/d/1XKMN8bAsXWF-t5grRRjBEoyAV83hoNY3fYoh1PYER6A/edit" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">評論資料夾 ＞ 2026_Google評論與週星等追蹤總表 ↗</a>
                 </div>
-                <div class="text-slate-500 mt-0.5">4 分頁（雙月統計、負評明細、週星等追蹤、分類對照）</div>
+                <div class="text-slate-500 mt-0.5">4 分頁（雙月統計、負評明細、週星等追蹤、分類對照）；每日 / 每週手動更新</div>
               </li>
               <li class="bg-white rounded-lg p-2.5 border border-slate-200">
                 <div class="font-semibold text-slate-800">GAS 程式專案</div>
                 <div class="mt-1">
-                  <a href="https://script.google.com/d/14mrPBIObhf5j9RuKGXmcSWCnHMi0Y0Bmytm1CHHFhQ50bDST7yaJczSv/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">系統③ 評論星等與負評分析看板 ↗</a>
+                  <a href="https://script.google.com/d/14mrPBIObhf5j9RuKGXmcSWCnHMi0Y0Bmytm1CHHFhQ50bDST7yaJczSv/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">③ 評論星等與負評分析看板 ↗</a>
                 </div>
               </li>
             </ul>
+          </div>
+
+          <!-- Folder 4: 訓練課程歸檔 -->
+          <div class="rounded-xl border border-teal-200/80 bg-teal-50/35 p-4 flex flex-col gap-3">
+            <div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-100 text-teal-800">教育訓練 · 課程歸檔</span>
+              <h4 class="text-sm font-bold text-slate-900 mt-1.5">
+                <a href="https://drive.google.com/drive/folders/1jH1CMCOjRydZzcQ7AqEMcCnkzGA9zQqz" target="_blank" rel="noopener noreferrer" class="hover:text-teal-700 hover:underline">
+                  📁 訓練課程歸檔 ↗
+                </a>
+              </h4>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="bg-white rounded-lg p-2.5 border border-teal-200/80">
+                <div class="font-semibold text-slate-900">
+                  <a href="https://docs.google.com/spreadsheets/d/1og-0vg-egjk7sF01KB7ShppQjJZ1Xtr482E8mDhU-mI/edit" target="_blank" rel="noopener noreferrer" class="hover:text-teal-700 hover:underline">課程資料夾 ＞ 課程總覽紀錄 ↗</a>
+                </div>
+                <div class="text-slate-500 mt-0.5">2026 課程明細與品牌分店歸檔分頁，供平台即時查詢與講師統計</div>
+              </li>
+              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
+                <div class="font-semibold text-slate-900">
+                  <a href="https://drive.google.com/drive/folders/1nCdzj7WERP-kV-_UAFisUxHJf99JyrSq" target="_blank" rel="noopener noreferrer" class="hover:text-teal-700 hover:underline">課程資料夾 ＞ 課程照片歸檔 ↗</a>
+                </div>
+                <div class="text-slate-500 mt-0.5">各場次課程照片歸檔區（搭配 CacheService 快取加速）</div>
+              </li>
+              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
+                <div class="font-semibold text-slate-800">平台連結</div>
+                <div class="mt-1">
+                  <a href="https://script.google.com/macros/s/AKfycby21W0t7WPHe5pePSdpK4VOgBDaGGbGzjy07maO-apkI7Q6En1LcnlqwWw2G9jE0y5XYw/exec" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-medium hover:underline">訓練課程歸檔系統平台 ↗</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Schedule Summary Strip -->
+        <div class="mt-4 pt-4 border-t border-slate-100">
+          <div class="text-xs font-bold text-slate-700 mb-2">各項工作排程與資料更新時間（台灣時間 Asia/Taipei）</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5 text-xs">
+            <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2">
+              <div class="font-bold text-amber-800">每小時整點</div>
+              <div class="text-slate-700 mt-0.5">設定表排序與格式檢查</div>
+            </div>
+            <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2">
+              <div class="font-bold text-amber-800">每小時整點</div>
+              <div class="text-slate-700 mt-0.5">掃描 2026+ PDF 更新總表（④⑤）</div>
+            </div>
+            <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2">
+              <div class="font-bold text-amber-800">每小時整點</div>
+              <div class="text-slate-700 mt-0.5">電話檢視分店與題庫同步（①）</div>
+            </div>
+            <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2">
+              <div class="font-bold text-amber-800">每日 10:30 a.m.</div>
+              <div class="text-slate-700 mt-0.5">稽核進度掃描與快取更新（⑦，可手動）</div>
+            </div>
+            <div class="rounded-lg bg-orange-50 border border-orange-200 px-3 py-2">
+              <div class="font-bold text-orange-800">每日 / 每週手動</div>
+              <div class="text-slate-700 mt-0.5">Google 評論與週星等登錄（③）</div>
+            </div>
+            <div class="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2">
+              <div class="font-bold text-emerald-800">即時讀寫 / 同步</div>
+              <div class="text-slate-700 mt-0.5">② ⑥ ⑧ · 設定後台 · 教育訓練 · 入口首頁</div>
+            </div>
           </div>
         </div>
       </section>
@@ -1128,7 +1226,7 @@
           '教育訓練（訓練課程歸檔系統平台）：進入「課程登錄」分頁時即時驗證「總部稽核人員」姓名與密碼。',
           '團隊入口後台：透過 GAS JSON API 即時驗證「總部稽核人員」密碼與讀取團隊近 7 天行事曆。'
         ],
-        job: '每日上午 9:00 左右由排程「檢查並排序分店與信箱設定」自動巡檢重排並統一格式。',
+        job: '每小時整點左右由排程「檢查並排序分店與信箱設定」自動巡檢重排並統一格式。',
         urls: [
           { label: '開啟分店與信箱設定表', href: 'https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit' }
         ]
@@ -1143,7 +1241,7 @@
           '寫入獨立「服務稽核_電話檢視」雙月分頁（含 P/Q/R 欄撥打紀錄 1~3）；累計三通未接時，六題說明欄自動填入「電話撥打三通未接，不給分」。',
           '資料同步供應給「② 餐廳服務稽核線上檢視表」於總部稽核時自動帶入。'
         ],
-        job: '每日 9:30 a.m. 自動同步當期與未來雙月營運中分店及總覽檢視重點；2028+ 按需建頁。',
+        job: '每小時整點左右自動同步當期與未來雙月營運中分店及總覽檢視重點；2028+ 按需建頁。',
         urls: [
           { label: '開啟電話檢視系統', href: 'https://script.google.com/macros/s/AKfycby9WBqfgMKSFqo09250bXuG1o1VKp7uAu17KFt0PTxzC3id4PNFA6Bx2pzJ2tXNNbX2/exec' },
           { label: '開啟服務稽核_電話檢視表', href: 'https://docs.google.com/spreadsheets/d/1-F6oJAKDIC5xGrEekqhq0-nnSZbMBLljFxRAKIQkW9s/edit' }
@@ -1191,7 +1289,7 @@
           '連動「分店與信箱設定表」動態更新品牌／分店選單（籌備中隱藏，已結束營業若有當年度紀錄則標註保留）。',
           '資料來源為 2026 年起各年度追蹤總表（共 7 個分頁），提供互動圖表與 CSV 匯出。'
         ],
-        job: '每日上午 9:00 左右自動掃描 2026+ 年份資料夾內新增或異動的 PDF，自動更新或新建對應年度追蹤總表。',
+        job: '每小時整點左右自動掃描 2026+ 年份資料夾內新增或異動的 PDF，自動更新或新建對應年度追蹤總表。',
         urls: [
           { label: '開啟缺失改善儀表板', href: 'https://script.google.com/macros/s/AKfycby3-OzFnyLTtRKK02ArsA-1k2KriIu2uUZYvTr-jhvoMU81YyCanzRGN144yv__3zq_5Q/exec' },
           { label: '2026 年度稽核追蹤總表', href: 'https://docs.google.com/spreadsheets/d/180jsbrxP3PoozF3P2oym8ZDXUEgO0fcPqPa1NzdO1Jw/edit' }
@@ -1219,7 +1317,7 @@
         links: [
           '2025 年度總表僅供「成績統計平台」查詢總成績；2026 年起年度總表同時供應缺失改善儀表板與成績統計平台。'
         ],
-        job: '每日 9 a.m. 排程自動掃描 2026+ 年份資料夾內新增或更新的 PDF，若為新年度（如 2027）則自動新建總表。',
+        job: '每小時整點排程自動掃描 2026+ 年份資料夾內新增或更新的 PDF，若為新年度（如 2027）則自動新建總表。',
         urls: [
           { label: '開啟缺失改善資料夾', href: 'https://drive.google.com/drive/folders/11MPTLY7W5n4Paq-Tt2OHHJc9aM7SRj34' }
         ]
@@ -1255,27 +1353,27 @@
           '跨表動態公式自動彙整完成率與第 1～6 題不合格題次。',
           '「② 餐廳服務稽核線上檢視表」已直接串接雙月分頁與 P/Q/R 撥打紀錄，於 PDF 報告呈現（自動隱藏撥打人員姓名）。'
         ],
-        job: '由電話檢視系統即時寫入，並可透過每日 9:30 a.m. 排程同步新分店與檢視重點。',
+        job: '由電話檢視系統即時寫入，並可透過每小時整點排程同步新分店與檢視重點。',
         urls: [
           { label: '開啟服務稽核_電話檢視', href: 'https://docs.google.com/spreadsheets/d/1-F6oJAKDIC5xGrEekqhq0-nnSZbMBLljFxRAKIQkW9s/edit' }
         ]
       },
       job_pdf: {
-        badge: '工作 · 每日 9 a.m. 自動排程',
+        badge: '工作 · 每小時整點自動排程',
         badgeClass: 'bg-amber-100 text-amber-800',
         title: '排程：更新各年度稽核追蹤試算表',
         summary: '自動掃描 2026 年起（排除 2025 年）PDF 報告並更新或新建年度總表（7 個分頁）。',
         links: ['同步供應缺失改善儀表板與成績統計平台最新數據。'],
-        job: '每日台灣時間上午 9:00 左右自動執行。',
+        job: '每小時整點左右自動執行（台灣時間）。',
         urls: [{ label: '開啟缺失改善資料夾', href: 'https://drive.google.com/drive/folders/11MPTLY7W5n4Paq-Tt2OHHJc9aM7SRj34' }]
       },
       job_sort: {
-        badge: '工作 · 每日 9 a.m. 自動排程',
+        badge: '工作 · 每小時整點自動排程',
         badgeClass: 'bg-amber-100 text-amber-800',
         title: '排程：檢查並排序分店與信箱設定',
         summary: '自動依品牌順序與北到南重新排序設定表並統一格式。',
         links: ['確保下游各系統讀取一致的清單。'],
-        job: '每日台灣時間上午 9:00 左右自動執行。',
+        job: '每小時整點左右自動執行（台灣時間）。',
         urls: [{ label: '開啟分店與信箱設定表', href: 'https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit' }]
       },
       job_manual: {
@@ -1288,12 +1386,12 @@
         urls: [{ label: '開啟評論與週星等追蹤總表', href: 'https://docs.google.com/spreadsheets/d/1XKMN8bAsXWF-t5grRRjBEoyAV83hoNY3fYoh1PYER6A/edit' }]
       },
       job_phone_sync: {
-        badge: '工作 · 每日 9:30 a.m. 自動排程',
+        badge: '工作 · 每小時整點自動排程',
         badgeClass: 'bg-amber-100 text-amber-800',
         title: '排程：電話檢視工具分店與題庫同步',
         summary: '僅更新當期與未來雙月分頁之營運中分店清單與電話檢視題庫重點說明，凍結過去期別。',
         links: ['避免過去歷史月份被新開幕或結束營業分店覆寫。'],
-        job: '每日台灣時間上午 9:30 左右自動執行。',
+        job: '每小時整點左右自動執行（台灣時間）。',
         urls: [{ label: '開啟服務稽核_電話檢視', href: 'https://docs.google.com/spreadsheets/d/1-F6oJAKDIC5xGrEekqhq0-nnSZbMBLljFxRAKIQkW9s/edit' }]
       }
       ,
@@ -1524,7 +1622,7 @@
           '「行動計畫主表」：Report_ID、Token、期別、稽核類型／日期、品牌、分店、期限、分數、狀態、填寫人、送出時間、行動計畫 PDF 連結、照片資料夾與原始報告連結。',
           '「改善追蹤明細」：Issue_ID、Report_ID、分類、區域、題目快照、稽核觀察說明、Before_Photos_JSON、Plan_Text、是否報修與備註、負責人、預計完成日與 After_Photos_JSON。'
         ],
-        job: '隨「② 線上檢視表」派發與「⑧ 缺失改善追蹤平台」填報即時讀寫更新。',
+        job: '隨「② 線上檢視表」派發與「⑧ 服務稽核缺失改善報告平台」填報即時讀寫更新。',
         urls: [
           { label: '開啟改善行動計畫追蹤資料庫', href: 'https://docs.google.com/spreadsheets/d/1JB4dCXg6IjDUkSK-_TCap43VYAzrKCau7dSGPb2EyIg/edit' },
           { label: '開啟行動計畫資料夾', href: 'https://drive.google.com/drive/folders/11MPTLY7W5n4Paq-Tt2OHHJc9aM7SRj34' }
