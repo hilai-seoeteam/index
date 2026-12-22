@@ -176,20 +176,20 @@
 <body class="h-full text-[#33302C] antialiased flex flex-col overflow-hidden">
   <!-- Top Navigation Bar (Pinned outside scroll container for iOS GAS compatibility) -->
   <nav class="shrink-0 bg-[#F7F5F0]/85 backdrop-blur-md border-b border-[#E5DFD3] z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-end gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-end gap-2 sm:gap-3">
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="btn-nav-home" class="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#5E6E60] hover:bg-[#4D5C4F] text-[#FCFBF8] transition-all whitespace-nowrap">
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto max-w-full py-1" style="-webkit-overflow-scrolling: touch;">
+        <button type="button" id="btn-nav-home" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11.5px] sm:text-sm font-medium bg-[#5E6E60] hover:bg-[#4D5C4F] text-[#FCFBF8] transition-all whitespace-nowrap shrink-0">
           平台入口首頁
         </button>
-        <a href="https://script.google.com/macros/s/AKfycbw9NNwCwUrDq_lSsapE_-xfkD1llo1ps7EDfyfusBYLiN4VZW5LoSIvpA8P5QFVgF26Hw/exec" target="_blank" rel="noopener noreferrer" id="btn-nav-backend" class="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#EFECE4] text-[#4E4A43] border border-[#DDD7CB] hover:bg-[#E6E1D6] transition-all inline-flex items-center gap-1.5 whitespace-nowrap">
-          <svg class="w-3.5 h-3.5 text-[#5E6E60]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <a href="https://script.google.com/macros/s/AKfycbw9NNwCwUrDq_lSsapE_-xfkD1llo1ps7EDfyfusBYLiN4VZW5LoSIvpA8P5QFVgF26Hw/exec" target="_blank" rel="noopener noreferrer" id="btn-nav-backend" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11.5px] sm:text-sm font-medium bg-[#EFECE4] text-[#4E4A43] border border-[#DDD7CB] hover:bg-[#E6E1D6] transition-all inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0">
+          <svg class="w-3.5 h-3.5 text-[#5E6E60] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
           <span>系統後台</span>
         </a>
-        <button type="button" id="btn-nav-admin" class="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#EFECE4] text-[#4E4A43] border border-[#DDD7CB] hover:bg-[#E6E1D6] transition-all inline-flex items-center gap-1.5 whitespace-nowrap">
+        <button type="button" id="btn-nav-admin" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11.5px] sm:text-sm font-medium bg-[#EFECE4] text-[#4E4A43] border border-[#DDD7CB] hover:bg-[#E6E1D6] transition-all inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0">
           <span id="admin-lock-icon">🔒</span>
           <span id="admin-btn-label">開啟後台互動架構圖</span>
         </button>
@@ -392,7 +392,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
             <div class="bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-200 text-center">
               <div class="text-xs text-slate-500">系統入口</div>
-              <div class="text-lg font-bold text-slate-900">8 系統 ＋ 後台</div>
+              <div class="text-lg font-bold text-slate-900">9 系統 ＋ 後台</div>
             </div>
             <div class="bg-emerald-50 rounded-xl px-3.5 py-2.5 border border-emerald-200 text-center">
               <div class="text-xs text-emerald-700">核心樞紐</div>
@@ -416,7 +416,7 @@
             全部關聯
           </button>
           <button type="button" data-filter="system" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>系統（8 業務平台 ＋ 後台 / 首頁 / 小工具）
+            <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>系統（9 業務平台 ＋ 後台 / 首頁 / 小工具）
           </button>
           <button type="button" data-filter="form" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-sm bg-slate-500 inline-block"></span>表單 / 資料來源（試算表 · 資料夾 · API）
@@ -439,7 +439,7 @@
           </div>
 
           <div class="w-full overflow-x-auto" style="-webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;">
-            <svg viewBox="0 0 960 964" class="w-full h-auto min-w-[680px] select-none" role="img" aria-label="漢來美食服務體驗與營運協同團隊系統架構圖">
+            <svg viewBox="0 0 960 1064" class="w-full h-auto min-w-[680px] select-none" role="img" aria-label="漢來美食服務體驗與營運協同團隊系統架構圖">
               <defs>
                 <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                   <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -470,11 +470,12 @@
                 <clipPath id="clip-sys-online"><rect x="254" y="576" width="210" height="74" rx="14"/></clipPath>
                 <clipPath id="clip-sys-hardware"><rect x="484" y="576" width="210" height="74" rx="14"/></clipPath>
                 <clipPath id="clip-sys-progress"><rect x="714" y="576" width="222" height="74" rx="14"/></clipPath>
-                <clipPath id="clip-sys-training"><rect x="196" y="864" width="268" height="72" rx="14"/></clipPath>
+                <clipPath id="clip-sys-action-plan"><rect x="196" y="864" width="276" height="74" rx="14"/></clipPath>
+                <clipPath id="clip-sys-training"><rect x="196" y="962" width="276" height="72" rx="14"/></clipPath>
               </defs>
 
               <!-- Outer Frame -->
-              <rect x="8" y="8" width="944" height="948" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+              <rect x="8" y="8" width="944" height="1048" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
 
               <!-- Soft highlight band behind the Core Heart Trio (Portal <-> Hub <-> Backend) -->
               <rect x="16" y="290" width="928" height="148" rx="16" fill="#ecfdf5" fill-opacity="0.45" stroke="#a7f3d0" stroke-width="1" stroke-dasharray="5 4"/>
@@ -547,12 +548,18 @@
               <!-- Planned link note: sys_online -> sys_defect (subtle gray dashed line on outer margin) -->
               <path class="edge-anim role-link" d="M 310 576 L 310 552 L 18 552 L 18 163 L 21 163" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrow-slate)"/>
 
-              <!-- Row 9: Training link (<課程總覽紀錄 / 照片歸檔> & continuous red auth link from hub_config bus) -->
-              <line class="edge-anim role-form" x1="464" y1="900" x2="492" y2="900" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
-              <path class="edge-anim role-link" d="M 129 560 L 13 560 L 13 900 L 192 900" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+              <!-- Row 9 & 10: Action Plan (⑧) & Training links from hub_config bus -->
+              <line class="edge-anim role-form" x1="472" y1="901" x2="498" y2="901" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+              <line class="edge-anim role-form" x1="472" y1="998" x2="498" y2="998" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+              <!-- Continuous red bus rail to ⑧ Action Plan & Training -->
+              <path class="edge-anim role-link" d="M 129 560 L 13 560 L 13 998 L 192 998" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+              <line class="edge-anim role-link" x1="13" y1="901" x2="192" y2="901" stroke="#e11d48" stroke-width="1.8" marker-end="url(#arrow-red)"/>
               <circle class="edge-anim role-link" cx="129" cy="560" r="3" fill="#e11d48"/>
-              <rect class="edge-anim role-link" x="56" y="889" width="84" height="19" rx="9.5" fill="#fff1f2" stroke="#fecdd3" stroke-width="0.9"/>
-              <text class="edge-anim role-link" x="98" y="902" text-anchor="middle" font-size="9.5" font-weight="600" fill="#be123c">稽核人員驗證</text>
+              <circle class="edge-anim role-link" cx="13" cy="901" r="3" fill="#e11d48"/>
+              <rect class="edge-anim role-link" x="48" y="890" width="104" height="19" rx="9.5" fill="#fff1f2" stroke="#fecdd3" stroke-width="0.9"/>
+              <text class="edge-anim role-link" x="100" y="903" text-anchor="middle" font-size="9.2" font-weight="600" fill="#be123c">由 ② 派發 · 連動主表</text>
+              <rect class="edge-anim role-link" x="56" y="987" width="84" height="19" rx="9.5" fill="#fff1f2" stroke="#fecdd3" stroke-width="0.9"/>
+              <text class="edge-anim role-link" x="98" y="1000" text-anchor="middle" font-size="9.5" font-weight="600" fill="#be123c">稽核人員驗證</text>
 
               <!-- ==================== NODES ==================== -->
               <!-- ROW 1: Top Data Sources & System ⑤ -->
@@ -630,7 +637,7 @@
                 <rect class="node-border" x="24" y="302" width="254" height="94" rx="16" fill="none" stroke="#0d9488" stroke-width="2.2"/>
                 <text x="151" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">團隊入口 · GitHub Pages + GAS API</text>
                 <text x="151" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">SEOE 團隊系統入口首頁</text>
-                <text x="151" y="365" text-anchor="middle" font-size="10.5" fill="#475569">8 業務系統 · 後台 · 行事曆 · 天氣/進度</text>
+                <text x="151" y="365" text-anchor="middle" font-size="10.5" fill="#475569">9 業務系統 · 後台 · 行事曆 · 天氣/進度</text>
                 <text x="151" y="382" text-anchor="middle" font-size="10" fill="#0f766e">驗證「總部稽核人員」密碼解鎖本圖</text>
               </g>
 
@@ -770,23 +777,42 @@
                 <text x="825" y="814" text-anchor="middle" font-size="10" fill="#78350f">掃描雙軌 PDF 並更新進度快取</text>
               </g>
 
-              <!-- ROW 9: Education & Training System -->
-              <g class="svg-node role-system" data-id="sys_training" tabindex="0">
-                <rect class="node-shape" x="196" y="864" width="268" height="72" rx="14" fill="#ffffff"/>
-                <g clip-path="url(#clip-sys-training)">
-                  <rect x="196" y="864" width="268" height="21" fill="#ecfdf5"/>
+              <!-- ROW 9: System ⑧ 服務稽核缺失改善追蹤平台 -->
+              <g class="svg-node role-system" data-id="sys_action_plan" tabindex="0">
+                <rect class="node-shape" x="196" y="864" width="276" height="74" rx="14" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-action-plan)">
+                  <rect x="196" y="864" width="276" height="21" fill="#eef2ea"/>
                 </g>
-                <rect class="node-border" x="196" y="864" width="268" height="72" rx="14" fill="none" stroke="#059669" stroke-width="1.8"/>
-                <text x="330" y="878" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">教育訓練 · GAS Web App</text>
-                <text x="330" y="901" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">訓練課程歸檔系統平台</text>
-                <text x="330" y="920" text-anchor="middle" font-size="10" fill="#475569">歸檔查詢 · 講師成果 · 統計 · 稽核密碼驗證</text>
+                <rect class="node-border" x="196" y="864" width="276" height="74" rx="14" fill="none" stroke="#55644c" stroke-width="1.9"/>
+                <text x="334" y="878" text-anchor="middle" font-size="10.5" font-weight="600" fill="#46533e">系統 ⑧ · GAS Web App</text>
+                <text x="334" y="902" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">服務稽核缺失改善追蹤平台</text>
+                <text x="334" y="921" text-anchor="middle" font-size="10" fill="#475569">Before/After 拍照上傳 · 產出行動計畫 PDF</text>
+              </g>
+
+              <g class="svg-node role-form" data-id="form_action_plan" tabindex="0">
+                <rect class="node-shape" x="502" y="864" width="276" height="74" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>
+                <text x="640" y="890" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">&lt;改善行動計畫追蹤資料庫&gt;</text>
+                <text x="640" y="910" text-anchor="middle" font-size="10" fill="#475569">行動計畫主表(Report_ID / Token / 期限)</text>
+                <text x="640" y="926" text-anchor="middle" font-size="10" fill="#475569">改善追蹤明細(Issue_ID / 前後照片 / 對策)</text>
+              </g>
+
+              <!-- ROW 10: Education & Training System -->
+              <g class="svg-node role-system" data-id="sys_training" tabindex="0">
+                <rect class="node-shape" x="196" y="962" width="276" height="72" rx="14" fill="#ffffff"/>
+                <g clip-path="url(#clip-sys-training)">
+                  <rect x="196" y="962" width="276" height="21" fill="#ecfdf5"/>
+                </g>
+                <rect class="node-border" x="196" y="962" width="276" height="72" rx="14" fill="none" stroke="#059669" stroke-width="1.8"/>
+                <text x="334" y="976" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">教育訓練 · GAS Web App</text>
+                <text x="334" y="999" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">訓練課程歸檔系統平台</text>
+                <text x="334" y="1018" text-anchor="middle" font-size="10" fill="#475569">歸檔查詢 · 講師成果 · 統計 · 稽核密碼驗證</text>
               </g>
 
               <g class="svg-node role-form" data-id="form_training" tabindex="0">
-                <rect class="node-shape" x="494" y="864" width="270" height="72" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>
-                <text x="629" y="890" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">&lt;課程總覽紀錄 / 照片歸檔&gt;</text>
-                <text x="629" y="910" text-anchor="middle" font-size="10.5" fill="#475569">2026 明細 (25筆) · 品牌分店歸檔</text>
-                <text x="629" y="926" text-anchor="middle" font-size="10" fill="#475569">課程照片歸檔子資料夾 (CacheService 快取)</text>
+                <rect class="node-shape" x="502" y="962" width="276" height="72" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>
+                <text x="640" y="988" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">&lt;課程總覽紀錄 / 照片歸檔&gt;</text>
+                <text x="640" y="1008" text-anchor="middle" font-size="10.5" fill="#475569">2026 明細 (25筆) · 品牌分店歸檔</text>
+                <text x="640" y="1024" text-anchor="middle" font-size="10" fill="#475569">課程照片歸檔子資料夾 (CacheService 快取)</text>
               </g>
             </svg>
           </div>
@@ -886,7 +912,7 @@
                 <div class="font-semibold text-emerald-900">
                   <a href="https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 hover:underline">檢視表資料夾 ＞ 服務稽核_分店與信箱設定表 ↗</a>
                 </div>
-                <div class="text-slate-500 mt-0.5">五大系統核心主檔，每日 9 a.m. 自動排序</div>
+                <div class="text-slate-500 mt-0.5">全系統核心主檔，每日 9 a.m. 自動排序</div>
               </li>
               <li class="bg-white rounded-lg p-2.5 border border-purple-200">
                 <div class="font-semibold text-purple-900">
@@ -994,7 +1020,7 @@
     }
 
     /**
-     * 五大系統入口設定（依指定順序排列並綁定正式網址）
+     * 服務稽核系統入口設定（依指定順序排列並綁定正式網址）
      */
     const PORTAL_SYSTEMS = [
       {
@@ -1052,6 +1078,14 @@
         title: '服務稽核進度追蹤平台',
         url: 'https://script.google.com/macros/s/AKfycbxmNEVNW9vAS0htLwdhUIwe6WsiILeEaratFLThS6qkrGx9vcAAR_m1CSRFfJ4fGNlZ/exec',
         btnText: 'Start'
+      },
+      {
+        id: 'action-plan',
+        iconBg: 'bg-[#E8ECE4] text-[#55644C] border border-[#D7DFCF]',
+        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+        title: '服務稽核缺失改善追蹤平台',
+        url: 'https://script.google.com/macros/s/AKfycbxvgKEn3xPvdXJYwq1HmvAgmFppPQrw3m37lsTjnkjEdTtBrhsQXB05Y3RoPgMN2zqy/exec',
+        btnText: 'Start'
       }
     ];
 
@@ -1085,6 +1119,7 @@
           '④ 缺失改善儀表板：動態更新品牌與分店選單（隱藏籌備中；當年度有紀錄之結束營業店保留標註）。',
           '⑤ 成績統計平台：讀取品牌順序/色碼、分店北到南排序、狀態與開幕日（3 個月內標註 [新]）。',
           '⑦ 服務稽核進度追蹤平台：讀取「品牌清單」與「分店與信箱設定」（北到南排序、營運狀態）即時比對繳交進度。',
+          '⑧ 服務稽核缺失改善追蹤平台：連動分店清單與原始稽核報告，提供分店填報改善對策與主管覆核結案。',
           '管理後台（服務稽核設定後台）：直接讀寫全部 7 個設定分頁，並於儲存時自動寫入「設定異動紀錄」。',
           '教育訓練（訓練課程歸檔系統平台）：進入「課程登錄」分頁時即時驗證「總部稽核人員」姓名與密碼。',
           '團隊入口後台：透過 GAS JSON API 即時驗證「總部稽核人員」密碼與讀取團隊近 7 天行事曆。'
@@ -1120,7 +1155,8 @@
           '總部稽核選取分店時，自動帶入對應雙月分頁電話檢視結果，並於時間框下方展開有填寫的 P/Q/R 撥打紀錄卡片。',
           '產出 PDF 報告於基本資料表最底端新增單列不換行「電話撥打紀錄」（字級隨筆數自動縮放），並自動移除括號內 (…) 撥打人員姓名。',
           '現場稽核照片存放於「總部稽核 > 期別 > 照片專用資料夾」，同步供應「⑥ 硬體改善追蹤報告」進行缺失照片分類與歸檔。',
-          '產出之 PDF 報告依「分店自評」與「總部稽核」期別資料夾歸檔，同步供應「⑦ 服務稽核進度追蹤平台」每日 10:30 掃描。'
+          '產出之 PDF 報告依「分店自評」與「總部稽核」期別資料夾歸檔，同步供應「⑦ 服務稽核進度追蹤平台」每日 10:30 掃描。',
+          '送出報告時自動派發 Report_ID、Token、改善期限與扣分缺失快照至「服務稽核_改善行動計畫追蹤資料庫」，供「⑧ 服務稽核缺失改善追蹤平台」填報與追蹤。'
         ],
         job: '現場稽核／自評送出當下即時產出 PDF 並寄信，暫存於「總部稽核」與「分店自評」資料夾。',
         urls: [
@@ -1234,7 +1270,7 @@
         badgeClass: 'bg-amber-100 text-amber-800',
         title: '排程：檢查並排序分店與信箱設定',
         summary: '自動依品牌順序與北到南重新排序設定表並統一格式。',
-        links: ['確保下游五大系統讀取一致的清單。'],
+        links: ['確保下游各系統讀取一致的清單。'],
         job: '每日台灣時間上午 9:00 左右自動執行。',
         urls: [{ label: '開啟分店與信箱設定表', href: 'https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit' }]
       },
@@ -1263,7 +1299,7 @@
         title: '漢來美食｜服務體驗與營運協同團隊 系統入口',
         summary: '整合六大業務系統、近 7 天團隊行事曆、高雄即時天氣／空氣品質、年度進度條及團隊小工具之單一入口首頁。採用 GitHub Pages 託管靜態前端，並透過 GAS JSON API 即時讀取日曆與驗證密碼。',
         links: [
-          '右側區塊依序為「服務稽核」（7 系統，含硬體改善追蹤報告與服務稽核進度追蹤平台）→「教育訓練」（1 系統）→「團隊小工具」，採一致卡片樣式。',
+          '右側區塊依序為「服務稽核」（8 系統，含硬體改善追蹤報告、服務稽核進度追蹤平台與服務稽核缺失改善追蹤平台）→「教育訓練」（1 系統）→「團隊小工具」，採一致卡片樣式。',
           '左欄（手機版置於最上方）顯示翻日曆日期（月日放大、年份在後）、高雄即時天氣與降雨機率、AQI／PM2.5 及年度進度條。',
           '透過 GAS 後端 API 讀取「服務稽核_分店與信箱設定表 > 總部稽核人員」密碼解鎖本互動架構圖，並即時同步團隊近 7 天行事曆；右上角提供「系統後台」快捷按鈕直連設定後台。',
           '串接免金鑰 Open-Meteo API 取得高雄即時氣象、高低溫、降雨機率與空氣品質指標。'
@@ -1456,6 +1492,38 @@
         job: '每日台灣時間上午 10:30 左右自動執行。',
         urls: [
           { label: '開啟服務稽核進度追蹤平台', href: 'https://script.google.com/macros/s/AKfycbxmNEVNW9vAS0htLwdhUIwe6WsiILeEaratFLThS6qkrGx9vcAAR_m1CSRFfJ4fGNlZ/exec' }
+        ]
+      },
+      sys_action_plan: {
+        badge: '系統 ⑧ · GAS Web App',
+        badgeClass: 'bg-lime-100 text-lime-900',
+        title: '服務稽核缺失改善追蹤平台',
+        summary: '採「主表（報告層）＋明細表（缺失層）」雙表關聯與文字快照設計，支援分店手機端（iPhone）現場拍攝／上傳改善後照片、填寫改善對策與預計完成日，完成後自動產出《改善行動計畫》PDF 報告。',
+        links: [
+          '上游派發：由「② 餐廳服務稽核線上檢視表」送出後建立 Report_ID、專屬 Token（如 HL-xxxxxx）、稽核期限與各題扣分快照及改善前照片縮圖連結。',
+          '讀寫資料庫：「服務稽核_改善行動計畫追蹤資料庫」（行動計畫主表、改善追蹤明細）。',
+          '成果輸出：完成後自動產出 YYYYMMDD_分店自評/總部稽核_品牌_分店_改善行動計畫.pdf 並歸檔於 Google Drive。'
+        ],
+        job: '分店透過 Token／連結即時填報並上傳壓縮照片；支援草稿暫存與逾期自動標記。',
+        urls: [
+          { label: '開啟服務稽核缺失改善追蹤平台', href: 'https://script.google.com/macros/s/AKfycbxvgKEn3xPvdXJYwq1HmvAgmFppPQrw3m37lsTjnkjEdTtBrhsQXB05Y3RoPgMN2zqy/exec' },
+          { label: '開啟 GAS 專案編輯頁', href: 'https://script.google.com/d/1hJzEpiJAjB88nb-oJYSo_JV5UJEvnFqUBwWfq_YmeUYSlCPvJLwALz5p/edit' },
+          { label: '開啟改善行動計畫追蹤資料庫', href: 'https://docs.google.com/spreadsheets/d/1JB4dCXg6IjDUkSK-_TCap43VYAzrKCau7dSGPb2EyIg/edit' }
+        ]
+      },
+      form_action_plan: {
+        badge: '表單 · 行動計畫雙表關聯資料庫',
+        badgeClass: 'bg-slate-200 text-slate-800',
+        title: '服務稽核_改善行動計畫追蹤資料庫',
+        summary: '存放於「漢來美食｜服務稽核缺失改善儀表板」資料夾內，採用 Report_ID 串聯主表與明細表，保留稽核當下題目全文快照，確保未來題目改版不影響歷史改善紀錄。',
+        links: [
+          '「行動計畫主表」：Report_ID、Token、期別、稽核類型／日期、品牌、分店、期限、分數、狀態、填寫人、送出時間、行動計畫 PDF 連結、照片資料夾與原始報告連結。',
+          '「改善追蹤明細」：Issue_ID、Report_ID、分類、區域、題目快照、稽核觀察說明、Before_Photos_JSON、Plan_Text、是否報修與備註、負責人、預計完成日與 After_Photos_JSON。'
+        ],
+        job: '隨「② 線上檢視表」派發與「⑧ 缺失改善追蹤平台」填報即時讀寫更新。',
+        urls: [
+          { label: '開啟改善行動計畫追蹤資料庫', href: 'https://docs.google.com/spreadsheets/d/1JB4dCXg6IjDUkSK-_TCap43VYAzrKCau7dSGPb2EyIg/edit' },
+          { label: '開啟行動計畫資料夾', href: 'https://drive.google.com/drive/folders/11MPTLY7W5n4Paq-Tt2OHHJc9aM7SRj34' }
         ]
       }
     };
