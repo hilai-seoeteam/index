@@ -387,8 +387,8 @@
       display: block;
     }
     @media (max-width: 639px) {
-      .holiday-corner { top: 8px; opacity: 0.88; }
-      .holiday-corner svg { width: 54px; max-height: 64px; }
+      .holiday-corner { top: 6px; opacity: 0.78; }
+      .holiday-corner svg { width: 44px; max-height: 52px; }
       .holiday-corner-left { left: 8px; transform-origin: top left; }
       .holiday-corner-right { right: 8px; transform-origin: top right; }
       .holiday-corner-bl { bottom: 6px; left: 10px; opacity: 0.80; }
@@ -607,7 +607,7 @@
     <!-- ==================== VIEW 1: PORTAL HOME ==================== -->
     <section id="view-home" class="space-y-6">
       <!-- Hero Banner (Soft Editorial / 文青風格) -->
-      <div class="hero-editorial relative overflow-hidden rounded-3xl p-7 sm:p-10 shadow-sm text-center">
+      <div class="hero-editorial relative overflow-hidden rounded-3xl pt-12 pb-7 px-5 sm:p-10 shadow-sm text-center">
         <div class="hero-orb-a pointer-events-none absolute -top-16 -left-12 w-52 h-52 rounded-full blur-2xl"></div>
         <div class="hero-orb-b pointer-events-none absolute -bottom-16 -right-12 w-56 h-56 rounded-full blur-2xl"></div>
         <div id="holiday-layer" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-[5] select-none"></div>
@@ -670,8 +670,8 @@
                   </svg>
                 </div>
                 <span id="today-date-full" class="calendar-flip-date inline-flex items-baseline gap-1.5 font-editorial text-[#33302C] tracking-tight leading-none whitespace-nowrap">
-                  <span id="today-month-day" class="text-[22px] sm:text-[24px] font-bold">-- 月 -- 日</span>
-                  <span id="today-year" class="text-[14px] sm:text-[15px] font-semibold text-[#7A7368]">---- 年</span>
+                  <span id="today-month-day" class="text-[19px] sm:text-[24px] font-bold">-- 月 -- 日</span>
+                  <span id="today-year" class="text-[12px] sm:text-[15px] font-semibold text-[#7A7368]">---- 年</span>
                 </span>
               </div>
               <span id="today-weekday-pill" class="calendar-flip-pill inline-block shrink-0 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#EDF2EC] text-[#4A614D] border border-[#D7E2D6]">星期--</span>
@@ -1501,7 +1501,7 @@
       <form id="pwd-form" class="mt-4 space-y-3">
         <div>
           <input id="pwd-input" type="password" inputmode="numeric" autocomplete="off"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900">
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900">
           <div id="pwd-error" class="text-xs text-rose-600 mt-1.5 hidden"></div>
         </div>
         <div class="flex items-center justify-end gap-2 pt-1">
