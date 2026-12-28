@@ -594,6 +594,13 @@
       <div id="google-signin-btn" class="mt-6 flex justify-center min-h-[44px]"></div>
       <p id="google-auth-status" class="text-xs text-[#6B655D] mt-4 min-h-[18px]"></p>
       <p id="google-auth-error" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 mt-2 leading-relaxed"></p>
+      <button type="button" id="btn-google-retry" class="hidden mt-3 items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-[#5E6E60] hover:bg-[#4D5C4F] text-[#FCFBF8] shadow-sm transition-colors cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <polyline points="21 3 21 9 15 9"/>
+        </svg>
+        重新連線／再試一次
+      </button>
     </div>
   </div>
   <!-- Top Navigation Bar (Pinned outside scroll container for iOS GAS compatibility) -->
@@ -2329,12 +2336,54 @@
       switchView('home');
     }
 
+    const AUTH_FETCH_TIMEOUT_MS = 15000;
+    let __lastGoogleCredential = '';
+
+    async function fetchJsonWithTimeout_(url, options, timeoutMs) {
+      const limit = Number(timeoutMs) || AUTH_FETCH_TIMEOUT_MS;
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), limit) : null;
+      try {
+        const opts = Object.assign({ cache: 'no-store' }, options || {});
+        if (controller) opts.signal = controller.signal;
+        const res = await fetch(url, opts);
+        if (!res.ok) {
+          throw new Error('HTTP_' + res.status);
+        }
+        return await res.json();
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    function setAuthGateError_(message, showRetry) {
+      const errEl = document.getElementById('google-auth-error');
+      const retryBtn = document.getElementById('btn-google-retry');
+      if (errEl) {
+        if (message) {
+          errEl.textContent = message;
+          errEl.classList.remove('hidden');
+        } else {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+      }
+      if (retryBtn) {
+        if (showRetry) {
+          retryBtn.classList.remove('hidden');
+          retryBtn.classList.add('inline-flex');
+        } else {
+          retryBtn.classList.add('hidden');
+          retryBtn.classList.remove('inline-flex');
+        }
+      }
+    }
+
     async function hydrateSavedSession_(saved) {
       const gateEl = document.getElementById('google-auth-gate');
       const statusEl = document.getElementById('google-auth-status');
-      const errEl = document.getElementById('google-auth-error');
       if (gateEl) gateEl.classList.remove('hidden');
-      if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+      setAuthGateError_('', false);
       if (statusEl) statusEl.textContent = '正在驗證授權狀態並載入系統清單...';
 
       try {
@@ -2347,13 +2396,17 @@
               .then(r => r.json())
               .catch(err => ({ _fetchError: err }))
           : null;
-        const res = await fetch(url, { cache: 'no-store' });
-        const data = await res.json();
+        const data = await fetchJsonWithTimeout_(url, { cache: 'no-store' }, AUTH_FETCH_TIMEOUT_MS);
         if (!data || !data.ok || !data.portalConfig) {
           localStorage.removeItem(GOOGLE_AUTH_STORAGE_KEY);
+          __lastGoogleCredential = '';
           applyUserChip_(null);
           clearAuthorizedContent_();
           if (statusEl) statusEl.textContent = '';
+          setAuthGateError_(
+            (data && data.message) || '登入授權已過期或此帳號不在團隊名單內，請使用已授權的 Google 帳號重新登入。',
+            false
+          );
           renderGoogleSignInButton_(0);
           return;
         }
@@ -2362,11 +2415,12 @@
         loadTeamCalendar(saved, calPromise);
         if (gateEl) gateEl.classList.add('hidden');
         if (statusEl) statusEl.textContent = '';
-      } catch (_) {
+      } catch (err) {
         if (statusEl) statusEl.textContent = '';
-        if (errEl) {
-          errEl.textContent = '無法連線至系統伺服器，請重新整理或再次登入';
-          errEl.classList.remove('hidden');
+        if (err && err.name === 'AbortError') {
+          setAuthGateError_('驗證伺服器回應逾時（後端可能正在冷啟動），請點擊下方「重新連線／再試一次」。', true);
+        } else {
+          setAuthGateError_('無法連線至驗證伺服器，請確認網路狀態後點擊「重新連線／再試一次」。', true);
         }
         renderGoogleSignInButton_(0);
       }
@@ -2388,27 +2442,29 @@
 
     async function handleGoogleCredentialResponse(response) {
       const statusEl = document.getElementById('google-auth-status');
-      const errEl = document.getElementById('google-auth-error');
       const gateEl = document.getElementById('google-auth-gate');
-      if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+      const credential = (response && response.credential) || '';
+      __lastGoogleCredential = credential;
+      setAuthGateError_('', false);
       if (statusEl) statusEl.textContent = '正在驗證授權名單並記錄登入資訊...';
 
       try {
         const meta = await fetchVisitorMeta();
         const url = GAS_API_URL
           + '?action=google_login'
-          + '&credential=' + encodeURIComponent(response.credential || '')
+          + '&credential=' + encodeURIComponent(credential)
           + buildMetaQuery_(meta);
-        const res = await fetch(url, { cache: 'no-store' });
-        const data = await res.json();
+        const data = await fetchJsonWithTimeout_(url, { cache: 'no-store' }, AUTH_FETCH_TIMEOUT_MS);
         if (!data || !data.ok) {
+          __lastGoogleCredential = '';
           if (statusEl) statusEl.textContent = '';
-          if (errEl) {
-            errEl.textContent = (data && data.message) || '登入失敗，請確認帳號是否在授權名單內';
-            errEl.classList.remove('hidden');
-          }
+          setAuthGateError_(
+            (data && data.message) || '此帳號不在團隊授權名單內，請切換已授權的漢來 SEOE 團隊 Google 帳號後再試。',
+            false
+          );
           return;
         }
+        __lastGoogleCredential = '';
         const session = {
           email: data.email,
           name: data.name,
@@ -2425,11 +2481,12 @@
         loadTeamCalendar(session);
         if (gateEl) gateEl.classList.add('hidden');
         if (statusEl) statusEl.textContent = '';
-      } catch (_) {
+      } catch (err) {
         if (statusEl) statusEl.textContent = '';
-        if (errEl) {
-          errEl.textContent = '無法連線至驗證伺服器，請確認網路或稍後再試';
-          errEl.classList.remove('hidden');
+        if (err && err.name === 'AbortError') {
+          setAuthGateError_('驗證伺服器回應逾時（後端可能正在冷啟動），請點擊下方「重新連線／再試一次」。', true);
+        } else {
+          setAuthGateError_('無法連線至驗證伺服器，請確認網路狀態後點擊「重新連線／再試一次」。', true);
         }
       }
     }
@@ -2437,13 +2494,9 @@
     let __gisInitialized = false;
     function renderGoogleSignInButton_(attempt) {
       const retries = Number(attempt) || 0;
-      const errEl = document.getElementById('google-auth-error');
       if (!window.google || !google.accounts || !google.accounts.id) {
         if (retries >= 40) {
-          if (errEl) {
-            errEl.textContent = '無法載入 Google 登入元件，請確認網路連線或關閉廣告攔截器後重新整理。';
-            errEl.classList.remove('hidden');
-          }
+          setAuthGateError_('無法載入 Google 登入元件，請確認網路連線或關閉廣告攔截器後點擊「重新連線／再試一次」。', true);
           return;
         }
         setTimeout(() => renderGoogleSignInButton_(retries + 1), 150);
@@ -2471,10 +2524,35 @@
     }
 
     function initGoogleAuthGate() {
+      const retryBtn = document.getElementById('btn-google-retry');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          setAuthGateError_('', false);
+          const saved = getSavedGoogleSession_();
+          if (saved) {
+            hydrateSavedSession_(saved);
+            return;
+          }
+          if (__lastGoogleCredential) {
+            handleGoogleCredentialResponse({ credential: __lastGoogleCredential });
+            return;
+          }
+          if (!window.google || !google.accounts || !google.accounts.id) {
+            window.location.reload();
+            return;
+          }
+          const statusEl = document.getElementById('google-auth-status');
+          if (statusEl) statusEl.textContent = '';
+          renderGoogleSignInButton_(0);
+        });
+      }
+
       const logoutBtn = document.getElementById('btn-google-logout');
       if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
           localStorage.removeItem(GOOGLE_AUTH_STORAGE_KEY);
+          __lastGoogleCredential = '';
+          setAuthGateError_('', false);
           applyUserChip_(null);
           clearAuthorizedContent_();
           if (window.google && google.accounts && google.accounts.id) {
