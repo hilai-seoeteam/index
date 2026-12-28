@@ -274,18 +274,18 @@
       touch-action: pan-y;
     }
     @media (hover: none) and (pointer: coarse) {
-      #portal-grid {
+      #portal-forms-grid, #portal-analytics-grid {
         grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
         gap: 1rem !important;
       }
-      #portal-grid > div {
+      #portal-forms-grid > div, #portal-analytics-grid > div {
         padding: 1.35rem !important;
       }
-      #portal-grid h3 {
+      #portal-forms-grid h3, #portal-analytics-grid h3 {
         font-size: 1.15rem !important;
         line-height: 1.5 !important;
       }
-      #portal-grid a {
+      #portal-forms-grid a, #portal-analytics-grid a {
         padding-top: 0.85rem !important;
         padding-bottom: 0.85rem !important;
         font-size: 0.95rem !important;
@@ -653,13 +653,24 @@
 
         <!-- 5 System Entry Cards (Mobile: Top / Desktop: Right 2-per-row) -->
         <div class="order-2 lg:order-none lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:row-span-2 flex flex-col gap-5">
-          <!-- Service Audit Section -->
+          <!-- Service Audit Online Forms Section -->
           <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
             <div class="flex items-center justify-between mb-4">
-              <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">服務稽核</h2>
+              <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">服務稽核線上表單</h2>
             </div>
 
-            <div id="portal-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div id="portal-forms-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- Populated dynamically from PORTAL_SYSTEMS -->
+            </div>
+          </div>
+
+          <!-- Service Audit Data Analytics Section -->
+          <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">服務稽核資料分析</h2>
+            </div>
+
+            <div id="portal-analytics-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <!-- Populated dynamically from PORTAL_SYSTEMS -->
             </div>
           </div>
@@ -1872,7 +1883,7 @@
         links: [
           'Google OAuth 2.0 登入閘道（GIS SDK + 後端 tokeninfo 簽章驗證）：比對「總部稽核人員」Email 白名單，效期採每月 1 日（台灣時間 00:00）自動到期重登。',
           '靜默串接 ipwho.is（4 秒逾時保護），於登入及後台驗證時同步將 IP、國家、區域／城市、ISP 與裝置寫入「訪問紀錄」分頁（自動保留近 30 天）。',
-          '右側區塊為「服務稽核」（8 系統）→「教育訓練」（1 系統）；左側為翻日曆日期＋天氣／空品（Open-Meteo API）、年度進度條、團隊行事曆與「團隊小工具」（排程系統／臺北捷運）。',
+          '右側區塊為「服務稽核線上表單」（3 系統）→「服務稽核資料分析」（5 系統）→「教育訓練」（1 系統）；左側為翻日曆日期＋天氣／空品（Open-Meteo API）、年度進度條、團隊行事曆與「團隊小工具」（排程系統／臺北捷運）。',
           '互動架構圖採「SEOE Team 身份驗證」密碼解鎖；右上角提供「系統後台」快捷按鈕直連設定後台，並保留四季莫蘭迪配色與 8 大節慶氛圍自動切換。'
         ],
         job: 'GitHub Pages 靜態頁免重部 GAS，更新 index.html 推上儲存庫約 1 分鐘自動生效。',
@@ -2157,7 +2168,13 @@
     }
 
     function renderPortalCards() {
-      renderCardsToGrid(PORTAL_SYSTEMS, 'portal-grid');
+      const formOrder = ['phone', 'inspect', 'action-plan'];
+      const formSystems = formOrder
+        .map(id => PORTAL_SYSTEMS.find(item => item.id === id))
+        .filter(Boolean);
+      const analyticsSystems = PORTAL_SYSTEMS.filter(item => !formOrder.includes(item.id));
+      renderCardsToGrid(formSystems, 'portal-forms-grid');
+      renderCardsToGrid(analyticsSystems, 'portal-analytics-grid');
       renderCardsToGrid(TRAINING_SYSTEMS, 'training-grid');
     }
 
