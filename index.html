@@ -274,18 +274,18 @@
       touch-action: pan-y;
     }
     @media (hover: none) and (pointer: coarse) {
-      #portal-forms-grid, #portal-analytics-grid {
+      #portal-forms-grid, #portal-analytics-grid, #training-grid {
         grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
         gap: 1rem !important;
       }
-      #portal-forms-grid > div, #portal-analytics-grid > div {
+      #portal-forms-grid > div, #portal-analytics-grid > div, #training-grid > div {
         padding: 1.35rem !important;
       }
-      #portal-forms-grid h3, #portal-analytics-grid h3 {
+      #portal-forms-grid h3, #portal-analytics-grid h3, #training-grid h3 {
         font-size: 1.15rem !important;
         line-height: 1.5 !important;
       }
-      #portal-forms-grid a, #portal-analytics-grid a {
+      #portal-forms-grid a, #portal-analytics-grid a, #training-grid a {
         padding-top: 0.85rem !important;
         padding-bottom: 0.85rem !important;
         font-size: 0.95rem !important;
@@ -598,7 +598,7 @@
   </div>
   <!-- Top Navigation Bar (Pinned outside scroll container for iOS GAS compatibility) -->
   <nav class="shrink-0 bg-[#F7F5F0]/85 backdrop-blur-md border-b border-[#E5DFD3] z-30">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-end gap-2 sm:gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-start sm:justify-end gap-2 sm:gap-3">
 
       <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto max-w-full py-1" style="-webkit-overflow-scrolling: touch;">
         <div id="nav-user-chip" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFECE4] border border-[#DDD7CB] text-[11.5px] sm:text-xs text-[#4E4A43] whitespace-nowrap shrink-0">
@@ -1359,7 +1359,7 @@
   </main>
 
   <!-- Password Modal -->
-  <div id="pwd-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+  <div id="pwd-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-6 shadow-xl">
       <div class="flex items-center justify-between mb-3">
         <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">後台權限驗證</span>
@@ -1981,7 +1981,7 @@
       }
     }
 
-    async function loadTeamCalendar(session) {
+    async function loadTeamCalendar(session, prefetchedPromise) {
       const s = session || getSavedGoogleSession_();
       if (!s || !s.sessionToken) {
         renderCalendarEvents([], '登入後將自動同步團隊行事曆');
@@ -1989,13 +1989,19 @@
       }
       if (hasGasApiConfigured()) {
         try {
-          const url = GAS_API_URL
-            + '?action=calendar&days=7'
-            + '&email=' + encodeURIComponent(s.email || '')
-            + '&month=' + encodeURIComponent(s.month || '')
-            + '&token=' + encodeURIComponent(s.sessionToken || '');
-          const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
-          const res = await resp.json();
+          let res;
+          if (prefetchedPromise) {
+            res = await prefetchedPromise;
+            if (res && res._fetchError) throw res._fetchError;
+          } else {
+            const url = GAS_API_URL
+              + '?action=calendar&days=7'
+              + '&email=' + encodeURIComponent(s.email || '')
+              + '&month=' + encodeURIComponent(s.month || '')
+              + '&token=' + encodeURIComponent(s.sessionToken || '');
+            const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
+            res = await resp.json();
+          }
           if (res && res.ok) {
             renderCalendarEvents(res.events, '');
           } else {
@@ -2033,7 +2039,7 @@
         iconBox.innerHTML = tool.iconSvg.replace('w-5 h-5', 'w-4 h-4');
 
         const title = document.createElement('span');
-        title.className = 'text-[13px] font-medium text-[#33302C] leading-snug truncate';
+        title.className = 'text-[13px] font-medium text-[#33302C] leading-snug break-words';
         title.textContent = tool.title;
 
         left.append(iconBox, title);
@@ -2332,11 +2338,15 @@
       if (statusEl) statusEl.textContent = '正在驗證授權狀態並載入系統清單...';
 
       try {
-        const url = GAS_API_URL
-          + '?action=portal_config'
-          + '&email=' + encodeURIComponent(saved.email || '')
+        const authQuery = '&email=' + encodeURIComponent(saved.email || '')
           + '&month=' + encodeURIComponent(saved.month || '')
           + '&token=' + encodeURIComponent(saved.sessionToken || '');
+        const url = GAS_API_URL + '?action=portal_config' + authQuery;
+        const calPromise = hasGasApiConfigured()
+          ? fetch(GAS_API_URL + '?action=calendar&days=7' + authQuery, { method: 'GET', cache: 'no-store' })
+              .then(r => r.json())
+              .catch(err => ({ _fetchError: err }))
+          : null;
         const res = await fetch(url, { cache: 'no-store' });
         const data = await res.json();
         if (!data || !data.ok || !data.portalConfig) {
@@ -2349,7 +2359,7 @@
         }
         applyUserChip_(saved);
         applyPortalConfig_(data.portalConfig);
-        loadTeamCalendar(saved);
+        loadTeamCalendar(saved, calPromise);
         if (gateEl) gateEl.classList.add('hidden');
         if (statusEl) statusEl.textContent = '';
       } catch (_) {
