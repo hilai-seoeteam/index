@@ -608,7 +608,7 @@
         <button type="button" id="btn-nav-home" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11.5px] sm:text-sm font-medium bg-[#5E6E60] hover:bg-[#4D5C4F] text-[#FCFBF8] transition-all whitespace-nowrap shrink-0">
           平台入口首頁
         </button>
-        <a href="https://script.google.com/macros/s/AKfycbw9NNwCwUrDq_lSsapE_-xfkD1llo1ps7EDfyfusBYLiN4VZW5LoSIvpA8P5QFVgF26Hw/exec" target="_blank" rel="noopener noreferrer" id="btn-nav-backend" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11.5px] sm:text-sm font-medium bg-[#EFECE4] text-[#4E4A43] border border-[#DDD7CB] hover:bg-[#E6E1D6] transition-all inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0">
+        <a href="#" target="_blank" rel="noopener noreferrer" id="btn-nav-backend" class="hidden px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11.5px] sm:text-sm font-medium bg-[#EFECE4] text-[#4E4A43] border border-[#DDD7CB] hover:bg-[#E6E1D6] transition-all items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0">
           <svg class="w-3.5 h-3.5 text-[#5E6E60] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -651,41 +651,45 @@
       <!-- Main Content Split: Desktop (Left: Calendar 4 cols, Right: Systems 8 cols 2-per-row) | Mobile (Top: Systems, Bottom: Calendar) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-5 lg:gap-x-6 lg:gap-y-4 items-start">
 
-        <!-- 5 System Entry Cards (Mobile: Top / Desktop: Right 2-per-row) -->
-        <div class="order-2 lg:order-none lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:row-span-2 flex flex-col gap-5">
-          <!-- Service Audit Online Forms Section -->
-          <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-              <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">服務稽核線上表單</h2>
+        <!-- System Entry Cards (Desktop: 2 Vertical Columns — Left: Forms + Training / Right: Analytics) -->
+        <div class="order-2 lg:order-none lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:row-span-2 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+          <!-- Left Column: Service Audit Online Forms + Education & Training -->
+          <div class="flex flex-col gap-5">
+            <!-- Service Audit Online Forms Section -->
+            <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">服務稽核線上表單</h2>
+              </div>
+
+              <div id="portal-forms-grid" class="grid grid-cols-1 gap-4">
+                <!-- Populated dynamically from PORTAL_SYSTEMS -->
+              </div>
             </div>
 
-            <div id="portal-forms-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <!-- Populated dynamically from PORTAL_SYSTEMS -->
-            </div>
-          </div>
+            <!-- Education & Training Section -->
+            <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">教育訓練</h2>
+              </div>
 
-          <!-- Service Audit Data Analytics Section -->
-          <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-              <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">服務稽核資料分析</h2>
-            </div>
-
-            <div id="portal-analytics-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <!-- Populated dynamically from PORTAL_SYSTEMS -->
-            </div>
-          </div>
-
-          <!-- Education & Training Section -->
-          <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-              <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">教育訓練</h2>
-            </div>
-
-            <div id="training-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <!-- Populated dynamically from TRAINING_SYSTEMS -->
+              <div id="training-grid" class="grid grid-cols-1 gap-4">
+                <!-- Populated dynamically from TRAINING_SYSTEMS -->
+              </div>
             </div>
           </div>
 
+          <!-- Right Column: Service Audit Data Analytics -->
+          <div class="flex flex-col gap-5">
+            <div class="bg-[#FCFBF8]/92 border border-[#E6E0D5] rounded-3xl p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base sm:text-lg font-semibold text-[#33302C] tracking-wide">服務稽核資料分析</h2>
+              </div>
+
+              <div id="portal-analytics-grid" class="grid grid-cols-1 gap-4">
+                <!-- Populated dynamically from PORTAL_SYSTEMS -->
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Left Sidebar Column on Desktop / Below on Mobile: Date+Weather + Year Progress + Calendar -->
@@ -784,9 +788,9 @@
                   近期 7 天行程
                 </span>
               </div>
-              <a href="https://calendar.google.com/calendar/u/0?cid=NTNjMzczZGIxYmI5OGFmYTQ0OWUyYzlhYjlhNzJmZTA5YTU4NjhlYjgyYjFjNDI2MTU5YmQ0N2E2OWQyYmY1OEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t"
+              <a id="btn-open-calendar" href="#"
                  target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#EFECE4] text-[#4E4A43] border border-[#DDD7CB] hover:bg-[#E6E1D6] transition-all shrink-0">
+                 class="hidden items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#EFECE4] text-[#4E4A43] border border-[#DDD7CB] hover:bg-[#E6E1D6] transition-all shrink-0">
                 Google 日曆 ↗
               </a>
             </div>
@@ -1042,7 +1046,7 @@
                 <rect class="node-border" x="24" y="126" width="210" height="74" rx="14" fill="none" stroke="#2563eb" stroke-width="1.8"/>
                 <text x="129" y="140" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">系統 ④ · GAS Web App</text>
                 <text x="129" y="164" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">服務稽核缺失改善儀表板</text>
-                <text x="129" y="184" text-anchor="middle" font-size="10.5" fill="#475569">2026+ 7 分頁追蹤 · 密碼 0525</text>
+                <text x="129" y="184" text-anchor="middle" font-size="10.5" fill="#475569">2026+ 7 分頁追蹤 · 密碼保護</text>
               </g>
 
               <g class="svg-node role-job" data-id="job_sort" tabindex="0">
@@ -1316,178 +1320,8 @@
           <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 self-start sm:self-auto shrink-0">4 大根資料夾 · 9 系統 ＋ 後台</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-4">
-          <!-- Folder 1: 缺失改善儀表板 / 成績統計 / 改善報告 -->
-          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3">
-            <div>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">成績統計 ＋ 缺失儀表板 ＋ 改善報告</span>
-              <h4 class="text-sm font-bold text-slate-900 mt-1.5">
-                <a href="https://drive.google.com/drive/folders/11MPTLY7W5n4Paq-Tt2OHHJc9aM7SRj34" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">
-                  📁 漢來美食｜服務稽核缺失改善儀表板 ↗
-                </a>
-              </h4>
-            </div>
-            <ul class="space-y-2 text-xs text-slate-700">
-              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
-                <div class="font-semibold text-slate-900">
-                  <a href="https://docs.google.com/spreadsheets/d/1CLakH8f6Kx92-BqmY333q1gb2MHWIeWdNK6veN6hx28/edit" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">資料夾 ＞ 2025年度追蹤總表 ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">凍結歷史資料（5品牌 19店 66份），僅供系統⑤成績統計平台查總成績</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
-                <div class="font-semibold text-slate-900">
-                  <a href="https://docs.google.com/spreadsheets/d/180jsbrxP3PoozF3P2oym8ZDXUEgO0fcPqPa1NzdO1Jw/edit" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">資料夾 ＞ 2026年度追蹤總表 ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">7 分頁統計表，供系統④⑤讀取</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
-                <div class="font-semibold text-slate-900">
-                  <a href="https://drive.google.com/drive/folders/1YaJjqMIapmV4WUbW6gSruQL5SWN3Hclb" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">資料夾 ＞ 2026 ＞ 雙月資料夾 ＞ PDF ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5"><strong class="text-amber-800">每小時整點</strong> 排程掃描此路徑新增/異動之稽核 PDF</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-lime-200">
-                <div class="font-semibold text-slate-900">
-                  <a href="https://docs.google.com/spreadsheets/d/1JB4dCXg6IjDUkSK-_TCap43VYAzrKCau7dSGPb2EyIg/edit" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 hover:underline">資料夾 ＞ 服務稽核_改善行動計畫追蹤資料庫 ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">系統⑧ 資料庫（3 分頁：行動計畫主表、改善追蹤明細、登入與操作紀錄）</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
-                <div class="font-semibold text-slate-900">
-                  <a href="https://drive.google.com/drive/folders/1IdCe8C20YWmYawc9kcOKJOfqb4Q69v4F" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">資料夾 ＞ 改善報告（分店自評 / 總部稽核）↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">系統⑧ 改善行動計畫 PDF 與改善前後照片歸檔區</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
-                <div class="font-semibold text-slate-800">GAS 程式專案</div>
-                <div class="flex flex-wrap gap-x-1.5 gap-y-1 mt-1">
-                  <a href="https://script.google.com/d/1ulQwqyIwdsaf1KCxraAiA4LjSWoV2Z1joEQQp6yMVRPNs3owpyMpiHeO/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">④ 缺失改善儀表板 ↗</a>
-                  <span class="text-slate-300">|</span>
-                  <a href="https://script.google.com/d/1s2guy6YqVZVk-8XaHxhGMOZv7rS_wNT7cNJiM7rWu8mPx8QicO3aGR5M/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">⑤ 成績統計平台 ↗</a>
-                  <span class="text-slate-300">|</span>
-                  <a href="https://script.google.com/d/1hJzEpiJAjB88nb-oJYSo_JV5UJEvnFqUBwWfq_YmeUYSlCPvJLwALz5p/edit" target="_blank" rel="noopener noreferrer" class="text-lime-800 font-medium hover:underline">⑧ 缺失改善報告平台 ↗</a>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Folder 2: 核心樞紐 + 電話/線上檢視 + 硬體 + 進度 + 後台 -->
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 flex flex-col gap-3">
-            <div>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">核心樞紐 ＋ 檢視 ＋ 硬體 ＋ 進度 ＋ 後台</span>
-              <h4 class="text-sm font-bold text-slate-900 mt-1.5">
-                <a href="https://drive.google.com/drive/folders/1uJNR4KjKCzL-S5glxGNgtLLIyuWcz4K9" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 hover:underline">
-                  📁 服務稽核線上檢視表 ↗
-                </a>
-              </h4>
-            </div>
-            <ul class="space-y-2 text-xs text-slate-700">
-              <li class="bg-white rounded-lg p-2.5 border border-emerald-200">
-                <div class="font-semibold text-emerald-900">
-                  <a href="https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 hover:underline">檢視表資料夾 ＞ 服務稽核_分店與信箱設定表 ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">全系統核心主檔（28 店 · 8 分頁含設定異動紀錄），<strong class="text-amber-800">每小時整點</strong> 自動排序</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-purple-200">
-                <div class="font-semibold text-purple-900">
-                  <a href="https://docs.google.com/spreadsheets/d/1-F6oJAKDIC5xGrEekqhq0-nnSZbMBLljFxRAKIQkW9s/edit" target="_blank" rel="noopener noreferrer" class="hover:text-purple-700 hover:underline">檢視表資料夾 ＞ 服務稽核_電話檢視 ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">系統① 獨立資料庫，<strong class="text-amber-800">每小時整點</strong> 同步當期與未來雙月營運中分店</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
-                <div class="font-semibold text-slate-900">
-                  <a href="https://drive.google.com/drive/folders/1nImHZXIFy2Pd8thCKueyzfR7HIgkdA1_" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">檢視表資料夾 ＞ 總部稽核 ↗</a>
-                  <span class="text-slate-300 mx-1">/</span>
-                  <a href="https://drive.google.com/drive/folders/1ZjV2S0skpewB1DuYlXIGZ8J7ubaM1glV" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">分店自評 ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">系統② PDF 歸檔區；供系統⑦ 每日 <strong class="text-amber-800">10:30 a.m.</strong> 掃描進度（支援手動立即同步）</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-rose-200">
-                <div class="font-semibold text-slate-900">
-                  <a href="https://drive.google.com/drive/folders/1rK7mpVeMf7bhYbmzYlTNcwm0LOhGLhtS" target="_blank" rel="noopener noreferrer" class="hover:text-rose-700 hover:underline">總部稽核 ＞ 2026_11-12月 ＞ 照片專用資料夾 ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">由系統② 存檔建立，供系統⑥ 硬體改善追蹤報告進行照片分類</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-amber-200/80">
-                <div class="font-semibold text-slate-900">
-                  <a href="https://docs.google.com/spreadsheets/d/1HYzItbXSNwKbEaoqAc3c18uVWUBBXvZEDUp1HH2roUU/edit" target="_blank" rel="noopener noreferrer" class="hover:text-amber-800 hover:underline">檢視表資料夾 ＞ 硬體狀況追蹤資料庫 ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">系統⑥ 資料庫（4 分頁：追蹤明細主檔、照片分類狀態、統計總表、常用影響說明範本）</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
-                <div class="font-semibold text-slate-800">GAS 程式專案</div>
-                <div class="flex flex-wrap gap-x-1.5 gap-y-1 mt-1">
-                  <a href="https://script.google.com/d/1A2sAOH9UMtdqrXO35qbYAnNqEQr7fT4cNDN2rNM1Xlb3xynOZqf8wQuH/edit" target="_blank" rel="noopener noreferrer" class="text-purple-700 font-medium hover:underline">① 電話檢視 ↗</a>
-                  <span class="text-slate-300">|</span>
-                  <a href="https://script.google.com/d/1Fwtz4yukDNKvSPatLzblxI1Lme4IetCdg5GPVv_OvEu1K2kTNuy2okno/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">② 線上檢視表 ↗</a>
-                  <span class="text-slate-300">|</span>
-                  <a href="https://script.google.com/d/1BBpQazS_3eYeJxhPr6Oux07nX75oEgfsX35xO5rnZd6Te7Wtsdp0493w/edit" target="_blank" rel="noopener noreferrer" class="text-amber-800 hover:underline">⑥ 硬體改善 ↗</a>
-                  <span class="text-slate-300">|</span>
-                  <a href="https://script.google.com/d/1LMuOb7_U-2jrgawl4lGmZCbm7Gv0KDRs6MFqwEIrlqffrDzq0hj_Tabo/edit" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:underline">⑦ 進度追蹤 ↗</a>
-                  <span class="text-slate-300">|</span>
-                  <a href="https://script.google.com/d/1MnPIvjECS7CfeCZk1SII1CPeAMRIFointdll_YJ346W95y5RtCuvO62_/edit" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-medium hover:underline">設定後台 ↗</a>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Folder 3: Google評論星等與負評分析看板 -->
-          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3">
-            <div>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-orange-100 text-orange-800">評論星等與負評分析</span>
-              <h4 class="text-sm font-bold text-slate-900 mt-1.5">
-                <a href="https://drive.google.com/drive/folders/1uje-47hNM9esd_8BM9z7McqA_LNHu4pQ" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">
-                  📁 漢來美食｜Google評論星等與負評分析看板 ↗
-                </a>
-              </h4>
-            </div>
-            <ul class="space-y-2 text-xs text-slate-700">
-              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
-                <div class="font-semibold text-slate-900">
-                  <a href="https://docs.google.com/spreadsheets/d/1XKMN8bAsXWF-t5grRRjBEoyAV83hoNY3fYoh1PYER6A/edit" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 hover:underline">評論資料夾 ＞ 2026_Google評論與週星等追蹤總表 ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">4 分頁（雙月統計、負評明細、週星等追蹤、分類對照）；每日 / 每週手動更新</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
-                <div class="font-semibold text-slate-800">GAS 程式專案</div>
-                <div class="mt-1">
-                  <a href="https://script.google.com/d/14mrPBIObhf5j9RuKGXmcSWCnHMi0Y0Bmytm1CHHFhQ50bDST7yaJczSv/edit" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">③ 評論星等與負評分析看板 ↗</a>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Folder 4: 訓練課程歸檔 -->
-          <div class="rounded-xl border border-teal-200/80 bg-teal-50/35 p-4 flex flex-col gap-3">
-            <div>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-100 text-teal-800">教育訓練 · 課程歸檔</span>
-              <h4 class="text-sm font-bold text-slate-900 mt-1.5">
-                <a href="https://drive.google.com/drive/folders/1jH1CMCOjRydZzcQ7AqEMcCnkzGA9zQqz" target="_blank" rel="noopener noreferrer" class="hover:text-teal-700 hover:underline">
-                  📁 訓練課程歸檔 ↗
-                </a>
-              </h4>
-            </div>
-            <ul class="space-y-2 text-xs text-slate-700">
-              <li class="bg-white rounded-lg p-2.5 border border-teal-200/80">
-                <div class="font-semibold text-slate-900">
-                  <a href="https://docs.google.com/spreadsheets/d/1og-0vg-egjk7sF01KB7ShppQjJZ1Xtr482E8mDhU-mI/edit" target="_blank" rel="noopener noreferrer" class="hover:text-teal-700 hover:underline">課程資料夾 ＞ 課程總覽紀錄 ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">2026 課程明細與品牌分店歸檔分頁，供平台即時查詢與講師統計</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
-                <div class="font-semibold text-slate-900">
-                  <a href="https://drive.google.com/drive/folders/1nCdzj7WERP-kV-_UAFisUxHJf99JyrSq" target="_blank" rel="noopener noreferrer" class="hover:text-teal-700 hover:underline">課程資料夾 ＞ 課程照片歸檔 ↗</a>
-                </div>
-                <div class="text-slate-500 mt-0.5">各場次課程照片歸檔區（搭配 CacheService 快取加速）</div>
-              </li>
-              <li class="bg-white rounded-lg p-2.5 border border-slate-200">
-                <div class="font-semibold text-slate-800">平台連結</div>
-                <div class="mt-1">
-                  <a href="https://script.google.com/macros/s/AKfycby21W0t7WPHe5pePSdpK4VOgBDaGGbGzjy07maO-apkI7Q6En1LcnlqwWw2G9jE0y5XYw/exec" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-medium hover:underline">訓練課程歸檔系統平台 ↗</a>
-                </div>
-              </li>
-            </ul>
-          </div>
+        <div id="admin-drive-overview" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-4">
+          <!-- 驗證通過後由後端動態載入 -->
         </div>
 
         <!-- Schedule Summary Strip -->
@@ -1604,528 +1438,10 @@
     /**
      * 服務稽核系統入口設定（依指定順序排列並綁定正式網址）
      */
-    const PORTAL_SYSTEMS = [
-      {
-        id: 'phone',
-        iconBg: 'bg-[#E9E4F0] text-[#5E5470] border border-[#DDD5E8]',
-        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
-        title: '餐廳服務稽核電話檢視',
-        url: 'https://hilai-seoeteam.github.io/phone-audit/',
-        btnText: 'Start'
-      },
-      {
-        id: 'inspect',
-        iconBg: 'bg-[#E2EBE0] text-[#4A614D] border border-[#D2DFCF]',
-        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>',
-        title: '餐廳服務稽核線上檢視表',
-        url: 'https://hilai-seoeteam.github.io/hilai-audit/',
-        btnText: 'Start'
-      },
-      {
-        id: 'reviews',
-        iconBg: 'bg-[#EFE6D4] text-[#7A6343] border border-[#E2D6BE]',
-        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-        title: 'Google評論星等與負評分析看板',
-        url: 'https://script.google.com/macros/s/AKfycbzRUzi3YZdAn5dxuJt5BEH5ZLFX7T3pLz-jqBju0WiyOrCllniGSKQckFN_nuYQsAmJ/exec',
-        btnText: 'Start'
-      },
-      {
-        id: 'dashboard',
-        iconBg: 'bg-[#EDE0DD] text-[#7D5650] border border-[#E1CFCC]',
-        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
-        title: '服務稽核缺失改善儀表板',
-        url: 'https://script.google.com/macros/s/AKfycby3-OzFnyLTtRKK02ArsA-1k2KriIu2uUZYvTr-jhvoMU81YyCanzRGN144yv__3zq_5Q/exec',
-        btnText: 'Start'
-      },
-      {
-        id: 'scores',
-        iconBg: 'bg-[#DFE8ED] text-[#4B6370] border border-[#CEDBE2]',
-        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>',
-        title: '服務稽核成績統計平台',
-        url: 'https://script.google.com/macros/s/AKfycbwX7JsSmaHgLN4b9NTzaQrOfp6ApKZp--v0fTvN7zR_bQ6L74Ym_wj4JxUY0WcWMsSq/exec',
-        btnText: 'Start'
-      },
-      {
-        id: 'hardware',
-        iconBg: 'bg-[#EFE4DB] text-[#7A5B47] border border-[#E2D2C5]',
-        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>',
-        title: '硬體改善追蹤報告',
-        url: 'https://script.google.com/macros/s/AKfycbxC42FIK4pmhC4Dg2LWyCuN1C9LlFGhEj6__4d_jJZJv4k3N9JU8HWsL7tkHO1c6j0nMA/exec',
-        btnText: 'Start'
-      },
-      {
-        id: 'progress',
-        iconBg: 'bg-[#E5E8EE] text-[#4E5A6E] border border-[#D4DAE4]',
-        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11"/><path d="M10 12h11"/><path d="M10 18h11"/><path d="m3 6 1.5 1.5L7 5"/><path d="m3 12 1.5 1.5L7 11"/><circle cx="5" cy="18" r="1.5"/></svg>',
-        title: '服務稽核進度追蹤平台',
-        url: 'https://script.google.com/macros/s/AKfycbxmNEVNW9vAS0htLwdhUIwe6WsiILeEaratFLThS6qkrGx9vcAAR_m1CSRFfJ4fGNlZ/exec',
-        btnText: 'Start'
-      },
-      {
-        id: 'action-plan',
-        iconBg: 'bg-[#E8ECE4] text-[#55644C] border border-[#D7DFCF]',
-        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>',
-        title: '服務稽核缺失改善報告平台',
-        url: 'https://script.google.com/macros/s/AKfycbxvgKEn3xPvdXJYwq1HmvAgmFppPQrw3m37lsTjnkjEdTtBrhsQXB05Y3RoPgMN2zqy/exec',
-        btnText: 'Start'
-      }
-    ];
-
-    const TRAINING_SYSTEMS = [
-      {
-        id: 'training-archive',
-        iconBg: 'bg-[#E6ECEA] text-[#4C6460] border border-[#D3DFDB]',
-        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>',
-        title: '訓練課程歸檔系統平台',
-        url: 'https://script.google.com/macros/s/AKfycby21W0t7WPHe5pePSdpK4VOgBDaGGbGzjy07maO-apkI7Q6En1LcnlqwWw2G9jE0y5XYw/exec',
-        btnText: 'Start'
-      }
-    ];
-
-    const PREVIEW_AUDITORS = {
-      '7703': 'Kathy',
-      '7704': 'Albert',
-      '7391': 'Lala'
-    };
-
-    const DATA = {
-      hub_config: {
-        badge: '核心樞紐 · Single Source of Truth',
-        badgeClass: 'bg-emerald-100 text-emerald-800',
-        title: '服務稽核_分店與信箱設定表',
-        summary: '整套架構的唯一設定主檔（含原有 7 分頁＋自動建立之「設定異動紀錄」與「訪問紀錄」共 9 分頁）。全部業務系統、管理後台與本團隊入口皆即時讀寫此表，統一控制品牌排序、色碼、分店營業狀態、稽核人員 Email 白名單與密碼、題庫及近 30 天登入稽核紀錄。',
-        links: [
-          '① 電話檢視系統：自動讀取營運中分店、品牌色碼、稽核人員與「服務檢視題庫」前 6 題（含 ※ 標記）。',
-          '② 線上檢視表：直接讀取人員、系統設定、服務/清潔題庫與重點觀察。',
-          '③ 評論星等看板：讀取品牌色碼、營運中分店清單與總部服務稽核人員密碼。',
-          '④ 缺失改善儀表板：動態更新品牌與分店選單（隱藏籌備中；當年度有紀錄之結束營業店保留標註）。',
-          '⑤ 成績統計平台：讀取品牌順序/色碼、分店北到南排序、狀態與開幕日（3 個月內標註 [新]）。',
-          '⑦ 服務稽核進度追蹤平台：讀取「品牌清單」與「分店與信箱設定」（北到南排序、營運狀態）即時比對繳交進度。',
-          '⑧ 服務稽核缺失改善報告平台：連動分店清單與原始稽核報告，提供分店填報改善對策與主管覆核結案。',
-          '管理後台（服務稽核設定後台）：直接讀寫全部 7 個設定分頁，並於儲存時自動寫入「設定異動紀錄」。',
-          '教育訓練（訓練課程歸檔系統平台）：進入「課程登錄」分頁時即時驗證「總部稽核人員」姓名與密碼。',
-          '團隊入口首頁與後台：透過 GAS JSON API 即時驗證「總部稽核人員」Google 帳號白名單與密碼、寫入近 30 天「訪問紀錄」（IP／國家／區域／裝置），並同步讀取團隊近 7 天行事曆。'
-        ],
-        job: '每小時整點左右由排程「檢查並排序分店與信箱設定」自動巡檢重排並統一格式。',
-        urls: [
-          { label: '開啟分店與信箱設定表', href: 'https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit' }
-        ]
-      },
-      sys_phone: {
-        badge: '系統 ① · GitHub Pages + GAS API',
-        badgeClass: 'bg-purple-100 text-purple-800',
-        title: '漢來美食｜餐廳服務稽核電話檢視',
-        summary: '獨立雙月建檔系統。登入時顯示「資料同步中，請稍後😉」，載入後右側先保持空白引導，點選左側分店才展開撥打紀錄與六題題目；「全部」清單自動將已完成分店排至最下方。',
-        links: [
-          '即時連動「分店與信箱設定表」：營運中分店、品牌色碼、稽核人員與「服務檢視題庫」前 6 題（免改程式）。',
-          '寫入獨立「服務稽核_電話檢視」雙月分頁（含 P/Q/R 欄撥打紀錄 1~3）；累計三通未接時，六題說明欄自動填入「電話撥打三通未接，不給分」。',
-          '資料同步供應給「② 餐廳服務稽核線上檢視表」於總部稽核時自動帶入。'
-        ],
-        job: '每小時整點左右自動同步當期與未來雙月營運中分店及總覽檢視重點；2028+ 按需建頁。',
-        urls: [
-          { label: '開啟電話檢視系統', href: 'https://hilai-seoeteam.github.io/phone-audit/' },
-          { label: '開啟服務稽核_電話檢視表', href: 'https://docs.google.com/spreadsheets/d/1-F6oJAKDIC5xGrEekqhq0-nnSZbMBLljFxRAKIQkW9s/edit' }
-        ]
-      },
-      sys_online: {
-        badge: '系統 ② · GitHub Pages + GAS API',
-        badgeClass: 'bg-blue-100 text-blue-800',
-        title: '漢來美食｜餐廳服務稽核線上檢視表',
-        summary: '前後端分離架構（20260901 版），專注現場服務、清潔、營運狀況與簽認 PDF；已完成與「服務稽核_電話檢視」雙月分頁（電話檢視_YYYY_MM-MM）即時連動。',
-        links: [
-          '直接讀取「分店與信箱設定表」內的人員、系統設定、服務/清潔題庫與重點觀察。',
-          '總部稽核選取分店時，自動帶入對應雙月分頁電話檢視結果，並於時間框下方展開有填寫的 P/Q/R 撥打紀錄卡片。',
-          '產出 PDF 報告於基本資料表最底端新增單列不換行「電話撥打紀錄」（字級隨筆數自動縮放），並自動移除括號內 (…) 撥打人員姓名。',
-          '現場稽核照片存放於「總部稽核 > 期別 > 照片專用資料夾」，同步供應「⑥ 硬體改善追蹤報告」進行缺失照片分類與歸檔。',
-          '產出之 PDF 報告依「分店自評」與「總部稽核」期別資料夾歸檔，同步供應「⑦ 服務稽核進度追蹤平台」每日 10:30 掃描。',
-          '送出報告時自動派發 Report_ID、Token、改善期限與扣分缺失快照至「服務稽核_改善行動計畫追蹤資料庫」，供「⑧ 服務稽核缺失改善報告平台」填報與追蹤。'
-        ],
-        job: '現場稽核／自評送出當下即時產出 PDF 並寄信，暫存於「總部稽核」與「分店自評」資料夾。',
-        urls: [
-          { label: '開啟線上檢視表', href: 'https://hilai-seoeteam.github.io/hilai-audit/' }
-        ]
-      },
-      sys_review: {
-        badge: '系統 ③ · GAS Web App',
-        badgeClass: 'bg-blue-100 text-blue-800',
-        title: '漢來美食｜Google評論星等與負評分析看板',
-        summary: '追蹤週星等走勢與負評分類明細。進入與重新同步時顯示「資料同步中，請稍候😉」並保留上方同步燈號，預設選取最新一期（2026年 11-12月），分店星等走勢折線圖依所選品牌色動態渲染。',
-        links: [
-          '連動「分店與信箱設定表」：讀取品牌色碼、分店營業狀態與總部稽核人員密碼。',
-          '新增與刪除確認視窗採「SEOE Team 身份驗證」（密碼驗證），即時讀寫「2026_漢來美食七品牌_Google評論與週星等追蹤總表」。'
-        ],
-        job: '目前為每日／每週手動透過看板表單或試算表更新。',
-        urls: [
-          { label: '開啟評論星等看板', href: 'https://script.google.com/macros/s/AKfycbzRUzi3YZdAn5dxuJt5BEH5ZLFX7T3pLz-jqBju0WiyOrCllniGSKQckFN_nuYQsAmJ/exec' },
-          { label: '2026 評論與週星等追蹤總表', href: 'https://docs.google.com/spreadsheets/d/1XKMN8bAsXWF-t5grRRjBEoyAV83hoNY3fYoh1PYER6A/edit' }
-        ]
-      },
-      sys_defect: {
-        badge: '系統 ④ · GAS Web App',
-        badgeClass: 'bg-blue-100 text-blue-800',
-        title: '漢來美食｜服務稽核缺失改善儀表板',
-        summary: '專注 2026 年起缺失統計、高頻缺失題項與各分店全勤未改善追蹤（排除 2025 年），2027 年起自動解鎖「6. 跨年度比較」分頁；點選「開啟試算表」需後端驗證管理密碼 0525。',
-        links: [
-          '連動「分店與信箱設定表」動態更新品牌／分店選單（籌備中隱藏，已結束營業若有當年度紀錄則標註保留）。',
-          '資料來源為 2026 年起各年度追蹤總表（共 7 個分頁），提供互動圖表與 CSV 匯出。'
-        ],
-        job: '每小時整點左右自動掃描 2026+ 年份資料夾內新增或異動的 PDF，自動更新或新建對應年度追蹤總表。',
-        urls: [
-          { label: '開啟缺失改善儀表板', href: 'https://script.google.com/macros/s/AKfycby3-OzFnyLTtRKK02ArsA-1k2KriIu2uUZYvTr-jhvoMU81YyCanzRGN144yv__3zq_5Q/exec' },
-          { label: '2026 年度稽核追蹤總表', href: 'https://docs.google.com/spreadsheets/d/180jsbrxP3PoozF3P2oym8ZDXUEgO0fcPqPa1NzdO1Jw/edit' }
-        ]
-      },
-      sys_score: {
-        badge: '系統 ⑤ · GAS Web App',
-        badgeClass: 'bg-blue-100 text-blue-800',
-        title: '漢來美食｜服務稽核成績統計平台',
-        summary: '儀錶板分為「當期狀況（最新雙月）」與「年度狀況」兩區（各含稽核品牌／分店數、累計場次、各品牌平均成績、達標率 ≥70／平均缺失）。2025 年鎖定總成績，2026 年起開放清潔 40%、服務 60%、合計缺失與跨年度 YoY 比較。',
-        links: [
-          '連動「分店與信箱設定表」：預設隱藏結束營業分店（點選切換鈕可納入歷史比較），「分店」標題置中且「漢來上海湯包」不換行。',
-          '自動掃描資料夾內含 4 位數年份之年度總表，統一讀取「5 七品牌歷次稽核明細」分頁。'
-        ],
-        job: '無需手動搬運資料；只要年度追蹤總表更新，網頁重新整理即自動同步。',
-        urls: [
-          { label: '開啟成績統計平台', href: 'https://script.google.com/macros/s/AKfycbwX7JsSmaHgLN4b9NTzaQrOfp6ApKZp--v0fTvN7zR_bQ6L74Ym_wj4JxUY0WcWMsSq/exec' }
-        ]
-      },
-      form_annual: {
-        badge: '表單 · 雲端資料夾與年度總表',
-        badgeClass: 'bg-slate-200 text-slate-800',
-        title: '年度資料清單 ＆ 年度資料夾',
-        summary: '存放 2025 年與 2026 年起的稽核 PDF 與年度統計試算表（含 7 個統計與未改善追蹤分頁）。',
-        links: [
-          '2025 年度總表僅供「成績統計平台」查詢總成績；2026 年起年度總表同時供應缺失改善儀表板與成績統計平台。'
-        ],
-        job: '每小時整點排程自動掃描 2026+ 年份資料夾內新增或更新的 PDF，若為新年度（如 2027）則自動新建總表。',
-        urls: [
-          { label: '開啟缺失改善資料夾', href: 'https://drive.google.com/drive/folders/11MPTLY7W5n4Paq-Tt2OHHJc9aM7SRj34' }
-        ]
-      },
-      form_review: {
-        badge: '表單 · 評論追蹤試算表',
-        badgeClass: 'bg-slate-200 text-slate-800',
-        title: '2026_漢來美食七品牌_Google評論與週星等追蹤總表',
-        summary: '集中紀錄各分店每週 Google 星等變化與負評分類明細。',
-        links: ['由「評論星等與負評分析看板」直接讀寫，並支援品牌色折線走勢與重複評論提醒。'],
-        job: '目前採每日／每週手動更新。',
-        urls: [
-          { label: '開啟評論與週星等追蹤總表', href: 'https://docs.google.com/spreadsheets/d/1XKMN8bAsXWF-t5grRRjBEoyAV83hoNY3fYoh1PYER6A/edit' }
-        ]
-      },
-      form_online_tabs: {
-        badge: '表單 · 線上檢視表專用分頁',
-        badgeClass: 'bg-slate-200 text-slate-800',
-        title: '設定表內的 5 個線上檢視表專屬分頁',
-        summary: '將人員權限、系統參數、服務/清潔題庫與重點觀察直接放在設定表內維護。',
-        links: ['服務檢視題庫前 6 題（接待服務 / 電話檢視）同步即時供給電話檢視系統使用。'],
-        job: '隨試算表維護即時生效。',
-        urls: [
-          { label: '開啟分店與信箱設定表', href: 'https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit' }
-        ]
-      },
-      form_phone: {
-        badge: '表單 · 電話檢視獨立試算表',
-        badgeClass: 'bg-purple-100 text-purple-800',
-        title: '服務稽核_電話檢視（單一檔案多雙月分頁）',
-        summary: '電話檢視系統專屬後台資料庫，含「電話檢視總覽」與各雙月明細分頁（P、Q、R 欄紀錄 1~3 通撥打紀錄）。',
-        links: [
-          '跨表動態公式自動彙整完成率與第 1～6 題不合格題次。',
-          '「② 餐廳服務稽核線上檢視表」已直接串接雙月分頁與 P/Q/R 撥打紀錄，於 PDF 報告呈現（自動隱藏撥打人員姓名）。'
-        ],
-        job: '由電話檢視系統即時寫入，並可透過每小時整點排程同步新分店與檢視重點。',
-        urls: [
-          { label: '開啟服務稽核_電話檢視', href: 'https://docs.google.com/spreadsheets/d/1-F6oJAKDIC5xGrEekqhq0-nnSZbMBLljFxRAKIQkW9s/edit' }
-        ]
-      },
-      job_pdf: {
-        badge: '工作 · 每小時整點自動排程',
-        badgeClass: 'bg-amber-100 text-amber-800',
-        title: '排程：更新各年度稽核追蹤試算表',
-        summary: '自動掃描 2026 年起（排除 2025 年）PDF 報告並更新或新建年度總表（7 個分頁）。',
-        links: ['同步供應缺失改善儀表板與成績統計平台最新數據。'],
-        job: '每小時整點左右自動執行（台灣時間）。',
-        urls: [{ label: '開啟缺失改善資料夾', href: 'https://drive.google.com/drive/folders/11MPTLY7W5n4Paq-Tt2OHHJc9aM7SRj34' }]
-      },
-      job_sort: {
-        badge: '工作 · 每小時整點自動排程',
-        badgeClass: 'bg-amber-100 text-amber-800',
-        title: '排程：檢查並排序分店與信箱設定',
-        summary: '自動依品牌順序與北到南重新排序設定表並統一格式。',
-        links: ['確保下游各系統讀取一致的清單。'],
-        job: '每小時整點左右自動執行（台灣時間）。',
-        urls: [{ label: '開啟分店與信箱設定表', href: 'https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit' }]
-      },
-      job_manual: {
-        badge: '工作 · 每日 / 每週手動作業',
-        badgeClass: 'bg-orange-100 text-orange-800',
-        title: '手動更新：Google 評論與週星等追蹤',
-        summary: '由同仁定期於看板或試算表登錄 Google 評論與週星等。',
-        links: ['內建重複評論比對提醒與SEOE Team 身份驗證。'],
-        job: '維持定期手動登錄。',
-        urls: [{ label: '開啟評論與週星等追蹤總表', href: 'https://docs.google.com/spreadsheets/d/1XKMN8bAsXWF-t5grRRjBEoyAV83hoNY3fYoh1PYER6A/edit' }]
-      },
-      job_phone_sync: {
-        badge: '工作 · 每小時整點自動排程',
-        badgeClass: 'bg-amber-100 text-amber-800',
-        title: '排程：電話檢視工具分店與題庫同步',
-        summary: '僅更新當期與未來雙月分頁之營運中分店清單與電話檢視題庫重點說明，凍結過去期別。',
-        links: ['避免過去歷史月份被新開幕或結束營業分店覆寫。'],
-        job: '每小時整點左右自動執行（台灣時間）。',
-        urls: [{ label: '開啟服務稽核_電話檢視', href: 'https://docs.google.com/spreadsheets/d/1-F6oJAKDIC5xGrEekqhq0-nnSZbMBLljFxRAKIQkW9s/edit' }]
-      }
-      ,
-      sys_portal: {
-        badge: '團隊入口 · GitHub Pages + GAS API',
-        badgeClass: 'bg-teal-100 text-teal-800',
-        title: '漢來美食｜服務體驗與營運協同團隊 系統入口',
-        summary: '整合 8 大服務稽核系統、教育訓練系統、2 項團隊小工具、近 7 天團隊行事曆、高雄即時天氣／空氣品質與年度進度條之單一入口首頁。採 GitHub Pages 託管靜態前端，搭配 Google OAuth 2.0 帳號閘道與 GAS JSON API。',
-        links: [
-          'Google OAuth 2.0 登入閘道（GIS SDK + 後端 tokeninfo 簽章驗證）：比對「總部稽核人員」Email 白名單，效期採每月 1 日（台灣時間 00:00）自動到期重登。',
-          '靜默串接 ipwho.is（4 秒逾時保護），於登入及後台驗證時同步將 IP、國家、區域／城市、ISP 與裝置寫入「訪問紀錄」分頁（自動保留近 30 天）。',
-          '右側區塊為「服務稽核線上表單」（3 系統）→「服務稽核資料分析」（5 系統）→「教育訓練」（1 系統）；左側為翻日曆日期＋天氣／空品（Open-Meteo API）、年度進度條、團隊行事曆與「團隊小工具」（排程系統／臺北捷運）。',
-          '互動架構圖採「SEOE Team 身份驗證」密碼解鎖；右上角提供「系統後台」快捷按鈕直連設定後台，並保留四季莫蘭迪配色與 8 大節慶氛圍自動切換。'
-        ],
-        job: 'GitHub Pages 靜態頁免重部 GAS，更新 index.html 推上儲存庫約 1 分鐘自動生效。',
-        urls: [
-          { label: '團隊入口後端 API (/exec)', href: 'https://script.google.com/macros/s/AKfycbw9de7iIkhlH8IDspx0_el1KHCTqJTbYj0-f6XhCGjmv1qNXb57CXs9Y12mHYEcWdHMGg/exec' }
-        ]
-      },
-      form_calendar: {
-        badge: '表單 · 團隊共用 Google 行事曆',
-        badgeClass: 'bg-teal-100 text-teal-800',
-        title: 'SEOE 團隊 Google 行事曆（近 7 天行程）',
-        summary: '由團隊入口 GAS 後端 API（CalendarApp）即時讀取團隊共用日曆未來 7 天行程，支援內部未公開日曆直接呈現在首頁清單。',
-        links: [
-          '依 Google 日曆標準色標辨識負責人：香蕉黃（5）→ Kathy、羅勒綠（10）→ Albert、薰衣草紫（1）→ Lala；粉紅／預設共用行程不標記人名。',
-          '行程標題含「服務稽核」關鍵字時，自動在前方加上莫蘭迪檢視表小圖示與暖沙色底高亮提醒。'
-        ],
-        job: '每次開啟入口首頁即時抓取最新行程。',
-        urls: [
-          { label: '開啟團隊 Google 日曆', href: 'https://calendar.google.com/calendar/u/0?cid=NTNjMzczZGIxYmI5OGFmYTQ0OWUyYzlhYjlhNzJmZTA5YTU4NjhlYjgyYjFjNDI2MTU5YmQ0N2E2OWQyYmY1OEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t' }
-        ]
-      },
-      sys_tools: {
-        badge: '團隊小工具（2 項）· GAS Web App',
-        badgeClass: 'bg-sky-100 text-sky-800',
-        title: '服務稽核排程系統 ＆ 臺北捷運查詢工具',
-        summary: '掛載於團隊入口首頁左側「團隊小工具」區塊，依序提供團隊內部「服務稽核排程系統」（第 1 列）與「臺北捷運各站票價與距離查詢」（第 2 列）。',
-        links: [
-          '① 服務稽核排程系統：協助團隊統籌規劃與檢視各品牌分店之服務稽核排程進度。',
-          '② 臺北捷運各站票價與距離查詢：內建 118 座車站與 13,924 組起訖站票價、距離及轉乘路線規劃，支援「最常使用五條路線」排行與一鍵帶入查詢。',
-          '未來可直接透過入口前端 TEAM_TOOLS 清單持續擴充工具項目。'
-        ],
-        job: '開啟即用（GAS Web App），不影響主系統資料。',
-        urls: [
-          { label: '① 開啟服務稽核排程系統', href: 'https://script.google.com/macros/s/AKfycbzjWzdRIymQirGJNcoBqvPG2YpM9vkgmSb-DCtIcBrhmtrkHehbJVsWWEyr_Sz0xp5pIQ/exec' },
-          { label: '② 開啟臺北捷運查詢工具', href: 'https://script.google.com/macros/s/AKfycbzy6sE4I22eUMO_dCKJd0wTaSrgr8o8ZHfy14wP4rHXZ0qY4-yqjcfllOmyU0kGgaRN/exec' }
-        ]
-      },
-      sys_training: {
-        badge: '教育訓練 · GAS Web App',
-        badgeClass: 'bg-emerald-100 text-emerald-800',
-        title: '訓練課程歸檔系統平台',
-        summary: '整合「歸檔查詢 → 講師成果 → 年度統計 → 課程登錄」四大分頁，串聯「課程總覽紀錄」、「課程照片歸檔」與「分店與信箱設定表」三方雲端資源。',
-        links: [
-          '紅線連動「服務稽核_分店與信箱設定表 ＞ 總部稽核人員」：進入「課程登錄」分頁直接驗證人員姓名與密碼（大標題：SEOE Team 身份驗證）。',
-          '連動「課程總覽紀錄」試算表：讀取「2026」年度明細清單與「品牌分店歸檔」選項，新增紀錄時同步寫回試算表並刷新品牌／講師清單。',
-          '連動「課程照片歸檔」資料夾：開啟網頁先透過 getInitialData() 秒速載入清單（頁首顯示連線燈號與同步視窗），點擊結案小卡時再由 getCoursePhotos() 動態抓取照片並搭配 CacheService 快取。'
-        ],
-        job: 'GAS Web App 即時連線作業（支援 iPhone 版面與「我的」身分授權）。',
-        urls: [
-          { label: '開啟訓練課程歸檔系統平台', href: 'https://script.google.com/macros/s/AKfycby21W0t7WPHe5pePSdpK4VOgBDaGGbGzjy07maO-apkI7Q6En1LcnlqwWw2G9jE0y5XYw/exec' },
-          { label: '開啟課程總覽紀錄（試算表）', href: 'https://docs.google.com/spreadsheets/d/1og-0vg-egjk7sF01KB7ShppQjJZ1Xtr482E8mDhU-mI/edit' },
-          { label: '開啟課程照片歸檔（雲端資料夾）', href: 'https://drive.google.com/drive/folders/1nCdzj7WERP-kV-_UAFisUxHJf99JyrSq' }
-        ]
-      },
-      form_training: {
-        badge: '表單與雲端資料夾 · 教育訓練資料庫',
-        badgeClass: 'bg-slate-200 text-slate-800',
-        title: '課程總覽紀錄 與 課程照片歸檔資料夾',
-        summary: '教育訓練系統的底層試算表與照片儲存架構：試算表負責清單與統計，雲端資料夾負責依場次儲存現場課程照片。',
-        links: [
-          '試算表「2026」分頁：記錄 No.、日期、時間、中/西餐、品牌、餐廳場地、課程名稱、授課講師、參與對象、人次、時數、分類、照片資料夾連結與結案備註。',
-          '試算表「品牌分店歸檔」分頁：供應「課程登錄」表單的品牌、分店與講師清單。',
-          '「訓練課程歸檔 ＞ 課程照片歸檔」資料夾：每場次獨立子資料夾，由 getCoursePhotos() 按需讀取並快取，避免初始化逾時。'
-        ],
-        job: '隨「訓練課程歸檔系統平台」查詢與登錄即時讀寫更新。',
-        urls: [
-          { label: '開啟課程總覽紀錄（試算表）', href: 'https://docs.google.com/spreadsheets/d/1og-0vg-egjk7sF01KB7ShppQjJZ1Xtr482E8mDhU-mI/edit' },
-          { label: '開啟訓練課程歸檔（主資料夾）', href: 'https://drive.google.com/drive/folders/1jH1CMCOjRydZzcQ7AqEMcCnkzGA9zQqz' },
-          { label: '開啟課程照片歸檔（照片資料夾）', href: 'https://drive.google.com/drive/folders/1nCdzj7WERP-kV-_UAFisUxHJf99JyrSq' }
-        ]
-      },
-      api_weather: {
-        badge: '外部資料來源 · 公開免金鑰 JSON API',
-        badgeClass: 'bg-sky-100 text-sky-800',
-        title: 'Open-Meteo 高雄即時天氣與空氣品質 API',
-        summary: '由入口首頁前端直接透過 CORS 非同步讀取 Open-Meteo 公開氣象與空品端點，定位於高雄市區（22.6273, 120.3014），無須申請金鑰亦不經過 GAS 後端。',
-        links: [
-          'Weather Forecast API：提供目前氣溫、天氣現象代碼（動態對應晴／多雲／雨等圖示）、當日最高低溫與降雨機率。',
-          'Air Quality API：提供美國標準即時空氣品質指標（US AQI）與細懸浮微粒（PM2.5 μg/m³）濃度與等級徽章。'
-        ],
-        job: '每次開啟入口首頁即時抓取最新資料。',
-        urls: [
-          { label: '檢視高雄氣象 API JSON', href: 'https://api.open-meteo.com/v1/forecast?latitude=22.6273&longitude=120.3014&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1' },
-          { label: '檢視高雄空品 API JSON', href: 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=22.6273&longitude=120.3014&current=us_aqi,pm2_5&timezone=Asia%2FTaipei' }
-        ]
-      },
-      sys_hardware: {
-        badge: '系統 ⑥ · GAS Web App',
-        badgeClass: 'bg-amber-100 text-amber-900',
-        title: '漢來美食｜服務稽核硬體改善追蹤報告',
-        summary: '專責追蹤各品牌分店「裝潢、設備、餐桌椅、器皿」四大硬體缺失項目與跨月未改善狀況，並提供現場稽核照片分類歸檔作業（將照片對應至 ISS-xxx 缺失編號或略過）。',
-        links: [
-          '讀寫「服務稽核_裝潢設備餐桌椅器皿狀況追蹤資料庫」四個分頁（追蹤明細主檔、照片分類狀態、七品牌統計總表、常用影響說明範本）。',
-          '跨系統連動讀取「總部稽核 ＞ 期別 ＞ 照片專用資料夾」（由 ② 餐廳服務稽核線上檢視表產出）內各分店稽核照片。',
-          '權限提醒：同事瀏覽照片分類頁時，需確認具備「照片專用資料夾」檢視權限或改由 Code.gs 後端轉 Base64 代理顯示，避免破圖。'
-        ],
-        job: 'GAS Web App 即時讀寫作業（分類結果寫回照片Drive_ID與照片分類狀態）。',
-        urls: [
-          { label: '開啟硬體改善追蹤報告', href: 'https://script.google.com/macros/s/AKfycbxC42FIK4pmhC4Dg2LWyCuN1C9LlFGhEj6__4d_jJZJv4k3N9JU8HWsL7tkHO1c6j0nMA/exec' },
-          { label: '開啟硬體狀況追蹤資料庫（試算表）', href: 'https://docs.google.com/spreadsheets/d/1HYzItbXSNwKbEaoqAc3c18uVWUBBXvZEDUp1HH2roUU/edit' },
-          { label: '開啟 GAS 專案編輯頁', href: 'https://script.google.com/d/1BBpQazS_3eYeJxhPr6Oux07nX75oEgfsX35xO5rnZd6Te7Wtsdp0493w/edit' }
-        ]
-      },
-      form_hardware: {
-        badge: '表單 · 硬體追蹤獨立試算表',
-        badgeClass: 'bg-slate-200 text-slate-800',
-        title: '服務稽核_裝潢設備餐桌椅器皿狀況追蹤資料庫',
-        summary: '存放於 Google Drive「服務稽核線上檢視表」資料夾內，作為「⑥ 硬體改善追蹤報告」專屬資料庫，涵蓋 4 個作業分頁。',
-        links: [
-          '「追蹤明細主檔」（A1:P91，含 90 筆紀錄）：缺失編號（ISS-xxx）、狀態、首次稽核月份、品牌、分店名稱、照片Drive_ID、分類、項目、影響層面、跨月未改善、追蹤備註、結案期別與最後更新者。',
-          '「照片分類狀態」（A1:H31）：追蹤各期各分店照片 classified／skipped 狀態、關聯缺失編號與更新紀錄。',
-          '「七品牌統計總表」（A1:I25）：各分店與品牌之裝潢／設備／餐桌椅／器皿件數統計（目前累計 83 件、跨月未完成 60 件）。',
-          '「常用影響說明範本」（A1:C7）：品牌形象、顧客感受、安全三類標準說明話術。'
-        ],
-        job: '隨「硬體改善追蹤報告」即時讀寫更新。',
-        urls: [
-          { label: '開啟硬體狀況追蹤資料庫', href: 'https://docs.google.com/spreadsheets/d/1HYzItbXSNwKbEaoqAc3c18uVWUBBXvZEDUp1HH2roUU/edit' },
-          { label: '開啟服務稽核線上檢視表資料夾', href: 'https://drive.google.com/drive/folders/1uJNR4KjKCzL-S5glxGNgtLLIyuWcz4K9' }
-        ]
-      },
-      form_audit_photos: {
-        badge: '表單 / 雲端資料夾 · 跨系統照片庫',
-        badgeClass: 'bg-rose-100 text-rose-800',
-        title: '總部稽核 ＞ 期別 ＞ 照片專用資料夾',
-        summary: '位於「2026_11-12月」等雙月期別資料夾內，集中存放各分店總部稽核現場拍攝之原始照片（依「YYYYMMDD品牌店名」建立子資料夾）。',
-        links: [
-          '上游來源：由「② 餐廳服務稽核線上檢視表」現場稽核存檔時自動歸檔建立。',
-          '下游連動：供應「⑥ 硬體改善追蹤報告」讀取各店現場照片進行分類對應（寫入 ISS-xxx 之照片Drive_ID）。'
-        ],
-        job: '建議確認團隊成員皆具此資料夾「檢視者」權限（或採用後端 Base64 讀圖），確保所有瀏覽器正常顯示縮圖。',
-        urls: [
-          { label: '開啟照片專用資料夾（2026_11-12月）', href: 'https://drive.google.com/drive/folders/1rK7mpVeMf7bhYbmzYlTNcwm0LOhGLhtS' },
-          { label: '開啟 2026_11-12月 期別資料夾', href: 'https://drive.google.com/drive/folders/1WXEjan1t5TkqIRHzxQ10xNQIJw81bfOd' }
-        ]
-      },
-      sys_progress: {
-        badge: '系統 ⑦ · GAS Web App',
-        badgeClass: 'bg-slate-200 text-slate-800',
-        title: '漢來美食｜服務稽核進度追蹤平台',
-        summary: '即時掌握各品牌分店當期「分店自評」與「總部稽核」PDF 報告繳交狀態、更新時間與重複上傳版本數（如 v2），支援右上角「立即同步掃描」手動刷新快取。',
-        links: [
-          '連動「服務稽核_分店與信箱設定表」：讀取「品牌清單」（七品牌順序／代表色）與「分店與信箱設定」（分店名單、北到南排序、營運狀態）。',
-          '跨系統掃描「服務稽核線上檢視表」資料夾內的「分店自評」與「總部稽核」期別 PDF 歸檔資料夾，自動比對 YYYYMMDD_分店自評/總部稽核_品牌_分店.pdf 檔名。'
-        ],
-        job: '每日台灣時間上午 10:30 自動排程掃描並更新快取；可隨時點擊「立即同步掃描」手動觸發。',
-        urls: [
-          { label: '開啟服務稽核進度追蹤平台', href: 'https://script.google.com/macros/s/AKfycbxmNEVNW9vAS0htLwdhUIwe6WsiILeEaratFLThS6qkrGx9vcAAR_m1CSRFfJ4fGNlZ/exec' },
-          { label: '開啟 GAS 專案編輯頁', href: 'https://script.google.com/d/1LMuOb7_U-2jrgawl4lGmZCbm7Gv0KDRs6MFqwEIrlqffrDzq0hj_Tabo/edit' },
-          { label: '開啟分店與信箱設定表', href: 'https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit' }
-        ]
-      },
-      sys_backend: {
-        badge: '管理後台 · GAS Web App',
-        badgeClass: 'bg-emerald-100 text-emerald-800',
-        title: '漢來美食｜服務稽核設定後台',
-        summary: '將「服務稽核_分店與信箱設定表」升級為互動式設定後台（入口位於首頁右上角「系統後台」），免手動修改試算表即可安全管理 7 個設定分頁，後台存檔、前台各系統立即生效。',
-        links: [
-          '整合 7 個設定分頁：服務檢視題庫（56 題）、清潔檢視題庫（98 題）、本期重點觀察（4 題）、分店與信箱設定（28 店／批次同步品牌主管信箱）、品牌清單（色碼挑選）、系統設定（測試寄信開關）與總部稽核人員（登入密碼門禁）。',
-          '內建連動防呆：服務／清潔各區滿分「總分 100 分防呆鎖」、自動重編題號、異動「電話檢視」前 6 題時二次確認警示、LockService 併發鎖保護。',
-          '自動稽核軌跡：首次載入自動建立「設定異動紀錄」分頁，紀錄每次修改時間、操作人員、變更分頁與摘要。'
-        ],
-        job: '採「SEOE Team 身份驗證」登入；所有變更即時寫回原試算表並維持既有表頭欄位索引相容。',
-        urls: [
-          { label: '開啟服務稽核設定後台', href: 'https://script.google.com/macros/s/AKfycbw9NNwCwUrDq_lSsapE_-xfkD1llo1ps7EDfyfusBYLiN4VZW5LoSIvpA8P5QFVgF26Hw/exec' },
-          { label: '開啟 GAS 專案編輯頁', href: 'https://script.google.com/d/1MnPIvjECS7CfeCZk1SII1CPeAMRIFointdll_YJ346W95y5RtCuvO62_/edit' },
-          { label: '開啟分店與信箱設定表', href: 'https://docs.google.com/spreadsheets/d/1Kg7HrSUVoXge-zchMtgElVtgqAidsXnq_48TwwzeO9s/edit' }
-        ]
-      },
-      form_pdf_archive: {
-        badge: '表單 / 雲端資料夾 · 雙軌 PDF 歸檔',
-        badgeClass: 'bg-rose-100 text-rose-800',
-        title: '分店自評 ＆ 總部稽核 PDF 歸檔資料夾',
-        summary: '位於「服務稽核線上檢視表」主資料夾下，分別存放「分店自評」與「總部稽核」各雙月期別（如 2026_11-12月）之正式檢視報告 PDF。',
-        links: [
-          '上游來源：由「② 餐廳服務稽核線上檢視表」送出後自動產出並歸檔（檔名規則：YYYYMMDD_分店自評/總部稽核_品牌_分店.pdf）。',
-          '下游連動：供應「⑦ 服務稽核進度追蹤平台」比對當期繳交進度與版本數，若有重複上傳自動採最新檔案。'
-        ],
-        job: '隨現場送出即時新增；由進度追蹤平台每日 10:30 自動掃描或手動同步。',
-        urls: [
-          { label: '開啟分店自評資料夾', href: 'https://drive.google.com/drive/folders/1ZjV2S0skpewB1DuYlXIGZ8J7ubaM1glV' },
-          { label: '開啟總部稽核資料夾', href: 'https://drive.google.com/drive/folders/1nImHZXIFy2Pd8thCKueyzfR7HIgkdA1_' },
-          { label: '開啟服務稽核線上檢視表資料夾', href: 'https://drive.google.com/drive/folders/1uJNR4KjKCzL-S5glxGNgtLLIyuWcz4K9' }
-        ]
-      },
-      job_progress_sync: {
-        badge: '工作 · 每日 10:30 a.m. 自動排程',
-        badgeClass: 'bg-amber-100 text-amber-800',
-        title: '排程：服務稽核進度掃描與快取更新',
-        summary: '每日自動讀取「服務稽核_分店與信箱設定表」與「分店自評／總部稽核」當期 PDF 資料夾，更新進度追蹤平台快取。',
-        links: ['若當日有補交或異動分店名單，也可於平台右上角點擊「立即同步掃描」強制刷新。'],
-        job: '每日台灣時間上午 10:30 左右自動執行。',
-        urls: [
-          { label: '開啟服務稽核進度追蹤平台', href: 'https://script.google.com/macros/s/AKfycbxmNEVNW9vAS0htLwdhUIwe6WsiILeEaratFLThS6qkrGx9vcAAR_m1CSRFfJ4fGNlZ/exec' }
-        ]
-      },
-      sys_action_plan: {
-        badge: '系統 ⑧ · GAS Web App',
-        badgeClass: 'bg-lime-100 text-lime-900',
-        title: '服務稽核缺失改善報告平台',
-        summary: '採「主表（報告層）＋明細表（缺失層）」雙表關聯與文字快照設計，支援分店手機端（iPhone）現場拍攝／上傳改善後照片、填寫改善對策與預計完成日，完成後自動產出《改善行動計畫》PDF 報告。',
-        links: [
-          '上游派發：由「② 餐廳服務稽核線上檢視表」送出後建立 Report_ID、專屬 Token（如 HL-xxxxxx）、稽核期限與各題扣分快照及改善前照片縮圖連結。',
-          '讀寫資料庫：「服務稽核_改善行動計畫追蹤資料庫」（行動計畫主表、改善追蹤明細）。',
-          '成果輸出：完成後自動產出 YYYYMMDD_分店自評/總部稽核_品牌_分店_改善行動計畫.pdf 並歸檔於 Google Drive。'
-        ],
-        job: '分店透過 Token／連結即時填報並上傳壓縮照片；支援草稿暫存與逾期自動標記。',
-        urls: [
-          { label: '開啟服務稽核缺失改善報告平台', href: 'https://script.google.com/macros/s/AKfycbxvgKEn3xPvdXJYwq1HmvAgmFppPQrw3m37lsTjnkjEdTtBrhsQXB05Y3RoPgMN2zqy/exec' },
-          { label: '開啟 GAS 專案編輯頁', href: 'https://script.google.com/d/1hJzEpiJAjB88nb-oJYSo_JV5UJEvnFqUBwWfq_YmeUYSlCPvJLwALz5p/edit' },
-          { label: '開啟改善行動計畫追蹤資料庫', href: 'https://docs.google.com/spreadsheets/d/1JB4dCXg6IjDUkSK-_TCap43VYAzrKCau7dSGPb2EyIg/edit' }
-        ]
-      },
-      form_action_plan: {
-        badge: '表單 · 行動計畫雙表關聯資料庫',
-        badgeClass: 'bg-slate-200 text-slate-800',
-        title: '服務稽核_改善行動計畫追蹤資料庫',
-        summary: '存放於「漢來美食｜服務稽核缺失改善儀表板」資料夾內，採用 Report_ID 串聯主表與明細表，保留稽核當下題目全文快照，確保未來題目改版不影響歷史改善紀錄。',
-        links: [
-          '「行動計畫主表」：Report_ID、Token、期別、稽核類型／日期、品牌、分店、期限、分數、狀態、填寫人、送出時間、行動計畫 PDF 連結、照片資料夾與原始報告連結。',
-          '「改善追蹤明細」：Issue_ID、Report_ID、分類、區域、題目快照、稽核觀察說明、Before_Photos_JSON、Plan_Text、是否報修與備註、負責人、預計完成日與 After_Photos_JSON。'
-        ],
-        job: '隨「② 線上檢視表」派發與「⑧ 服務稽核缺失改善報告平台」填報即時讀寫更新。',
-        urls: [
-          { label: '開啟改善行動計畫追蹤資料庫', href: 'https://docs.google.com/spreadsheets/d/1JB4dCXg6IjDUkSK-_TCap43VYAzrKCau7dSGPb2EyIg/edit' },
-          { label: '開啟行動計畫資料夾', href: 'https://drive.google.com/drive/folders/11MPTLY7W5n4Paq-Tt2OHHJc9aM7SRj34' }
-        ]
-      },
-      sys_mail_relay: {
-        badge: '共用服務 · 公司 Workspace 寄信中繼',
-        badgeClass: 'bg-teal-100 text-teal-800',
-        title: '漢來服務稽核_公司寄信中繼',
-        summary: '獨立部署於公司 Google Workspace 帳號的寄信中繼 GAS Web App，讓各業務系統與 Google Drive 資料夾可繼續留在個人 Google One 帳號，同時透過公司帳號寄送通知信與 base64 PDF 附件（享有每日 1,500 封寄件配額）。',
-        links: [
-          '目前串接：⑧ 服務稽核缺失改善報告平台（依「系統設定」的測試寄信模式決定收件對象）。',
-          '備援機制：中繼端異常或逾時時，自動切換回本機 MailApp 寄送，確保通知信不中斷。'
-        ],
-        job: '隨各系統送出表單／報告時即時呼叫寄信。',
-        urls: [
-          { label: '開啟公司寄信中繼 Web App', href: 'https://script.google.com/macros/s/AKfycbzh93wNn8-wGIXZ2XB-90Uetg4Jd5yoiNxOBMZDyla9zYgowz8kDufgcTFnKPQSeUQy/exec' }
-        ]
-      }
-    };
+    let PORTAL_SYSTEMS = [];
+    let TRAINING_SYSTEMS = [];
+    let TEAM_TOOLS = [];
+    let DATA = {};
 
     let isAdminUnlocked = false;
     let unlockedUser = '';
@@ -2169,10 +1485,14 @@
 
     function renderPortalCards() {
       const formOrder = ['phone', 'inspect', 'action-plan'];
+      const analyticsOrder = ['scores', 'progress', 'hardware', 'dashboard', 'reviews'];
       const formSystems = formOrder
         .map(id => PORTAL_SYSTEMS.find(item => item.id === id))
         .filter(Boolean);
-      const analyticsSystems = PORTAL_SYSTEMS.filter(item => !formOrder.includes(item.id));
+      const analyticsSystems = [
+        ...analyticsOrder.map(id => PORTAL_SYSTEMS.find(item => item.id === id)).filter(Boolean),
+        ...PORTAL_SYSTEMS.filter(item => !formOrder.includes(item.id) && !analyticsOrder.includes(item.id))
+      ];
       renderCardsToGrid(formSystems, 'portal-forms-grid');
       renderCardsToGrid(analyticsSystems, 'portal-analytics-grid');
       renderCardsToGrid(TRAINING_SYSTEMS, 'training-grid');
@@ -2221,11 +1541,19 @@
       modal.classList.remove('flex');
     }
 
-    function handleUnlockSuccess(name) {
+    function handleUnlockSuccess(name, archData, driveOverviewHtml) {
       isAdminUnlocked = true;
       unlockedUser = name || '總部稽核人員';
       document.getElementById('admin-user-badge').textContent = unlockedUser;
+      if (archData && typeof archData === 'object') {
+        DATA = archData;
+      }
+      const driveEl = document.getElementById('admin-drive-overview');
+      if (driveEl && typeof driveOverviewHtml === 'string') {
+        driveEl.innerHTML = driveOverviewHtml;
+      }
       closePwdModal();
+      selectNode('hub_config');
       switchView('admin');
     }
 
@@ -2235,10 +1563,10 @@
       submitBtn.disabled = true;
       submitBtn.textContent = '驗證中...';
 
-      const finishSuccess = (name) => {
+      const finishSuccess = (name, archData, driveOverviewHtml) => {
         submitBtn.disabled = false;
         submitBtn.textContent = '密碼驗證';
-        handleUnlockSuccess(name);
+        handleUnlockSuccess(name, archData, driveOverviewHtml);
       };
 
       const finishFail = (msg) => {
@@ -2255,7 +1583,7 @@
           const resp = await fetch(url, { method: 'GET' });
           const res = await resp.json();
           if (res && res.ok) {
-            finishSuccess(res.name);
+            finishSuccess(res.name, res.archData, res.driveOverviewHtml);
           } else {
             finishFail(res && res.message);
           }
@@ -2263,13 +1591,7 @@
           finishFail('驗證連線失敗：' + (err && err.message ? err.message : '請確認 GAS API 部署網址與權限'));
         }
       } else {
-        setTimeout(() => {
-          if (PREVIEW_AUDITORS[pin]) {
-            finishSuccess(PREVIEW_AUDITORS[pin] + '（本機預覽）');
-          } else {
-            finishFail('密碼錯誤（目前尚未填入 GAS_API_URL，僅支援預覽密碼）');
-          }
-        }, 120);
+        finishFail('尚未設定後端驗證 API，無法驗證密碼');
       }
     }
 
@@ -2659,11 +1981,20 @@
       }
     }
 
-    async function loadTeamCalendar() {
+    async function loadTeamCalendar(session) {
+      const s = session || getSavedGoogleSession_();
+      if (!s || !s.sessionToken) {
+        renderCalendarEvents([], '登入後將自動同步團隊行事曆');
+        return;
+      }
       if (hasGasApiConfigured()) {
         try {
-          const url = GAS_API_URL + '?action=calendar&days=7';
-          const resp = await fetch(url, { method: 'GET' });
+          const url = GAS_API_URL
+            + '?action=calendar&days=7'
+            + '&email=' + encodeURIComponent(s.email || '')
+            + '&month=' + encodeURIComponent(s.month || '')
+            + '&token=' + encodeURIComponent(s.sessionToken || '');
+          const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
           const res = await resp.json();
           if (res && res.ok) {
             renderCalendarEvents(res.events, '');
@@ -2682,20 +2013,6 @@
       }
     }
 
-    const TEAM_TOOLS = [
-      {
-        title: '服務稽核排程系統',
-        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>',
-        iconBg: 'bg-[#E5EAE4] text-[#4F6152] border border-[#D4DDD3]',
-        url: 'https://script.google.com/macros/s/AKfycbzjWzdRIymQirGJNcoBqvPG2YpM9vkgmSb-DCtIcBrhmtrkHehbJVsWWEyr_Sz0xp5pIQ/exec'
-      },
-      {
-        title: '臺北捷運各站票價與距離查詢',
-        iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 18-2 3"/><path d="m16 18 2 3"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/></svg>',
-        iconBg: 'bg-[#DFE8ED] text-[#4B6370] border border-[#CEDBE2]',
-        url: 'https://script.google.com/macros/s/AKfycbzy6sE4I22eUMO_dCKJd0wTaSrgr8o8ZHfy14wP4rHXZ0qY4-yqjcfllOmyU0kGgaRN/exec'
-      }
-    ];
 
     function renderTeamTools() {
       const container = document.getElementById('team-tools-container');
@@ -2893,8 +2210,7 @@
     renderTodayDateBar();
     renderYearProgressBar();
     loadKaohsiungWeatherAndAqi();
-    renderPortalCards();
-    loadTeamCalendar();
+    // 首頁系統卡片與行事曆改於 Google 驗證通過後由後端動態載入
     let __visitorMetaPromise = null;
 
     function detectDeviceLabel_() {
@@ -2949,7 +2265,7 @@
         const raw = localStorage.getItem(GOOGLE_AUTH_STORAGE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.email || !parsed.month) return null;
+        if (!parsed || !parsed.email || !parsed.month || !parsed.sessionToken) return null;
         if (parsed.month !== getTaipeiMonthKey()) {
           localStorage.removeItem(GOOGLE_AUTH_STORAGE_KEY);
           return null;
@@ -2957,6 +2273,92 @@
         return parsed;
       } catch (_) {
         return null;
+      }
+    }
+
+    function applyPortalConfig_(cfg) {
+      if (!cfg || typeof cfg !== 'object') return;
+      PORTAL_SYSTEMS = Array.isArray(cfg.portalSystems) ? cfg.portalSystems : [];
+      TRAINING_SYSTEMS = Array.isArray(cfg.trainingSystems) ? cfg.trainingSystems : [];
+      TEAM_TOOLS = Array.isArray(cfg.teamTools) ? cfg.teamTools : [];
+      const backendBtn = document.getElementById('btn-nav-backend');
+      if (backendBtn && cfg.backendUrl) {
+        backendBtn.href = cfg.backendUrl;
+        backendBtn.classList.remove('hidden');
+        backendBtn.classList.add('inline-flex');
+      }
+      const calBtn = document.getElementById('btn-open-calendar');
+      if (calBtn && cfg.calendarUrl) {
+        calBtn.href = cfg.calendarUrl;
+        calBtn.classList.remove('hidden');
+        calBtn.classList.add('inline-flex');
+      }
+      renderPortalCards();
+      renderTeamTools();
+    }
+
+    function clearAuthorizedContent_() {
+      PORTAL_SYSTEMS = [];
+      TRAINING_SYSTEMS = [];
+      TEAM_TOOLS = [];
+      DATA = {};
+      isAdminUnlocked = false;
+      unlockedUser = '';
+      ['portal-forms-grid', 'portal-analytics-grid', 'training-grid', 'team-tools-list', 'admin-drive-overview'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.replaceChildren();
+      });
+      const backendBtn = document.getElementById('btn-nav-backend');
+      if (backendBtn) {
+        backendBtn.href = '#';
+        backendBtn.classList.add('hidden');
+        backendBtn.classList.remove('inline-flex');
+      }
+      const calBtn = document.getElementById('btn-open-calendar');
+      if (calBtn) {
+        calBtn.href = '#';
+        calBtn.classList.add('hidden');
+        calBtn.classList.remove('inline-flex');
+      }
+      switchView('home');
+    }
+
+    async function hydrateSavedSession_(saved) {
+      const gateEl = document.getElementById('google-auth-gate');
+      const statusEl = document.getElementById('google-auth-status');
+      const errEl = document.getElementById('google-auth-error');
+      if (gateEl) gateEl.classList.remove('hidden');
+      if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+      if (statusEl) statusEl.textContent = '正在驗證授權狀態並載入系統清單...';
+
+      try {
+        const url = GAS_API_URL
+          + '?action=portal_config'
+          + '&email=' + encodeURIComponent(saved.email || '')
+          + '&month=' + encodeURIComponent(saved.month || '')
+          + '&token=' + encodeURIComponent(saved.sessionToken || '');
+        const res = await fetch(url, { cache: 'no-store' });
+        const data = await res.json();
+        if (!data || !data.ok || !data.portalConfig) {
+          localStorage.removeItem(GOOGLE_AUTH_STORAGE_KEY);
+          applyUserChip_(null);
+          clearAuthorizedContent_();
+          if (statusEl) statusEl.textContent = '';
+          renderGoogleSignInButton_(0);
+          return;
+        }
+        applyUserChip_(saved);
+        applyPortalConfig_(data.portalConfig);
+        loadTeamCalendar(saved);
+        if (gateEl) gateEl.classList.add('hidden');
+        if (statusEl) statusEl.textContent = '';
+      } catch (_) {
+        if (statusEl) statusEl.textContent = '';
+        if (errEl) {
+          errEl.textContent = '無法連線至系統伺服器，請重新整理或再次登入';
+          errEl.classList.remove('hidden');
+        }
+        renderGoogleSignInButton_(0);
       }
     }
 
@@ -3002,10 +2404,15 @@
           name: data.name,
           picture: data.picture || '',
           ts: Date.now(),
-          month: getTaipeiMonthKey()
+          month: data.month || getTaipeiMonthKey(),
+          sessionToken: data.sessionToken || ''
         };
         localStorage.setItem(GOOGLE_AUTH_STORAGE_KEY, JSON.stringify(session));
         applyUserChip_(session);
+        if (data.portalConfig) {
+          applyPortalConfig_(data.portalConfig);
+        }
+        loadTeamCalendar(session);
         if (gateEl) gateEl.classList.add('hidden');
         if (statusEl) statusEl.textContent = '';
       } catch (_) {
@@ -3059,6 +2466,7 @@
         logoutBtn.addEventListener('click', () => {
           localStorage.removeItem(GOOGLE_AUTH_STORAGE_KEY);
           applyUserChip_(null);
+          clearAuthorizedContent_();
           if (window.google && google.accounts && google.accounts.id) {
             google.accounts.id.disableAutoSelect();
           }
@@ -3071,13 +2479,12 @@
       }
 
       if (!isGoogleAuthConfigured()) {
-        // 尚未填入 GOOGLE_CLIENT_ID 時維持預覽可用，不鎖死畫面
         return;
       }
 
       const saved = getSavedGoogleSession_();
       if (saved) {
-        applyUserChip_(saved);
+        hydrateSavedSession_(saved);
         return;
       }
 
@@ -3088,9 +2495,7 @@
     }
 
     initGoogleAuthGate();
-    renderTeamTools();
     applyFilter('all');
-    selectNode('hub_config');
     switchView('home');
   </script>
   <script>
