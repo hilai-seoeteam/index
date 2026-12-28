@@ -574,13 +574,37 @@
       applySeason();
     })();
   </script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="h-full text-[#33302C] antialiased flex flex-col overflow-hidden">
+  <!-- Google Account Sign-In Gate (Active once GOOGLE_CLIENT_ID is configured) -->
+  <div id="google-auth-gate" class="hidden fixed inset-0 z-[100] bg-[#F4F1EA]/[0.96] backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#FCFBF8] border border-[#E2DCD0] rounded-3xl p-7 sm:p-8 shadow-xl text-center">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-[#E8ECE7] border border-[#D4DDD3] text-[#4F6152] flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h2 class="font-editorial text-xl font-bold text-[#33302C] tracking-wide">漢來美食 SEOE Team</h2>
+      <p class="text-xs text-[#7A746B] mt-1.5 tracking-widest uppercase">Authorized Access Only · Google Sign-In</p>
+      <p class="text-[13px] text-[#5B564E] mt-4 leading-relaxed">
+        請使用已授權的團隊 Google 帳號登入系統入口。
+      </p>
+      <div id="google-signin-btn" class="mt-6 flex justify-center min-h-[44px]"></div>
+      <p id="google-auth-status" class="text-xs text-[#6B655D] mt-4 min-h-[18px]"></p>
+      <p id="google-auth-error" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 mt-2 leading-relaxed"></p>
+    </div>
+  </div>
   <!-- Top Navigation Bar (Pinned outside scroll container for iOS GAS compatibility) -->
   <nav class="shrink-0 bg-[#F7F5F0]/85 backdrop-blur-md border-b border-[#E5DFD3] z-30">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-end gap-2 sm:gap-3">
 
       <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto max-w-full py-1" style="-webkit-overflow-scrolling: touch;">
+        <div id="nav-user-chip" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFECE4] border border-[#DDD7CB] text-[11.5px] sm:text-xs text-[#4E4A43] whitespace-nowrap shrink-0">
+          <span id="nav-user-name" class="font-medium max-w-[90px] truncate"></span>
+          <button type="button" id="btn-google-logout" class="text-[#7A746B] hover:text-[#33302C] underline underline-offset-2 cursor-pointer">登出</button>
+        </div>
         <button type="button" id="btn-nav-home" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11.5px] sm:text-sm font-medium bg-[#5E6E60] hover:bg-[#4D5C4F] text-[#FCFBF8] transition-all whitespace-nowrap shrink-0">
           平台入口首頁
         </button>
@@ -1535,6 +1559,33 @@
      */
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbw9de7iIkhlH8IDspx0_el1KHCTqJTbYj0-f6XhCGjmv1qNXb57CXs9Y12mHYEcWdHMGg/exec';
 
+    /**
+     * 【Google 登入必填設定】
+     * 請至 Google Cloud Console 建立 OAuth 2.0 用戶端 ID（網頁應用程式）
+     * 已授權的 JavaScript 來源填入：https://hilai-seoeteam.github.io
+     * 並將相同的 Client ID 同時貼入 Code.gs 的 GOOGLE_CLIENT_ID
+     */
+    const GOOGLE_CLIENT_ID = '415533160180-cnk149ucve57b8pnrhd1p2qisrf8vod7.apps.googleusercontent.com';
+    const GOOGLE_AUTH_STORAGE_KEY = 'seoe_google_auth_v1';
+    function getTaipeiMonthKey() {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Taipei',
+          year: 'numeric',
+          month: '2-digit'
+        }).formatToParts(new Date());
+        const y = (parts.find(p => p.type === 'year') || {}).value;
+        const m = (parts.find(p => p.type === 'month') || {}).value;
+        if (y && m) return `${y}-${m}`;
+      } catch (_) {}
+      const d = new Date(Date.now() + 8 * 60 * 60 * 1000);
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function isGoogleAuthConfigured() {
+      return typeof GOOGLE_CLIENT_ID === 'string' && GOOGLE_CLIENT_ID.trim().endsWith('.apps.googleusercontent.com');
+    }
+
     function hasGasApiConfigured() {
       return typeof GAS_API_URL === 'string' && GAS_API_URL.startsWith('https://script.google.com/');
     }
@@ -2179,7 +2230,8 @@
 
       if (hasGasApiConfigured()) {
         try {
-          const url = GAS_API_URL + '?action=verify&pin=' + encodeURIComponent(pin);
+          const meta = await fetchVisitorMeta();
+          const url = GAS_API_URL + '?action=verify&pin=' + encodeURIComponent(pin) + buildMetaQuery_(meta);
           const resp = await fetch(url, { method: 'GET' });
           const res = await resp.json();
           if (res && res.ok) {
@@ -2823,6 +2875,199 @@
     loadKaohsiungWeatherAndAqi();
     renderPortalCards();
     loadTeamCalendar();
+    let __visitorMetaPromise = null;
+
+    function detectDeviceLabel_() {
+      const ua = navigator.userAgent || '';
+      if (/iPhone/i.test(ua)) return 'iPhone';
+      if (/iPad/i.test(ua)) return 'iPad';
+      if (/Android/i.test(ua)) return 'Android';
+      if (/Macintosh|Mac OS/i.test(ua)) return 'Mac';
+      if (/Windows/i.test(ua)) return 'Windows';
+      return 'Other';
+    }
+
+    function fetchVisitorMeta() {
+      if (__visitorMetaPromise) return __visitorMetaPromise;
+      const fallback = { ip: '無法取得', country: '無法取得', region: '', city: '', org: '', ua: detectDeviceLabel_() };
+      __visitorMetaPromise = (async () => {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 4000);
+          const res = await fetch('https://ipwho.is/', { signal: ctrl.signal, cache: 'no-store' });
+          clearTimeout(timer);
+          if (!res.ok) return fallback;
+          const d = await res.json();
+          if (d && d.success === false) return fallback;
+          return {
+            ip: String(d.ip || '無法取得'),
+            country: String(d.country_code || d.country || '無法取得'),
+            region: String(d.region || ''),
+            city: String(d.city || ''),
+            org: String((d.connection && d.connection.isp) || ''),
+            ua: detectDeviceLabel_()
+          };
+        } catch (_) {
+          return fallback;
+        }
+      })();
+      return __visitorMetaPromise;
+    }
+
+    function buildMetaQuery_(meta) {
+      const m = meta || {};
+      return '&ip=' + encodeURIComponent(m.ip || '')
+        + '&country=' + encodeURIComponent(m.country || '')
+        + '&region=' + encodeURIComponent(m.region || '')
+        + '&city=' + encodeURIComponent(m.city || '')
+        + '&org=' + encodeURIComponent(m.org || '')
+        + '&ua=' + encodeURIComponent(m.ua || '');
+    }
+
+    function getSavedGoogleSession_() {
+      try {
+        const raw = localStorage.getItem(GOOGLE_AUTH_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.email || !parsed.month) return null;
+        if (parsed.month !== getTaipeiMonthKey()) {
+          localStorage.removeItem(GOOGLE_AUTH_STORAGE_KEY);
+          return null;
+        }
+        return parsed;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function applyUserChip_(session) {
+      const chip = document.getElementById('nav-user-chip');
+      const nameEl = document.getElementById('nav-user-name');
+      if (!chip || !nameEl) return;
+      if (session && session.name) {
+        nameEl.textContent = session.name;
+        chip.classList.remove('hidden');
+        chip.classList.add('inline-flex');
+      } else {
+        chip.classList.add('hidden');
+        chip.classList.remove('inline-flex');
+      }
+    }
+
+    async function handleGoogleCredentialResponse(response) {
+      const statusEl = document.getElementById('google-auth-status');
+      const errEl = document.getElementById('google-auth-error');
+      const gateEl = document.getElementById('google-auth-gate');
+      if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+      if (statusEl) statusEl.textContent = '正在驗證授權名單並記錄登入資訊...';
+
+      try {
+        const meta = await fetchVisitorMeta();
+        const url = GAS_API_URL
+          + '?action=google_login'
+          + '&credential=' + encodeURIComponent(response.credential || '')
+          + buildMetaQuery_(meta);
+        const res = await fetch(url, { cache: 'no-store' });
+        const data = await res.json();
+        if (!data || !data.ok) {
+          if (statusEl) statusEl.textContent = '';
+          if (errEl) {
+            errEl.textContent = (data && data.message) || '登入失敗，請確認帳號是否在授權名單內';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        const session = {
+          email: data.email,
+          name: data.name,
+          picture: data.picture || '',
+          ts: Date.now(),
+          month: getTaipeiMonthKey()
+        };
+        localStorage.setItem(GOOGLE_AUTH_STORAGE_KEY, JSON.stringify(session));
+        applyUserChip_(session);
+        if (gateEl) gateEl.classList.add('hidden');
+        if (statusEl) statusEl.textContent = '';
+      } catch (_) {
+        if (statusEl) statusEl.textContent = '';
+        if (errEl) {
+          errEl.textContent = '無法連線至驗證伺服器，請確認網路或稍後再試';
+          errEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    let __gisInitialized = false;
+    function renderGoogleSignInButton_(attempt) {
+      const retries = Number(attempt) || 0;
+      const errEl = document.getElementById('google-auth-error');
+      if (!window.google || !google.accounts || !google.accounts.id) {
+        if (retries >= 40) {
+          if (errEl) {
+            errEl.textContent = '無法載入 Google 登入元件，請確認網路連線或關閉廣告攔截器後重新整理。';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        setTimeout(() => renderGoogleSignInButton_(retries + 1), 150);
+        return;
+      }
+      if (!__gisInitialized) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID.trim(),
+          callback: handleGoogleCredentialResponse,
+          auto_select: false
+        });
+        __gisInitialized = true;
+      }
+      const btnContainer = document.getElementById('google-signin-btn');
+      if (btnContainer && btnContainer.childElementCount === 0) {
+        google.accounts.id.renderButton(btnContainer, {
+          theme: 'outline',
+          size: 'large',
+          shape: 'pill',
+          text: 'signin_with',
+          locale: 'zh_TW',
+          width: 260
+        });
+      }
+    }
+
+    function initGoogleAuthGate() {
+      const logoutBtn = document.getElementById('btn-google-logout');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          localStorage.removeItem(GOOGLE_AUTH_STORAGE_KEY);
+          applyUserChip_(null);
+          if (window.google && google.accounts && google.accounts.id) {
+            google.accounts.id.disableAutoSelect();
+          }
+          if (isGoogleAuthConfigured()) {
+            const gateEl = document.getElementById('google-auth-gate');
+            if (gateEl) gateEl.classList.remove('hidden');
+            renderGoogleSignInButton_(0);
+          }
+        });
+      }
+
+      if (!isGoogleAuthConfigured()) {
+        // 尚未填入 GOOGLE_CLIENT_ID 時維持預覽可用，不鎖死畫面
+        return;
+      }
+
+      const saved = getSavedGoogleSession_();
+      if (saved) {
+        applyUserChip_(saved);
+        return;
+      }
+
+      const gateEl = document.getElementById('google-auth-gate');
+      if (gateEl) gateEl.classList.remove('hidden');
+      fetchVisitorMeta(); // 提前取得 IP／區域加快登入完成速度
+      renderGoogleSignInButton_(0);
+    }
+
+    initGoogleAuthGate();
     renderTeamTools();
     applyFilter('all');
     selectNode('hub_config');
