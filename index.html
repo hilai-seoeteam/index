@@ -2260,14 +2260,30 @@
 
     function fetchVisitorMeta() {
       if (__visitorMetaPromise) return __visitorMetaPromise;
-      __visitorMetaPromise = Promise.resolve({
-        ip: '',
-        country: '',
-        region: '',
-        city: '',
-        org: '',
-        ua: detectDeviceLabel_()
-      });
+      const fallback = { ip: '無法取得', country: '無法取得', region: '', city: '', org: '', ua: detectDeviceLabel_() };
+      __visitorMetaPromise = (async () => {
+        try {
+          const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+          const opts = { cache: 'no-store' };
+          if (ctrl) opts.signal = ctrl.signal;
+          const res = await fetch('https://ipwho.is/', opts);
+          if (timer) clearTimeout(timer);
+          if (!res.ok) return fallback;
+          const d = await res.json();
+          if (d && d.success === false) return fallback;
+          return {
+            ip: String(d.ip || '無法取得'),
+            country: String(d.country_code || d.country || '無法取得'),
+            region: String(d.region || ''),
+            city: String(d.city || ''),
+            org: String((d.connection && d.connection.isp) || ''),
+            ua: detectDeviceLabel_()
+          };
+        } catch (_) {
+          return fallback;
+        }
+      })();
       return __visitorMetaPromise;
     }
 
