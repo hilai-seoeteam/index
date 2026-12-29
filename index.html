@@ -587,9 +587,9 @@
         </svg>
       </div>
       <h2 class="font-editorial text-xl font-bold text-[#33302C] tracking-wide">漢來美食 SEOE Team</h2>
-      <p class="text-xs text-[#7A746B] mt-1.5 tracking-widest uppercase">Authorized Access Only · Google Sign-In</p>
+      <p class="text-xs text-[#7A746B] mt-1.5 tracking-wider">服務體驗與營運協同團隊 · 內部專用系統入口</p>
       <p class="text-[13px] text-[#5B564E] mt-4 leading-relaxed">
-        請使用已授權的團隊 Google 帳號登入系統入口。
+        請使用已授權的團隊 Google 帳號驗證進入系統入口。
       </p>
       <div id="google-signin-btn" class="mt-6 flex justify-center min-h-[44px]"></div>
       <p id="google-auth-status" class="text-xs text-[#6B655D] mt-4 min-h-[18px]"></p>
@@ -601,6 +601,9 @@
         </svg>
         重新連線／再試一次
       </button>
+      <p class="text-[11px] text-[#8A8378] mt-5 pt-4 border-t border-[#ECE7DC] leading-relaxed">
+        漢來美食（Hi-Lai Foods）內部營運團隊專用入口，僅採用 Google 官方帳號驗證，不會要求輸入密碼。
+      </p>
     </div>
   </div>
   <!-- Top Navigation Bar (Pinned outside scroll container for iOS GAS compatibility) -->
@@ -1376,8 +1379,7 @@
 
       <form id="pwd-form" class="mt-4 space-y-3">
         <div>
-          <input id="pwd-input" type="password" inputmode="numeric" autocomplete="off"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900">
+          <div id="pwd-input-slot"></div>
           <div id="pwd-error" class="text-xs text-rose-600 mt-1.5 hidden"></div>
         </div>
         <div class="flex items-center justify-end gap-2 pt-1">
@@ -1527,23 +1529,41 @@
       if (scroller) scroller.scrollTop = 0;
     }
 
+    function mountAdminPinInput_() {
+      const slot = document.getElementById('pwd-input-slot');
+      if (!slot) return null;
+      slot.innerHTML = '';
+      const input = document.createElement('input');
+      input.id = 'pwd-input';
+      input.type = 'text';
+      input.inputMode = 'numeric';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.placeholder = '請輸入團隊驗證碼';
+      input.style.webkitTextSecurity = 'disc';
+      input.className = 'w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900';
+      slot.appendChild(input);
+      return input;
+    }
+
     function openAdminFlow() {
       if (isAdminUnlocked) {
         switchView('admin');
         return;
       }
       const modal = document.getElementById('pwd-modal');
-      const input = document.getElementById('pwd-input');
+      const input = mountAdminPinInput_();
       const errEl = document.getElementById('pwd-error');
       errEl.classList.add('hidden');
-      input.value = '';
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      setTimeout(() => input.focus(), 50);
+      if (input) setTimeout(() => input.focus(), 50);
     }
 
     function closePwdModal() {
       const modal = document.getElementById('pwd-modal');
+      const slot = document.getElementById('pwd-input-slot');
+      if (slot) slot.innerHTML = '';
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
@@ -1680,7 +1700,8 @@
     document.getElementById('btn-pwd-cancel').addEventListener('click', closePwdModal);
     document.getElementById('pwd-form').addEventListener('submit', e => {
       e.preventDefault();
-      verifyPassword(document.getElementById('pwd-input').value.trim());
+      const pinEl = document.getElementById('pwd-input');
+      verifyPassword(pinEl ? pinEl.value.trim() : '');
     });
 
     document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -2238,28 +2259,14 @@
 
     function fetchVisitorMeta() {
       if (__visitorMetaPromise) return __visitorMetaPromise;
-      const fallback = { ip: '無法取得', country: '無法取得', region: '', city: '', org: '', ua: detectDeviceLabel_() };
-      __visitorMetaPromise = (async () => {
-        try {
-          const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 4000);
-          const res = await fetch('https://ipwho.is/', { signal: ctrl.signal, cache: 'no-store' });
-          clearTimeout(timer);
-          if (!res.ok) return fallback;
-          const d = await res.json();
-          if (d && d.success === false) return fallback;
-          return {
-            ip: String(d.ip || '無法取得'),
-            country: String(d.country_code || d.country || '無法取得'),
-            region: String(d.region || ''),
-            city: String(d.city || ''),
-            org: String((d.connection && d.connection.isp) || ''),
-            ua: detectDeviceLabel_()
-          };
-        } catch (_) {
-          return fallback;
-        }
-      })();
+      __visitorMetaPromise = Promise.resolve({
+        ip: '',
+        country: '',
+        region: '',
+        city: '',
+        org: '',
+        ua: detectDeviceLabel_()
+      });
       return __visitorMetaPromise;
     }
 
@@ -2578,7 +2585,6 @@
 
       const gateEl = document.getElementById('google-auth-gate');
       if (gateEl) gateEl.classList.remove('hidden');
-      fetchVisitorMeta(); // 提前取得 IP／區域加快登入完成速度
       renderGoogleSignInButton_(0);
     }
 
@@ -2590,37 +2596,6 @@
     (function () {
       var el = document.getElementById('copyright-year');
       if (el) el.textContent = String(new Date().getFullYear());
-    })();
-  </script>
-  <script>
-    (function () {
-      function isEditable(el) {
-        return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
-      }
-      document.addEventListener('contextmenu', function (e) {
-        e.preventDefault();
-        return false;
-      }, { capture: true });
-      ['copy', 'cut', 'selectstart', 'dragstart'].forEach(function (evt) {
-        document.addEventListener(evt, function (e) {
-          if (evt !== 'dragstart' && isEditable(e.target)) return;
-          e.preventDefault();
-          return false;
-        }, { capture: true });
-      });
-      document.addEventListener('keydown', function (e) {
-        var k = (e.key || '').toLowerCase();
-        var mod = e.ctrlKey || e.metaKey;
-        if (
-          e.key === 'F12' ||
-          (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
-          (mod && (k === 'u' || k === 's')) ||
-          (!isEditable(e.target) && mod && (k === 'c' || k === 'x' || k === 'a'))
-        ) {
-          e.preventDefault();
-          return false;
-        }
-      }, { capture: true });
     })();
   </script>
   <script>
